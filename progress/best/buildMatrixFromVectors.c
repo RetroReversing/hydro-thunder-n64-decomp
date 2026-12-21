@@ -1,0 +1,58 @@
+s32 vec3Sub(f32 *, s32, void *);
+void func_80214744(f32 *, f32 *, f32 *);
+void normalizeVec3OrAxisX(s32);
+
+void buildMatrixFromVectors(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3) {
+    f32 sp10[3];
+    f32 sp20[3];
+    f32 sp30[3];
+    f32 temp_fs0;
+    f32 temp_ft1;
+    f32 temp_ft2;
+    f32 temp_ft3;
+    f32 v;
+
+    temp_fs0 = arg1[0];
+    normalizeVec3OrAxisX(vec3Sub(sp10, arg2, arg1));
+    func_80214744(sp20, arg3, sp10);
+    func_80214744(sp30, sp10, sp20);
+    v = sp20[0];
+    arg0[12] = v;
+    arg0[0] = v;
+    v = sp20[1];
+    arg0[13] = v;
+    arg0[3] = v;
+    v = sp20[2];
+    arg0[14] = v;
+    arg0[6] = v;
+    v = sp30[0];
+    arg0[15] = v;
+    arg0[1] = v;
+    v = sp30[1];
+    arg0[16] = v;
+    arg0[4] = v;
+    v = sp30[2];
+    arg0[17] = v;
+    arg0[7] = v;
+    v = sp10[0];
+    arg0[18] = v;
+    arg0[2] = v;
+    v = sp10[1];
+    arg0[19] = v;
+    arg0[5] = v;
+    v = sp10[2];
+    arg0[20] = v;
+    arg0[8] = v;
+    temp_ft1 = -temp_fs0;
+    temp_ft3 = arg1[1];
+    temp_ft2 = arg1[2];
+    arg0[9] = (temp_ft1 * sp20[0] - temp_ft3 * sp20[1]) - temp_ft2 * sp20[2];
+    arg0[10] = (temp_ft1 * sp30[0] - temp_ft3 * sp30[1]) - temp_ft2 * sp30[2];
+    arg0[21] = temp_fs0;
+    arg0[22] = temp_ft3;
+    arg0[23] = temp_ft2;
+    arg0[25] = 1.0f;
+    arg0[24] = 1.0f;
+    *(s32 *)&arg0[26] = 0;
+    arg0[11] = (temp_ft1 * sp10[0] - temp_ft3 * sp10[1]) - temp_ft2 * sp10[2];
+}
