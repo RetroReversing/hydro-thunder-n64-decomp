@@ -1,5 +1,5 @@
-#include "common_local_source_657129997979.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,16 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initIdentityTransform(M2C_UNK *);                   /* extern */
-M2C_UNK func_80230148(M2C_UNK *);                   /* extern */
+M2C_UNK initObjectDefaults(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80288690;
 extern s32 D_802886F8;
 extern M2C_UNK D_80288700;
 extern s32 D_80288768;
 
-s32 func_80220FF0(void) {
+/* Resets the two default objects to identity transforms and clears the related state words; returns 1. */ s32 func_80220FF0(void) {
     initIdentityTransform(&D_80288690);
     D_802886F8 = 2;
-    func_80230148(&D_80288700);
+    initObjectDefaults(&D_80288700);
     D_80288768 = 0;
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,6 +21,7 @@ extern f32 m2c_fbits;
 s32 random(M2C_UNK);                         /* extern */
 extern f64 D_8026F880;
 
-f32 func_80202E0C(f32 arg0) {
-    return (f32) ((f64) ((f32) random(0x3E8) * arg0) / D_8026F880);
+/* Returns a random float in [0, limit), with 1000 steps of resolution. */ f32 func_80202E0C(f32 limit) {
+    return (f32) ((f64) ((f32) random(0x3E8) * limit) / D_8026F880);
 }
+

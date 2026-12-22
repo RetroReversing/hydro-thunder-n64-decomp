@@ -1,5 +1,5 @@
-#include "common_local_source_657129996845.h"
-
+#include "decompdecomp_sync_5d60a63d892dff93fb76.h"
+#line 1 "func.c"
 s32 func_801CDDB4(void *, void *);
 s32 updateVehicleEffectState(void *, void *);
 s32 lerpAngle16(u16, s32, f32);
@@ -32,3 +32,4 @@ block_10:
         }
     }
 }
+

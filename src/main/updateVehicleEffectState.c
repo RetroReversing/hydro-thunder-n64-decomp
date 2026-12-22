@@ -1,6 +1,6 @@
-#include "common_local_source_657129996850.h"
-
-extern void func_801CE674(void *);
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern void cacheObjectPositionAlt3(void *);
 
 /* Per-vehicle effect state machine (spray/skid style): states 0-8 ramp an intensity blend up while the vehicle is in contact and decay it otherwise. */
 typedef struct {
@@ -147,6 +147,7 @@ void updateVehicleEffectState(EffectState *effect, EffectSource *vehicle) {
         break;
     }
     if (effect->active != 0 && (vehicle->effectMode == 3) && !(vehicle->flags & 4)) {
-        func_801CE674(vehicle);
+        cacheObjectPositionAlt3(vehicle);
     }
 }
+

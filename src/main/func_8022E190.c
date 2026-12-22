@@ -1,5 +1,5 @@
-#include "common_local_source_657129998118.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80226C7C(f64);                         /* extern */
-extern f64 D_80272820;
+M2C_UNK setHudValue(f64);                         /* extern */
+extern f64 gHudDefaultValue;
 
-void func_8022E190(void) {
-    func_80226C7C(D_80272820);
+/* Sends the default HUD value (gHudDefaultValue) to setHudValue. */ void func_8022E190(void) {
+    setHudValue(gHudDefaultValue);
 }
+

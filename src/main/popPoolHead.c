@@ -1,5 +1,5 @@
-#include "common_local_source_657129997186.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,16 +20,17 @@ extern f32 m2c_fbits;
 
 M2C_UNK unlinkListNode(void *, s32);                 /* extern */
 
-s32 popPoolHead(void *arg0) {
-    s32 ret;
-    s32 temp_s1;
+/* Unlinks and returns the head node of a link pool, or 0 if the pool is empty. */ s32 popPoolHead(void *pool) {
+    s32 node;
+    s32 head;
 
-    temp_s1 = M2C_FIELD(arg0, s32 *, 0);
-    if (temp_s1 == 0) {
-        ret = 0;
+    head = M2C_FIELD(pool, s32 *, 0);
+    if (head == 0) {
+        node = 0;
     } else {
-        unlinkListNode(arg0, temp_s1);
-        ret = temp_s1 - M2C_FIELD(arg0, s32 *, 8);
+        unlinkListNode(pool, head);
+        node = head - M2C_FIELD(pool, s32 *, 8);
     }
-    return ret;
+    return node;
 }
+

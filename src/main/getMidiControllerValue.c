@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to getMidiControllerValue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern char sAudioBankRecords[];
@@ -85,3 +85,4 @@ block_22:
         { u32 chanIdx; u8 *bankBase; chanIdx = (channel & 0xFF); bankBase = sAudioFallbackRecords; valuePtr3 = bankBase + chanIdx * 0x86 + bankSel; }
     return *valuePtr3 << 7;
 }
+

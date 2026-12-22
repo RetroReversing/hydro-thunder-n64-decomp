@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to setVoiceChainModulation in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void workerLockAcquire(void);
 void workerLockRelease(void);
 s32 voiceStoreParam(s32, s32, u8, u8);
 s32 soundResolveHandle(s32);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern char gVoicePrevTable[];
 extern char gVoicePoolFlags[];
 extern char gVoicePoolHandles[];
@@ -18,7 +18,7 @@ extern unsigned char gVoiceBankIdB[];
     s32 voiceOffset = value;
     s32 nextVoiceOffset;
 
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         workerLockAcquire();
         handle = soundResolveHandle(handle);
         if (handle != -1) {
@@ -45,3 +45,4 @@ extern unsigned char gVoiceBankIdB[];
     }
     return result;
 }
+

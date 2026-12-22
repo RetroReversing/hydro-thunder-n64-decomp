@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* Fills in a sound entity's position, gain, pitch and levels, then either starts its voice right
  * away (when no entity is passed, using the shared default slot) or links it into the sound slot
  * list. Returns the voice handle, or -1 if the sound system is inactive or no voice was free. */
@@ -8,7 +8,7 @@ s32 workerLockRelease();
 s32 computeSourceAttenuation(s32 *, f32 *, f32 *, s32 *, s32 *, f32 *);
 s32 soundVoiceStart(s32 *, f32, s32, s32, f32, f32);
 s32 allocSoundVoice(u16, s32, s32);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s32 D_8029DC80;
 extern s32 *soundSlotList;
 typedef struct 
@@ -34,7 +34,7 @@ s32 playSoundEntity(s32 *ent, void *pos, void *vel, f32 gain, f32 pitch, s32 inf
   s32 key;
   s32 *head;
   s32 flags;
-  if (audioSeqEnabled)
+  if (gAudioSeqEnabled)
   {
     key = sndKey;
     key = inline_fn((u16) key);

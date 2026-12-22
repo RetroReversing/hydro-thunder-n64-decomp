@@ -1,22 +1,23 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_802779D0;
+extern s32 sSoundSlotTags;
 
-u32 func_801C581C(s32 arg0) {
-    char *var_a1;
-    u32 var_v1;
+/* Returns the index (0-2) of tag in sSoundSlotTags, or -1U if it is not there. */ u32 func_801C581C(s32 tag) {
+    char *cursor;
+    u32 index;
 
-    /*__repair_loop_weight*/do {do {do { var_v1 = 0; } while (0);} while (0);} while (0);
-    var_a1 = &D_802779D0;
+    /*__repair_loop_weight*/do {do {do { index = 0; } while (0);} while (0);} while (0);
+    cursor = &sSoundSlotTags;
 loop_1:
-    if (arg0 != *(s32 *)var_a1) {
-        var_v1 += 1;
-        var_a1 += 4;
-        if (var_v1 >= 3U) {
+    if (tag != *(s32 *)cursor) {
+        index += 1;
+        cursor += 4;
+        if (index >= 3U) {
             return -1U;
         }
         goto loop_1;
     }
-    return var_v1;
+    return index;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997093.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_802B5C70;
-extern M2C_UNK workHeapStart;
+extern M2C_UNK gHeapStartSrc;
+extern M2C_UNK gWorkHeapStart;
 
-void func_801E2044(s32 arg0) {
+/* Copies the byte at index from gHeapStartSrc into gWorkHeapStart. */ void func_801E2044(s32 index) {
     s32 temp_a0;
 
-    temp_a0 = arg0;
-    *(&workHeapStart + temp_a0) = *(&D_802B5C70 + temp_a0);
+    temp_a0 = index;
+    *(&gWorkHeapStart + temp_a0) = *(&gHeapStartSrc + temp_a0);
 }
+

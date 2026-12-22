@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { s32 w[3]; } Trip;
 
 extern s32 gRacerModelsReady;
@@ -17,7 +17,7 @@ extern s32 D_8027B424;
 extern f32 D_8027B430;
 extern f32 D_8027B434;
 extern s32 D_8027B438;
-extern s32 D_8027B43C;
+extern s32 gHudFlickerPhase;
 extern s32 gFadeLevel;
 extern s32 gFadeDirection;
 extern s32 gFadePrevDirection;
@@ -63,7 +63,7 @@ s32 loadNamedModel(s32);
         *posX = temp_fs0;
         D_8027B434 = temp_fs1;
         gFadeLevel = 0;
-        D_8027B43C = 0;
+        gHudFlickerPhase = 0;
         gFadePrevDirection = 0;
         gFadeDirection = 0;
         gFadeStep = 0;
@@ -74,3 +74,4 @@ s32 loadNamedModel(s32);
         gRacerModelsReady = readyFlag;
     }
 }
+

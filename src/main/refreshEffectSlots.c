@@ -1,5 +1,5 @@
-#include "common_local_source_657129997484.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_801C5B40(u16, M2C_UNK, u16, void *, s32); /* extern */
-extern u32 activeEffectSlotCount;
+extern u32 gActiveEffectSlotCount;
 extern void *activeEffectSlots[];
 
 /* Walks the active effect slots and restarts each one with a mode taken from its flags; slots with flag 2 are also marked as updated. */ void refreshEffectSlots(void) {
@@ -29,7 +29,7 @@ extern void *activeEffectSlots[];
     void **var_s2;
     void *slot;
 
-    for (i = 0; i < (u32) activeEffectSlotCount; i++) {
+    for (i = 0; i < (u32) gActiveEffectSlotCount; i++) {
         slot = activeEffectSlots[i];
         slotFlags = M2C_FIELD(slot, s32 *, 0);
         if (slotFlags & 2) {
@@ -47,3 +47,4 @@ extern void *activeEffectSlots[];
         }
     }
 }
+

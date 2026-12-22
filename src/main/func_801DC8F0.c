@@ -1,5 +1,5 @@
-#include "common_local_source_657129997005.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_801DCCD8(M2C_UNK, f32);                /* extern */
 
-void func_801DC8F0(f32 arg0) {
-    func_801DCCD8(0, arg0);
+/* Sets the fade level by calling the mode-0 handler with a zero mode and the level. */ void func_801DC8F0(f32 level) {
+    func_801DCCD8(0, level);
 }
+

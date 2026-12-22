@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to acquireContAccess (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8009D074 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800C2A64 in AIDYN_CHRONICLES (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern char D_802A4C60[];
     }
     osRecvMesg(__osPiAccessQueue, &msg, 1);
 }
+

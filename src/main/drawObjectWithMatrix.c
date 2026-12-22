@@ -1,5 +1,5 @@
-#include "common_local_source_657129997994.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 f32 safeSqrt(f32);
 s32 drawPartByIndex(s32, s32, s32);
 s32 buildViewMatrix(f32 *, void *);

@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void func_80222278(f32);
 void func_80224A24(int);
-void func_80226C7C(f32);
+void setHudValue(f32);
 void func_80229CC4(f32);
 extern f32 sFrameTime;
 extern s8 D_8027E38B;
@@ -25,7 +25,7 @@ extern u32 *sGameModePtr;
     case 4:
         break;
     case 6:
-        func_80226C7C(sFrameTime);
+        setHudValue(sFrameTime);
         overlayId = 1;
         if (D_8027E38B != 0) {
             func_80224A24(overlayId);
@@ -33,3 +33,4 @@ extern u32 *sGameModePtr;
         break;
     }
 }
+

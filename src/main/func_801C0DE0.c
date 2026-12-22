@@ -1,19 +1,20 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 initVoiceHandles();
-extern char sVoiceGroupIds[];
-extern char D_802AAF50[];
-extern char D_802BADA0[];
-extern char D_802CA830[];
+extern char sVoiceGroupTable[];
+extern char gMenuSlotFieldC[];
+extern char gMenuSlotFieldA[];
+extern char gMenuSlotFieldB[];
 
-s32 func_801C0DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_v0;
+/* Stores a menu row's three fields in the slot's tables, then opens the slot's three voices from its voice group. */ s32 func_801C0DE0(s32 slot, s32 fieldA, s32 fieldB, s32 fieldC) {
+    s32 byteOffset;
 
-    temp_v0 = arg0 * 4;
-    *(s32 *)(D_802BADA0 + temp_v0) = arg1;
-    *(s32 *)(D_802CA830 + temp_v0) = arg2;
-    *(s32 *)(D_802AAF50 + temp_v0) = arg3;
-    initVoiceHandles(arg0, (arg0 * 0xC) + sVoiceGroupIds);
+    byteOffset = slot * 4;
+    *(s32 *)(gMenuSlotFieldA + byteOffset) = fieldA;
+    *(s32 *)(gMenuSlotFieldB + byteOffset) = fieldB;
+    *(s32 *)(gMenuSlotFieldC + byteOffset) = fieldC;
+    initVoiceHandles(slot, (slot * 0xC) + sVoiceGroupTable);
     return 0;
 }
+

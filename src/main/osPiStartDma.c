@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osPiStartDma in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005C0B0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@ extern s32 __osPiDevMgr;
     }
     return osJamMesg(osPiGetCmdQueue(dramAddr), msg, 0);
 }
+

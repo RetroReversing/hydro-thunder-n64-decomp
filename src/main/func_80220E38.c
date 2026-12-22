@@ -1,5 +1,5 @@
-#include "common_local_source_657129997976.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 void * copyVec3();
-s32 func_801EDFDC();
+s32 hullOffsetCross();
 
-void func_80220E38(f32 *arg0, void *arg1) {
-    s32 temp_a1;
+/* Writes the object's anchor position to outPos: computed from its attached hull when there is one, otherwise copied from the object's stored position at offset 0x40. */ void func_80220E38(f32 *outPos, void *obj) {
+    s32 hull;
 
-    temp_a1 = M2C_FIELD(M2C_FIELD(arg1, s32 **, 8), s32 *, 0x14);
-    if (temp_a1 != 0) {
-        func_801EDFDC(arg0, temp_a1);
+    hull = M2C_FIELD(M2C_FIELD(obj, s32 **, 8), s32 *, 0x14);
+    if (hull != 0) {
+        hullOffsetCross(outPos, hull);
         return;
     }
-    copyVec3(arg0, arg1 + 0x40);
+    copyVec3(outPos, obj + 0x40);
 }
+

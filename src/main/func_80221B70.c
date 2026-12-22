@@ -1,5 +1,5 @@
-#include "common_local_source_657129997995.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80208A10(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_8028876C;
+extern s32 sceneStepContext;
 
-void func_80221B70(s32 arg0, M2C_UNK arg1) {
-    func_80208A10(D_8028876C, arg0, arg1);
+/* Runs scene step stepId (with flag) against sceneStepContext via the scene step table. */ void func_80221B70(s32 stepId, M2C_UNK flag) {
+    func_80208A10(sceneStepContext, stepId, flag);
 }
+

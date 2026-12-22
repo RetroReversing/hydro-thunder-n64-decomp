@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initFixedNode(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
-extern M2C_UNK D_80279520;
+extern M2C_UNK sStartNode;
 
-s32 func_801D2630(void) {
-    initFixedNode(&D_80279520, 0, 3.3f, -3.858f);
+/* Initializes sStartNode at the fixed start position (3.3, -3.858) and returns 1. */ s32 func_801D2630(void) {
+    initFixedNode(&sStartNode, 0, 3.3f, -3.858f);
     return 1;
 }
+

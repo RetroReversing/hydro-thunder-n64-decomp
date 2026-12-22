@@ -1,5 +1,5 @@
-#include "common_local_source_657129997964.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initObjectList(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80288660;
-extern s32 D_80288670;
-extern s32 D_80288674;
+extern M2C_UNK gHullObjectList;
+extern s32 gHullListReady;
+extern s32 gHullObj;
 
-void func_8021FE48(void) {
-    initObjectList(&D_80288660, 0x4C);
-    D_80288670 = 1;
-    D_80288674 = 0;
+/* Initializes the hull object list with 0x4C-byte entries, marks it ready and clears gHullObj. */ void func_8021FE48(void) {
+    initObjectList(&gHullObjectList, 0x4C);
+    gHullListReady = 1;
+    gHullObj = 0;
 }
+

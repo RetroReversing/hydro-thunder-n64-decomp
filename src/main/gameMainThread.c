@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 startAudioEngine();
 void osStartThread(void *); /* matched callee */
 s32 initEngineSystems();
@@ -12,7 +12,7 @@ s32 func_80209970();
 void loadGameSegments();
 s32 osCreateThread();
 s32 osWritebackDCacheAll();
-s32 func_8020C6B0();
+s32 clearPortRecords();
 s32 startSystemThreads();
 s32 func_80213650();
 extern char D_80282EA0[];
@@ -39,6 +39,6 @@ void gameMainThread(void) {
     func_80209030();
     func_802092FC();
     osWritebackDCacheAll();
-    func_8020C6B0();
+    clearPortRecords();
     initEngineSystems();
 }

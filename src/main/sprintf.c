@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to sprintf in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005C290 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -36,14 +36,15 @@ typedef s32 M2C_UNK32;
 s32 _Printf();
 extern s32 proutSprintf;
 
-s32 sprintf(s32 arg0, s32 arg1, ...) {
+/* Formats output through _Printf into buf, NUL-terminates it when the count is nonnegative, and returns the character count. */ s32 sprintf(s32 buf, s32 fmt, ...) {
     char *__repair_ap;
-    s32 temp_v0;
+    s32 written;
 
-    __repair_ap = (char *) __builtin_next_arg(arg1);
-    temp_v0 = _Printf(&proutSprintf, arg0, arg1, __repair_ap);
-    if (temp_v0 >= 0) {
-        *(s8 *)(arg0 + temp_v0) = 0;
+    __repair_ap = (char *) __builtin_next_arg(fmt);
+    written = _Printf(&proutSprintf, buf, fmt, __repair_ap);
+    if (written >= 0) {
+        *(s8 *)(buf + written) = 0;
     }
-    return temp_v0;
+    return written;
 }
+

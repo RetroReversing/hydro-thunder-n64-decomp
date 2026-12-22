@@ -1,6 +1,6 @@
-#include "common_local_source_657129996724.h"
-
-s32 func_8022CD40();
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 scaleVolumeLevel();
 s32 setVoiceVolumeLocked();
 extern char gPanGainTable[];
 
@@ -16,13 +16,13 @@ s32 setStereoPanVolumes(s32 volume, s32 pan, s32 leftChannel, s32 rightChannel) 
     if (level >= 0x80) {
         level = 0x7F;
     }
-    setVoiceVolumeLocked(leftChannel, func_8022CD40(level) & 0xFF);
+    setVoiceVolumeLocked(leftChannel, scaleVolumeLevel(level) & 0xFF);
     gain = *(f32 *)((pan * 4) + gPanGainTable);
     level = (s32) ((f32) (s32) (gain * (f32) volume) * 0.65f);
     scaled = level & ((s32) ~level >> 0x1F);
     if (scaled >= 0x80) {
         scaled = 0x7F;
     }
-    setVoiceVolumeLocked(rightChannel, func_8022CD40(scaled) & 0xFF);
+    setVoiceVolumeLocked(rightChannel, scaleVolumeLevel(scaled) & 0xFF);
     return 0;
 }

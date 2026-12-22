@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,6 +22,7 @@ extern s32 gStatePending;
 extern s32 D_80264178;
 extern M2C_UNK D_802BA300;
 
-s32 func_8022EE5C(void) {
+/* Returns nonzero when the record for the currently selected entry (gStatePending plus the row offset) has its first word set. */ s32 func_8022EE5C(void) {
     return *((M2C_UNK *)((s8 *)&D_802BA300 + (((gStatePending + D_80264178) - 1) << 5))) != 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern f32 gHullScale;
 
 typedef struct {
@@ -42,3 +42,4 @@ s32 applyHullDamage(DamageTarget *target, DamageSource *source)
   }
   return hit;
 }
+

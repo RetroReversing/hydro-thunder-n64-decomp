@@ -1,5 +1,5 @@
-#include "common_local_source_657129997985.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_801F093C(s32);                         /* extern */
-M2C_UNK func_80208C38(void *, void *, M2C_UNK);     /* extern */
+M2C_UNK initEffectEmitterBase(void *, void *, M2C_UNK);     /* extern */
 extern s32 gViewportCount;
 
 typedef struct {
@@ -53,7 +53,7 @@ typedef struct {
     func_801F093C(emitter + 0x24);
     (((Rec_func_80221508_arg0 *) emitter)->m54) = 1.0f;
     (((Rec_func_80221508_arg0 *) emitter)->mA0) = (s32) (gViewportCount - 2);
-    func_80208C38(emitter + 0x68, emitter, 0);
+    initEffectEmitterBase(emitter + 0x68, emitter, 0);
     (((Rec_func_80221508_arg0 *) emitter)->mA8) = 0;
     (((Rec_func_80221508_arg0 *) emitter)->mAC) = 0;
     (((Rec_func_80221508_arg0 *) emitter)->m4) = 0;
@@ -61,3 +61,4 @@ typedef struct {
     (((Rec_func_80221508_arg0 *) emitter)->mA) = 0;
     return emitter;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to setupAudioStreamIfWorkerActive in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800331A0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D030 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,10 +18,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8023938C();                            /* extern */
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
-void func_80235C00(void) {
-    if (audioSeqEnabled != 0) {
+/* Runs the audio stream setup step only when the audio sequence is enabled. */ void func_80235C00(void) {
+    if (gAudioSeqEnabled != 0) {
         func_8023938C();
     }
 }

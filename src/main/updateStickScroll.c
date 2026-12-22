@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u16 gStickScrollAxis;
 extern f32 gStickScrollAccum;
-extern f32 D_8025F570;
+extern f32 gStickScrollRate;
 extern s32 gStickScrollIndex;
 extern f64 D_80270640;
 extern f64 D_80270648;
@@ -21,7 +21,7 @@ extern f64 D_80270678;
     s32 maxIndex;
 
     if ((u32) ((gStickScrollAxis + 0xA) & 0xFFFF) >= 0x15U) {
-        newAccum = gStickScrollAccum + (f32) ((((f64) (f32) (s16) gStickScrollAxis / D_80270640) / (f64) D_8025F570) * D_80270648);
+        newAccum = gStickScrollAccum + (f32) ((((f64) (f32) (s16) gStickScrollAxis / D_80270640) / (f64) gStickScrollRate) * D_80270648);
         accumD = (f64) newAccum;
         gStickScrollAccum = newAccum;
         if (accumD < D_80270650) {
@@ -47,3 +47,4 @@ block_10:
     }
     return (f32) (((f64) gStickScrollIndex * (D_80270670 / (f64) (f32) (itemCount - 1))) - D_80270678);
 }
+

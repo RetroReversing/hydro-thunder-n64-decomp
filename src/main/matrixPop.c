@@ -1,12 +1,12 @@
-#include "common_local_source_657129998205.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern s32 matrixStackTop;
 extern s32 matrixOpCount;
 extern s32 matrixDepth;
 
-void matrixPop(void) {
-    s32 a = matrixStackTop - 0x6C;
+/* Pops the matrix stack: moves the stack top back by one 0x6C-byte matrix entry and updates the op count and depth. */ void matrixPop(void) {
+    s32 newStackTop = matrixStackTop - 0x6C;
     matrixOpCount += 1;
-    matrixStackTop = a;
+    matrixStackTop = newStackTop;
     matrixDepth -= 1;
 }

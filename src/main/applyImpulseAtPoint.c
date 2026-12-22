@@ -1,5 +1,5 @@
-#include "common_local_source_657129997250.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -40,3 +40,4 @@ M2C_UNK vec3Cross(f32 *, f32 *, void *);        /* extern */
     M2C_FIELD(body, f32 *, 0x80) = (f32) (M2C_FIELD(body, f32 *, 0x80) + torque[1]);
     M2C_FIELD(body, f32 *, 0x84) = (f32) (M2C_FIELD(body, f32 *, 0x84) + torque[2]);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in __osPackRequestData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_802A7510[];
 extern u8 __osMaxControllers;
@@ -40,3 +40,4 @@ typedef struct {
     }
     *(u8 *) reqOut = 0xFE;
 }
+

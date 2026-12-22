@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osStartThread in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osStartThread in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osStartThread in Glover (local match library) (matched), with its names changed by decompdecomp */
@@ -73,3 +73,4 @@ void osStartThread(OSThread *thread) {
 
     __osRestoreInt(savedIntMask);
 }
+

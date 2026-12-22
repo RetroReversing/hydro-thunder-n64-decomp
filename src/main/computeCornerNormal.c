@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK vec3Sub(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8021458C(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+M2C_UNK vec3Midpoint(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 M2C_UNK normalizeVec3OrAxisX(s32);                         /* extern */
-M2C_UNK func_8021D238(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK perpendicularXZUnit(M2C_UNK *, M2C_UNK *);        /* extern */
 
 /* Computes a corner normal at cornerPt from the edges to prevPt and nextPt: the two edge results are averaged and normalized into outNormal. */ /* Computes a corner normal at cornerPt from its two edges: each edge gets a unit normal, and their normalized average is written to outNormal. */ void computeCornerNormal(s32 outNormal, M2C_UNK prevPt, M2C_UNK cornerPt, M2C_UNK nextPt) {
     u8 edgeIn[0x10];
@@ -31,8 +31,9 @@ M2C_UNK func_8021D238(M2C_UNK *, M2C_UNK *);        /* extern */
 
     vec3Sub(edgeIn, cornerPt, prevPt);
     vec3Sub(edgeOut, nextPt, cornerPt);
-    func_8021D238(normIn, edgeIn);
-    func_8021D238(normOut, edgeOut);
-    func_8021458C(outNormal, normIn, normOut);
+    perpendicularXZUnit(normIn, edgeIn);
+    perpendicularXZUnit(normOut, edgeOut);
+    vec3Midpoint(outNormal, normIn, normOut);
     normalizeVec3OrAxisX(outNormal);
 }
+

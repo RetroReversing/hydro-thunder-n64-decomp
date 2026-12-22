@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801C3FA4(s32);                         /* extern */
-M2C_UNK func_801E9544(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_80208D94(void *);                      /* extern */
+M2C_UNK releaseThreeRecordLinks(s32);                         /* extern */
+M2C_UNK unlinkObjectFromList(M2C_UNK *, void *);           /* extern */
+M2C_UNK releaseCellLinkList(void *);                      /* extern */
 M2C_UNK func_8021BF0C();                            /* extern */
-M2C_UNK func_8021FFD8(s32);                         /* extern */
-extern M2C_UNK D_802A8750;
+M2C_UNK releaseHullObject(s32);                         /* extern */
+extern M2C_UNK gAudioObjectList;
 
 /* Frees the object's two owned resources and its sub-block, unlinks it from the global list, and sets the released flag (0x8000). */ void releaseObjectResources(void *object) {
     s32 resourceA;
@@ -32,13 +32,14 @@ extern M2C_UNK D_802A8750;
     func_8021BF0C();
     resourceA = M2C_FIELD(object, s32 *, 0x18);
     if (resourceA != 0) {
-        func_8021FFD8(resourceA);
+        releaseHullObject(resourceA);
     }
     resourceB = M2C_FIELD(object, s32 *, 0x20);
     if (resourceB != 0) {
-        func_801C3FA4(resourceB);
+        releaseThreeRecordLinks(resourceB);
     }
-    func_80208D94(object + 0x68);
-    func_801E9544(&D_802A8750, object);
+    releaseCellLinkList(object + 0x68);
+    unlinkObjectFromList(&gAudioObjectList, object);
     M2C_FIELD(object, s32 *, 0) = (s32) (M2C_FIELD(object, s32 *, 0) | 0x8000);
 }
+

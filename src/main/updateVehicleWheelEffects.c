@@ -1,5 +1,5 @@
-#include "common_local_source_657129996566.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #define FLD(p, type, off) (*(type *) ((char *) (p) + (off)))
 
 s32 drawPartByIndex(s32, s32, s32);
@@ -62,3 +62,4 @@ extern f32 D_802754A0[];
         }
     }
 }
+

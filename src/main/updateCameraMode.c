@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,11 +12,11 @@ M2C_UNK initCamera();
 M2C_UNK refreshCameraMatrices(M2C_UNK *);
 extern u16 effectTrackState;
 extern u8 effectTrackSlot;
-extern M2C_UNK D_8027A0F8;
+extern M2C_UNK sHeadingState;
 extern s32 effectTrackParam0;
 extern s32 effectTrackParam1;
 extern s32 effectTrackParam2;
-extern s32 D_8027A198;
+extern s32 sDefaultVec3;
 extern s32 sEffectTrackHeight;
 extern s32 D_8027A1A0;
 extern s32 D_8027A1A4;
@@ -42,22 +42,22 @@ extern s32 D_802C4DCC;
     case 14:
     case 15:
         modeParam = &D_8027A1A4;
-        initCamera(&D_8027A0F8, *modeParam, D_8027A1A8, D_8027A1AC, 0, 0, 0);
-        refreshCameraMatrices(&D_8027A0F8);
-        updateCameraAngles(&D_8027A0F8, modeParam, &D_8027A198);
+        initCamera(&sHeadingState, *modeParam, D_8027A1A8, D_8027A1AC, 0, 0, 0);
+        refreshCameraMatrices(&sHeadingState);
+        updateCameraAngles(&sHeadingState, modeParam, &sDefaultVec3);
         return;
     case 6:
-        initCamera(&D_8027A0F8, D_8027A198, sEffectTrackHeight, D_8027A1A0,
+        initCamera(&sHeadingState, sDefaultVec3, sEffectTrackHeight, D_8027A1A0,
                       *(s32 *)((u8 *)&D_802C4DCC + effectTrackSlot * 0x330) + effectTrackParam0, effectTrackParam1, effectTrackParam2);
-        refreshCameraMatrices(&D_8027A0F8);
+        refreshCameraMatrices(&sHeadingState);
         drawCameraViewport();
         return;
     case 5:
     case 7:
     case 12:
     case 13:
-        initCamera(&D_8027A0F8, D_8027A198, sEffectTrackHeight, D_8027A1A0, effectTrackParam0, effectTrackParam1, effectTrackParam2);
-        refreshCameraMatrices(&D_8027A0F8);
+        initCamera(&sHeadingState, sDefaultVec3, sEffectTrackHeight, D_8027A1A0, effectTrackParam0, effectTrackParam1, effectTrackParam2);
+        refreshCameraMatrices(&sHeadingState);
         drawCameraViewport();
         return;
     case 0:
@@ -65,3 +65,4 @@ extern s32 D_802C4DCC;
         return;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996854.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void matrixPushConcat(s32);
 void setNodeRotationFromMatrix(void *);
 void *drawPartList(void *, s32, s32);

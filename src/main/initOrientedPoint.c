@@ -1,5 +1,5 @@
-#include "common_local_source_657129998199.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void* copyVec3(f32*, f32*);
 void setVec3(void *, f32, f32, f32);
 
@@ -11,3 +11,4 @@ void *initOrientedPoint(void *point, s32 pos, s32 dir) {
     setVec3((s8 *)point + 0x84, 0.0f, 1.0f, 0.0f);
     return point;
 }
+

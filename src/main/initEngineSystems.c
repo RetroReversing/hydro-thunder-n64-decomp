@@ -1,5 +1,5 @@
-#include "common_local_source_657129997194.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ M2C_UNK flushCallbackRecords();                            /* extern */
 M2C_UNK func_801E2584();                            /* extern */
 M2C_UNK func_801E3048();                            /* extern */
 M2C_UNK initSineTable();                            /* extern */
-M2C_UNK func_801EC878();                            /* extern */
+M2C_UNK resetEntryLists();                            /* extern */
 s32 getFreeRamBytes();                                /* extern */
 M2C_UNK initDynamicPools();                            /* extern */
 extern s32 gSystemsReady;
@@ -33,10 +33,11 @@ extern s32 gHeapStart;
     initDynamicPools();
     initSineTable();
     func_801E3048();
-    func_801EC878();
+    resetEntryLists();
     gSystemsReady = 1;
     if (func_801E2100(gHeapStart, getFreeRamBytes(), 0, 0, 1, 2) != 0) {
         func_801E2584();
         flushCallbackRecords();
     }
 }
+

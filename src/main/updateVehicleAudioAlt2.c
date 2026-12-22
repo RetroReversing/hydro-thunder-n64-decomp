@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,7 +24,7 @@ s32 isSoundTagActive(M2C_UNK);                         /* extern */
 s32 func_801C02DC(M2C_UNK);                         /* extern */
 M2C_UNK playVehicleCue(s32 *, M2C_UNK);              /* extern */
 s32 spawnSoundEffect(void *, M2C_UNK, f32, f32, s32, s32); /* extern */
-M2C_UNK func_801C52A0(s32);                         /* extern */
+M2C_UNK releaseSoundNode(s32);                         /* extern */
 extern M2C_UNK D_80256090;
 extern s32 activeMeterSlot;
 extern M2C_UNK gEffectRecords;
@@ -85,7 +85,7 @@ void updateVehicleAudioAlt2(void *arg0) {
         if ((((VehicleAudioRec *) arg0)->soundRequests) & 2) {
             (((VehicleAudioState2 *) audio)->engineTimer) = 0x5A;
             if ((((VehicleAudioState2 *) audio)->effectSoundId) != 0) {
-                func_801C52A0((((VehicleAudioState2 *) audio)->effectHandle));
+                releaseSoundNode((((VehicleAudioState2 *) audio)->effectHandle));
                 (((VehicleAudioState2 *) audio)->effectSoundId) = 0;
             }
             stopSoundSlotsByTag(9);
@@ -137,7 +137,7 @@ void updateVehicleAudioAlt2(void *arg0) {
         (((VehicleAudioState2 *) audio)->engineTimer) = 0;
         (((VehicleAudioState2 *) audio)->playTimer) = 0;
         if ((((VehicleAudioState2 *) audio)->effectSoundId) != 0) {
-            func_801C52A0((((VehicleAudioState2 *) audio)->effectHandle));
+            releaseSoundNode((((VehicleAudioState2 *) audio)->effectHandle));
             (((VehicleAudioState2 *) audio)->effectSoundId) = 0;
         }
         if ((((VehicleAudioRec *) arg0)->soundRequests) & 2) {

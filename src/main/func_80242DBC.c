@@ -1,9 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002CF0C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096D9C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 computeVoiceModulation(s32, s32);
-s32 func_80096D7C(s32 a) { return computeVoiceModulation(a,a+268)&0xffff; }
-s32 func_80242DBC(s32 a) { return computeVoiceModulation(a,a+286)&0xffff; }
-s32 func_80096DBC(s32 a) { return computeVoiceModulation(a,a+304)&0xffff; }
-s32 func_80096DDC(s32 a) { return computeVoiceModulation(a,a+322)&0xffff; }
+
+/* Returns the low 16 bits of the modulation computed for this voice at offset 286. */
+s32 func_80242DBC(s32 voice) { return computeVoiceModulation(voice, voice + 286) & 0xffff; }

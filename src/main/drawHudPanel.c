@@ -1,5 +1,5 @@
-#include "common_local_source_657129998116.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,8 +27,8 @@ extern s32 D_80289D00;
 extern s32 *D_80289D50;
 extern s32 *D_80289D78;
 extern s32 *D_80289D7C;
-extern s32 D_802B61D4;
-extern s32 D_802B61D8;
+extern s32 gChannelVolumeScale;
+extern s32 gVolumeScale;
 
 /* Draws the HUD panel: three corner sprites, three item slots lit when the selected slot matches and an item is held, then the corner icons. */ void drawHudPanel(void) {
     s32 slot0Active;
@@ -42,12 +42,12 @@ extern s32 D_802B61D8;
     if (gHudSelectedSlot[0] == 0) {
         slot0Active = gHudHasItem != 0;
     }
-    drawHudItemSlot(0x64, 0, D_802B61D4, slot0Active);
+    drawHudItemSlot(0x64, 0, gChannelVolumeScale, slot0Active);
     slot1Active = 0;
     if (gHudSelectedSlot[0] == 1) {
         slot1Active = gHudHasItem != 0;
     }
-    drawHudItemSlot(0x78, 1, D_802B61D8, slot1Active);
+    drawHudItemSlot(0x78, 1, gVolumeScale, slot1Active);
     slot2Active = 0;
     if (gHudSelectedSlot[0] == 2) {
         slot2Active = gHudHasItem != 0;
@@ -55,3 +55,4 @@ extern s32 D_802B61D8;
     drawHudItemSlot(0x8C, 6, -1, slot2Active);
     drawHudCornerIcons(D_80289D00, 1);
 }
+

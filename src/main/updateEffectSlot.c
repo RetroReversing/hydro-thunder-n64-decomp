@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 func_801AEDC4(void *, void *, s32 *, s32 *);
 s32 setStickInputs(void *, s32, f32, s32);
 extern char effectSlots[];
@@ -16,3 +16,4 @@ extern char effectSlots[];
         setStickInputs(slot + 0x2C, outA, scale, 0);
     }
 }
+

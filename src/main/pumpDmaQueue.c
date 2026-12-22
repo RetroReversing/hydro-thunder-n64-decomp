@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8001FECC in TARZAN (matched), with its names changed by decompdecomp */
 /* identical to func_8000B5E0 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -39,3 +39,4 @@ extern u8 gDmaDoneQueue[];
     }
     return started;
 }
+

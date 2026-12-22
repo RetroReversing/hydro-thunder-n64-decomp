@@ -1,5 +1,5 @@
-#include "common_local_source_657129996507.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -35,3 +35,4 @@ void drawYawRotatedPart(void *part) {
     drawPartList(*(s32 *) ((u8 *) part + 0xC), 0xF, 1);
     matrixPopN(2);
 }
+

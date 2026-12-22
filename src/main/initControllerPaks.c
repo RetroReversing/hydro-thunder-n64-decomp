@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802139C0(void); /* matched callee */
+void waitPakMessage(void); /* matched callee */
 s32 osMotorInit(void *, void *, int); /* matched callee */
 M2C_UNK func_8020964C();                            /* extern */
-M2C_UNK func_8020C6B0();                            /* extern */
-M2C_UNK func_802139EC();                            /* extern */
+M2C_UNK clearPortRecords();                            /* extern */
+M2C_UNK startPakRead();                            /* extern */
 s32 osPfsInitPak(M2C_UNK *, M2C_UNK *, s32);        /* extern */
 extern s32 gMenuResult;
 extern M2C_UNK pakMesgQueue;
@@ -34,7 +34,7 @@ extern M2C_UNK rumblePakState;
     s32 motorTries;
     s32 port;
 
-    func_802139C0();
+    waitPakMessage();
     port = 0;
     if (gMenuResult > 0) {
         do {
@@ -53,6 +53,7 @@ loop_3:
             port += 1;
         } while (port < gMenuResult);
     }
-    func_802139EC();
-    func_8020C6B0();
+    startPakRead();
+    clearPortRecords();
 }
+

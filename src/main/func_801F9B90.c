@@ -1,5 +1,5 @@
-#include "common_local_source_657129997429.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8027E208;
-extern s32 D_8027E268;
+extern M2C_UNK gSlotTable;
+extern s32 collisionModelHandle;
 
-void func_801F9B90(void) {
-    u32 var_v1;
+/* Clears the first word of each of the three 0x20-byte slots in gSlotTable and zeroes the word at D_8027E268. */ void func_801F9B90(void) {
+    u32 slotOffset;
 
-    var_v1 = 0;
+    slotOffset = 0;
     do {
-        *((M2C_UNK *)((s8 *)&D_8027E208 + var_v1)) = 0;
-        var_v1 += 0x20;
-    } while (var_v1 < 0x60U);
-    D_8027E268 = 0;
+        *((M2C_UNK *)((s8 *)&gSlotTable + slotOffset)) = 0;
+        slotOffset += 0x20;
+    } while (slotOffset < 0x60U);
+    collisionModelHandle = 0;
 }
+

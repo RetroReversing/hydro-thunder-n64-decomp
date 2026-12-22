@@ -1,5 +1,5 @@
-#include "common_local_source_657129997392.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,8 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK accumulateSegmentLength(s32, void *);                 /* extern */
 s32 func_801F4B80(void *);                          /* extern */
 
-s32 func_801F4D64(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s32 *, 0x14) = 0;
-    accumulateSegmentLength(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, M2C_UNK **, 4));
-    return func_801F4B80(arg0) != 0;
+/* Clears the accumulated length on the node's first child, measures the segment length from the second child, then runs the recursive layout pass (func_801F4B80) and returns whether it succeeded. */ s32 func_801F4D64(void *node) {
+    M2C_FIELD(M2C_FIELD(node, M2C_UNK **, 4), s32 *, 0x14) = 0;
+    accumulateSegmentLength(M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, M2C_UNK **, 4));
+    return func_801F4B80(node) != 0;
 }
+

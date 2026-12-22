@@ -1,5 +1,5 @@
-#include "common_local_source_657129996316.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void loadModelTable(void *, s32);
 
 typedef struct {
@@ -7,19 +7,20 @@ typedef struct {
     s32 pad;
 } Entry_801AB200;
 
-extern Entry_801AB200 D_8025618C[];
+extern Entry_801AB200 gModelTable[];
 
-void func_801AB200(void *arg0) {
-    void *cur = arg0;
-    u32 i = 0;
-    s32 off = 0;
+/* Fills gModelTable with 16 consecutive pointers into block, clears block's word at 0x40, and loads the table with loadModelTable. */ void func_801AB200(void *block) {
+    void *part = block;
+    u32 index = 0;
+    s32 tableOff = 0;
 
-    *(s32 *)((char *)arg0 + 0x40) = 0;
+    *(s32 *)((char *)block + 0x40) = 0;
     do {
-        *(void **)((char *)D_8025618C + off) = cur;
-        cur = (char *)cur + 4;
-        i++;
-        off += 8;
-    } while (i < 0x10);
-    loadModelTable(D_8025618C, 0);
+        *(void **)((char *)gModelTable + tableOff) = part;
+        part = (char *)part + 4;
+        index++;
+        tableOff += 8;
+    } while (index < 0x10);
+    loadModelTable(gModelTable, 0);
 }
+

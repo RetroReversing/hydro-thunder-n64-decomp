@@ -1,14 +1,15 @@
-#include "common_local_source_657129998136.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+/* Records value in sLoadStepLog for the current load step. */
+extern s32 sLoadStepCount;
+extern s32 sLoadStepLog[];
 
-extern s32 D_80264C80;
-extern s32 D_802B4C88[];
-
-void func_8022E73C(s32 arg0) {
-    s32 temp_v0;
+void func_8022E73C(s32 value) {
+    s32 count;
     s32 idx;
 
-    temp_v0 = D_80264C80;
-    D_80264C80 = temp_v0;
-    idx = temp_v0 - 1;
-    D_802B4C88[idx] = arg0;
+    count = sLoadStepCount;
+    sLoadStepCount = count;
+    idx = count - 1;
+    sLoadStepLog[idx] = value;
 }

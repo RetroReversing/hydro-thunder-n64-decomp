@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 effectTimerRunning(void *arg0) {
-    u32 temp_v0;
+/* Advances the effect timer's tick count (field 0x10); returns 1 while it is below the limit read through the timer's first field, else restarts it at 1 and returns 0. */ s32 effectTimerRunning(void *timer) {
+    u32 ticks;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10) + 1;
-    M2C_FIELD(arg0, u32 *, 0x10) = temp_v0;
-    if (temp_v0 >= (u16) *M2C_FIELD(arg0, u16 **, 0)) {
-        M2C_FIELD(arg0, u32 *, 0x10) = 1U;
+    ticks = M2C_FIELD(timer, u32 *, 0x10) + 1;
+    M2C_FIELD(timer, u32 *, 0x10) = ticks;
+    if (ticks >= (u16) *M2C_FIELD(timer, u16 **, 0)) {
+        M2C_FIELD(timer, u32 *, 0x10) = 1U;
         return 0;
     }
     return 1;
 }
+

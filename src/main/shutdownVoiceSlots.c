@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 s32 func_801C0DD8(void); /* matched callee */
 s32 releaseVoiceSlot(s32); /* matched callee */
-s32 func_801C0E78(void); /* matched callee */
+s32 playbackNoopHook(void); /* matched callee */
 M2C_UNK flushVoiceUpdates();                            /* extern */
 extern s32 slotSystemEnabled;
 
@@ -34,9 +34,10 @@ s32 shutdownVoiceSlots(void) {
             releaseVoiceSlot(slot);
             slot += 1;
         } while (slot < 4);
-        func_801C0E78();
+        playbackNoopHook();
         func_801C0DD8();
         slotSystemEnabled = 0;
     }
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997472.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -25,3 +25,4 @@ void *func_801FE7A4(s32);
     }
     return 0;
 }
+

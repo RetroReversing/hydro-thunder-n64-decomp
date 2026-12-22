@@ -1,9 +1,9 @@
-#include "common_local_source_657129996931.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern void setObjectMode(void *, s32);
+extern void setFlagMaybePlaySound(void *, s32, void *);
 
-extern void func_801F5D9C(void *, s32);
-extern void func_802009F0(void *, s32, void *);
-
-/* Advances the open/close state machine (0 closed, 1 opening, 2 open, 3 closing) by one tick. Positive owner speed steps forward and counts up to the end frame; negative speed reverses. Sets the new state through func_801F5D9C. */ void updateOpenCloseState(void *ctrl, void *owner) {
+/* Advances the open/close state machine (0 closed, 1 opening, 2 open, 3 closing) by one tick. Positive owner speed steps forward and counts up to the end frame; negative speed reverses. Sets the new state through setObjectMode. */ void updateOpenCloseState(void *ctrl, void *owner) {
     s32 curState;
     s32 newState;
     void *subState;
@@ -37,7 +37,7 @@ adv:
         }
         *(u16 *)((u8 *)ctrl + 0x8) = 2;
         *(s8 *)((u8 *)ctrl + 0x21) = 2;
-        func_802009F0((u8 *)owner + 0x18, *(s32 *)owner & 2, ctrl);
+        setFlagMaybePlaySound((u8 *)owner + 0x18, *(s32 *)owner & 2, ctrl);
         subState = (u8 *)owner + 0xE4;
         newState = 2;
         goto call;
@@ -72,5 +72,6 @@ st3:
     subState = (u8 *)owner + 0xE4;
     newState = 0;
 call:
-    func_801F5D9C(subState, newState);
+    setObjectMode(subState, newState);
 }
+

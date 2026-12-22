@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void osCreateMesgQueue(void *, s32, s32);
 s32 osRecvMesg(void *, void *, s32);
 s32 pumpDmaQueue(void);
@@ -31,3 +31,4 @@ extern s32 D_802CA818;
         osSendMesg(replyMsg, 0, 1);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct {
     s32 id;            /* 0x000 */
     u8 pad4[0x10C];
@@ -37,7 +37,7 @@ static inline s32 findSoundEntity(s32 id) {
 
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
 static inline void storeSoundEntityWords(s32 arg0, s32 arg1, s32 arg2) {
     arg0 = findSoundEntity(arg0);
@@ -56,9 +56,10 @@ static inline void storeSoundEntityWords(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Stores two parameter words in the sound entity matched by id, under the worker lock. */
 void setSoundEntityParams(s32 id, s32 param1, s32 param2) {
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         workerLockAcquire();
         storeSoundEntityWords(id, param1, param2);
         workerLockRelease();
     }
 }
+

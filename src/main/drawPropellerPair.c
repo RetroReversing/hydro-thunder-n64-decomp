@@ -1,5 +1,5 @@
-#include "common_local_source_657129996827.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 spinStepFromSpeed(f32);
 s32 drawPartList(void *, s32, s32);
 s32 initRotatedNode(s32 *, s32, f32, f32, f32);
@@ -55,3 +55,4 @@ typedef struct {
         matrixPop();
     }
 }
+

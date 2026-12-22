@@ -1,5 +1,5 @@
-#include "common_local_source_657129997695.h"
-
+#include "decompdecomp_sync_72ed25d6070cd137862f.h"
+#line 1 "func.c"
 extern void setScreenVisible(int);
 extern void *Amemset(void *, int, unsigned int);
 extern void osInitialize(void);

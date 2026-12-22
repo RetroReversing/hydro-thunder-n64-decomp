@@ -1,5 +1,5 @@
-#include "common_local_source_657129998097.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 extern void *D_80289364;
 
-s32 func_8022C9CC(void) {
+/* Returns the +0xC word of the entry selected by the byte at +3 in the table at D_80289364. */ s32 func_8022C9CC(void) {
     return M2C_FIELD(((M2C_FIELD(D_80289364, u8 *, 3) * 4) + D_80289364), s32 *, 0xC);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to startControllerRead (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800853A0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8007B960 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -18,8 +18,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK getObjectHeading(M2C_UNK *);                      /* extern */
-extern M2C_UNK D_8027A0F8;
+extern M2C_UNK sHeadingState;
 
-void func_801D87C4(void) {
-    getObjectHeading(&D_8027A0F8);
+/* Recomputes the heading of the shared state object; the result is not stored. */ void func_801D87C4(void) {
+    getObjectHeading(&sHeadingState);
 }
+

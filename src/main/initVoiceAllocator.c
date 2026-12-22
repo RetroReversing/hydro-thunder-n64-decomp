@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to initVoiceAllocator in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s8 sFreeVoiceHead; extern char D_802AAF62[]; extern u8 sVoiceBucketHeads[]; extern u16 sFirstVoiceGroup; extern s8 D_802BADB4; extern s8 D_802C1870; extern s8 sVoiceUsedTail; typedef struct { u8 prev; u8 next; u16 active; } Links;
 extern Links sVoiceLinks[]; extern u8 audioRingVoiceCount;

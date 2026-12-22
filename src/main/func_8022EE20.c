@@ -1,12 +1,12 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern char sRowTextBuffer[];
+extern void *sVisibleRowPointers[];
 
-extern char D_80264620[];
-extern void *D_80264828[];
+/* Points the 8 visible row slots at consecutive 32-byte rows of sRowTextBuffer, starting at firstRow. */ void func_8022EE20(s32 firstRow) {
+    s32 row;
 
-void func_8022EE20(s32 arg0) {
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
-        D_80264828[i] = D_80264620 + ((i + arg0) << 5);
+    for (row = 0; row < 8; row++) {
+        sVisibleRowPointers[row] = sRowTextBuffer + ((row + firstRow) << 5);
     }
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* Inserts a key into the sorted entry table, bumping its count if it is already present. The
  * table is split into buckets of 64 keys, each bucket storing where its run starts. Returns 1 when
  * a new entry was added, 0 when the key already existed or the table is full. */

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997907.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80208D94(s32);                         /* extern */
+M2C_UNK releaseCellLinkList(s32);                         /* extern */
 
-void releaseCell(void *arg0) {
-    if (arg0 != NULL) {
-        func_80208D94(arg0 + 0x70);
-        M2C_FIELD(arg0, s8 *, 0x128) = 0;
+/* Releases the links held by a cell's list and marks the cell inactive. */ void releaseCell(void *cell) {
+    if (cell != NULL) {
+        releaseCellLinkList(cell + 0x70);
+        M2C_FIELD(cell, s8 *, 0x128) = 0;
     }
 }
+

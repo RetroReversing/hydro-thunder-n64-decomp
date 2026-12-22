@@ -1,12 +1,12 @@
-#include "common_local_source_657129998370.h"
-
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
 /* adapted from similar verified C in retargetMatchingVoices in TWINE (matched), with its names changed by decompdecomp */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 audioVoiceIsActive(u32);
-void func_802428C4(u8, u8, u8);
+void setBankedTableByte(u8, u8, u8);
 void voiceListRemove(void *, s32);
 s32 allocVoice(void *);
-void func_80244494(void *);
+void updateClipLookup(void *);
 extern u8 sVoiceTable[];
 extern u8 gVoicePrevTable[];
 extern u8 audioRingVoiceCount;
@@ -72,8 +72,9 @@ voiceBase += 0x1A0;
 } while (index < (u8) audioRingVoiceCount);
 }
 if (firstHandle != -1) {
-func_80244494(prevVoice);
-func_802428C4(M2C_FIELD(prevVoice, u8 *, 0x4A), M2C_FIELD(prevVoice, u8 *, 0x4B), M2C_FIELD(prevVoice, u8 *, 0x51));
+updateClipLookup(prevVoice);
+setBankedTableByte(M2C_FIELD(prevVoice, u8 *, 0x4A), M2C_FIELD(prevVoice, u8 *, 0x4B), M2C_FIELD(prevVoice, u8 *, 0x51));
 }
 return firstHandle;
 }
+

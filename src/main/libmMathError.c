@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800BBF60 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
@@ -40,3 +40,4 @@ extern s32 mathErrno;
     }
     return __repair_frame.f28;
 }
+

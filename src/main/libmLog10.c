@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800A1A58 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80079838 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AAE88 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -20,6 +20,6 @@ typedef s32 M2C_UNK32;
 f64 func_802521A0();                                /* extern */
 extern f64 D_802739C8;
 
-f64 libmLog10(void) {
+/* Base-10 logarithm: the natural log from func_802521A0 scaled by 1/ln(10). */ f64 libmLog10(void) {
     return func_802521A0() * D_802739C8;
 }

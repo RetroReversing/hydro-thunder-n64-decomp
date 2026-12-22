@@ -1,5 +1,5 @@
-#include "common_local_source_657129996345.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 s32 loadNamedModel(M2C_UNK *);                       /* extern */
 
-void func_801AC9CC(s32 *arg0) {
-    *arg0 = loadNamedModel("GGFCOPBFLH0");
+/* Loads the glow effect model named "GGFCOPBFLH0" and stores its id in *modelId. */ void func_801AC9CC(s32 *modelId) {
+    *modelId = loadNamedModel("GGFCOPBFLH0");
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997479.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,18 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801FEE48();                            /* extern */
+M2C_UNK initEffectSlots();                            /* extern */
 extern s32 D_8027E2F0;
 extern s32 D_8027E2F4;
 extern s32 D_8027E2F8;
 extern s32 activeMeterSlot;
 extern s32 D_802B0854;
 
-void func_801FEDA0(void) {
-    func_801FEE48();
+/* Reinitializes the effect slot table, then clears the effect state flags and sets the active meter slot to 0. */ void func_801FEDA0(void) {
+    initEffectSlots();
     D_802B0854 = 1;
     D_8027E2F8 = 1;
     activeMeterSlot = 0;
     D_8027E2F0 = 0;
     D_8027E2F4 = 0;
 }
+

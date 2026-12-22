@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getEffectTrackPoint(void *arg0) {
-    s32 temp_a1;
-    s32 var_v0;
+/* Returns the address of the current 12-byte track point of effect (index at +2 into the array at +4), or 0 when there is no array. */ s32 getEffectTrackPoint(void *effect) {
+    s32 points;
+    s32 point;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
-    var_v0 = 0;
-    if (temp_a1 != 0) {
-        var_v0 = temp_a1 + (M2C_FIELD(arg0, u16 *, 2) * 0xC);
+    points = M2C_FIELD(effect, s32 *, 4);
+    point = 0;
+    if (points != 0) {
+        point = points + (M2C_FIELD(effect, u16 *, 2) * 0xC);
     }
-    return var_v0;
+    return point;
 }
+

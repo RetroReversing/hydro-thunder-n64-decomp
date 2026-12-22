@@ -1,7 +1,7 @@
-#include "common_local_source_657129997614.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+void initTrackView(f32, s32);
 
-void func_802149C0(f32, s32);
-
-void func_80205EB8(void) {
-    func_802149C0(12000.0f, 0x4000);
+/* Starts the track view with the default 12000 distance and angle 0x4000. */ void func_80205EB8(void) {
+    initTrackView(12000.0f, 0x4000);
 }

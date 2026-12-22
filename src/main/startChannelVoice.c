@@ -1,7 +1,7 @@
-#include "common.h"
-
-s32 func_8022CD40(s32);
-s32 func_8022CD98(s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+s32 scaleVolumeLevel(s32);
+s32 scaleToVolume7Bit(s32);
 s32 setVoiceVolumeLocked(s32, u8);
 s32 allocSoundVoice(s32, s32, s32);
 s32 stopChannelVoice(s32, s32);
@@ -23,10 +23,10 @@ extern s32 sChannelFlags[];
         stopChannelVoice(channel, arg1);
     }
     if (flags & 0x40000000) {
-        volume = func_8022CD98((s32) (rawVolume >> 1));
+        volume = scaleToVolume7Bit((s32) (rawVolume >> 1));
         *voiceSlot = allocSoundVoice((flagsMasked - 1) & 0xFFFF, 0xFF, 0x40);
     } else {
-        *voiceSlot = allocSoundVoice((flagsMasked - 1) & 0xFFFF, func_8022CD40(0x7F) & 0xFF, 0x40);
+        *voiceSlot = allocSoundVoice((flagsMasked - 1) & 0xFFFF, scaleVolumeLevel(0x7F) & 0xFF, 0x40);
         volume = (s32) (rawVolume >> 1);
     }
     voiceId = sChannelVoiceIds[channel];
@@ -36,3 +36,4 @@ extern s32 sChannelFlags[];
         sChannelFlags[channel] = flags;
     }
 }
+

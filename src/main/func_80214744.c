@@ -1,6 +1,5 @@
-#include "common_local_source_657129997851.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,9 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 vec3Cross();                                /* extern */
-M2C_UNK normalizeVec3OrAxisX(s32);                         /* extern */
+void *vec3Cross(f32 *out, f32 *a, f32 *b);      /* extern */
+void *normalizeVec3OrAxisX(f32 *vec);           /* extern */
 
-void func_80214744(void) {
-    normalizeVec3OrAxisX(vec3Cross());
+/* Writes the cross product a x b to out and normalizes it in place. */
+void func_80214744(f32 *out, f32 *a, f32 *b) {
+    normalizeVec3OrAxisX(vec3Cross(out, a, b));
 }
+

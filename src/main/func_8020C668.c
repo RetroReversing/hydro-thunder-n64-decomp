@@ -1,6 +1,5 @@
-#include "common_local_source_657129997743.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,17 +18,18 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK tickEntryList();                            /* extern */
-M2C_UNK func_8020B978(M2C_UNK);                     /* extern */
-M2C_UNK func_8020C2E4(M2C_UNK);                     /* extern */
+M2C_UNK buildFrameDisplayList(M2C_UNK);                     /* extern */
+M2C_UNK finishFrameDisplayList(M2C_UNK);                     /* extern */
 
+/* Runs ten startup frames: builds and finishes a display list each time and ticks the entry list. */
 void func_8020C668(void) {
-    s32 var_s0;
+    s32 frameIndex;
 
-    var_s0 = 0;
+    frameIndex = 0;
     do {
-        func_8020B978(1);
-        func_8020C2E4(1);
-        var_s0 += 1;
+        buildFrameDisplayList(1);
+        finishFrameDisplayList(1);
+        frameIndex += 1;
         tickEntryList();
-    } while (var_s0 < 0xA);
+    } while (frameIndex < 0xA);
 }

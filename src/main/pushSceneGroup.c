@@ -1,13 +1,13 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to pushSceneGroup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #define WORD(p) (*(s32 *)(p))
 #define HALF(p) (*(u16 *)(p))
 #define PROCESS(off,tab,call)     key = inline_fn((u16 *)((u32)WORD(group + off) + (u32)group) + 4);     while ((lookup = *key) != 0xffff) {         entry = data + WORD(data + tab);         while (WORD(entry) != -1) { if (HALF(entry + 4) == (u16)lookup) { found = entry; goto done##off; } entry += WORD(entry); } found = 0; done##off:;         if (found) { call; }         key++;     }
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s16 sceneGroupDepth;
 extern u8 *sceneGroupStack[];
-extern s32 func_80239478(s32);
+extern s32 resolveAddress(s32);
 extern u8 keyTableRegister(s32, s32);
 extern void acquireResourceEntry(u16, s32);
 extern void insertSortedEntry(u16, void *);
@@ -29,7 +29,7 @@ inline static u16 *inline_fn(u16 *arg0)
   s32 lookup;
   u8 *workerBlock;
   s32 keyId;
-  if (audioSeqEnabled && (sceneGroupDepth < 128))
+  if (gAudioSeqEnabled && (sceneGroupDepth < 128))
   {
     group = groupList;
     if (WORD(group) == (-1))
@@ -43,7 +43,7 @@ inline static u16 *inline_fn(u16 *arg0)
         sceneGroupStack[sceneGroupDepth] = group;
         PROCESS(8, 0, insertSortedEntry(HALF(key), found + 8));
         key = inline_fn((u16 *)((u32)WORD(group + 12) + (u32)group) + 4);
-        if (keyTableRegister(table, func_80239478(resource)))
+        if (keyTableRegister(table, resolveAddress(resource)))
         {
           while ((keyId = *(key++)) != 0xffff)
           {
@@ -68,3 +68,6 @@ inline static u16 *inline_fn(u16 *arg0)
   }
   return 0;
 }
+
+
+

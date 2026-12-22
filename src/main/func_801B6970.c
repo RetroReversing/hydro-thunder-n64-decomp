@@ -1,17 +1,18 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_80275300;
+extern s32 sSceneStepStates;
 
-void func_801B6970(void) {
-    char *var_v1;
-    u32 var_a0;
+/* Zeroes the five s32 scene step states in sSceneStepStates. */ void func_801B6970(void) {
+    char *entry;
+    u32 i;
 
-    var_a0 = 0;
-    var_v1 = &D_80275300;
+    i = 0;
+    entry = &sSceneStepStates;
     do {
-        *(s32 *)var_v1 = 0;
-        var_a0 += 1;
-        var_v1 += 4;
-    } while (var_a0 < 5U);
+        *(s32 *)entry = 0;
+        i += 1;
+        entry += 4;
+    } while (i < 5U);
 }
+

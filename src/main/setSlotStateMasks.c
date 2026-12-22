@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern u8 gSlotState;
 
 /* For each of the 13 slots, sets bit 0 of gSlotState when the slot is in activeMask and bit 1 when it is in flagMask. */ void setSlotStateMasks(s32 activeMask, s32 flagMask) {
@@ -37,3 +37,4 @@ extern u8 gSlotState;
         statePtr++;
     } while (slot < 13);
 }
+

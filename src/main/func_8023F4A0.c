@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800397E0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093220 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -19,21 +19,22 @@ typedef s32 M2C_UNK32;
 extern char audioRingVoices[];
 extern u8 audioRingVoiceCount;
 
-void func_8023F4A0(void) {
+/* Marks every audio ring voice as free by zeroing the first byte of each 24-byte voice record. */ void func_8023F4A0(void) {
 int __repair_literal;
 
-    s32 var_a0;
-    s32 var_v1;
+    s32 voiceOffset;
+    s32 voiceIndex;
 
-    var_v1 = 0;
+    voiceIndex = 0;
 __repair_literal = 0;
 
     if ((s32) audioRingVoiceCount > __repair_literal) {
-        var_a0 = 0;
+        voiceOffset = 0;
         do {
-            *(audioRingVoices + var_a0) = 0;
-            var_v1 += 1;
-            var_a0 += 0x18;
-        } while (var_v1 < (s32) audioRingVoiceCount);
+            *(audioRingVoices + voiceOffset) = 0;
+            voiceIndex += 1;
+            voiceOffset += 0x18;
+        } while (voiceIndex < (s32) audioRingVoiceCount);
     }
 }
+

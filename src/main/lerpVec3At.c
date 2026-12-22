@@ -1,5 +1,5 @@
-#include "common_local_source_657129997846.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* Linearly interpolates a 3D vector: out = from + (to - from) * t, and returns out. */ void *lerpVec3At(void *out, void *from, void *to, f32 t) {
     f32 *dst = out;
     f32 *fromVec = from;
@@ -16,3 +16,4 @@
     dst[2] = z;
     return out;
 }
+

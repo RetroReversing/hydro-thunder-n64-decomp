@@ -1,17 +1,18 @@
-#include "common_local_source_657129996568.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 drawPartList(s32, s32, s32);
 s32 initFixedNode(void *, s32, s32, s32);
 s32 matrixPushConcat(void *);
 void matrixPop(void);
 
-void func_801B95D4(void *arg0) {
-    u8 sp10[0x70];
-    s32 temp_a1;
+/* Builds a fixed transform node from the part's node id, pushes it, draws the owner's part list, and pops the matrix. */ void func_801B95D4(void *owner) {
+    u8 transform[0x70];
+    s32 nodeId;
 
-    temp_a1 = *(s32 *)(*(s32 *)((s8 *)arg0 + 0x10) + 4);
-    initFixedNode(sp10, temp_a1, 0, temp_a1);
-    matrixPushConcat(sp10);
-    drawPartList(*(s32 *)((s8 *)arg0 + 0xC), 0xF, 1);
+    nodeId = *(s32 *)(*(s32 *)((s8 *)owner + 0x10) + 4);
+    initFixedNode(transform, nodeId, 0, nodeId);
+    matrixPushConcat(transform);
+    drawPartList(*(s32 *)((s8 *)owner + 0xC), 0xF, 1);
     matrixPop();
 }
+

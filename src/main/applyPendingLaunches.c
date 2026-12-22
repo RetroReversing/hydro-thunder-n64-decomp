@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #define FLD(p, o, t) (*(t *)((u8 *)(p) + (o)))
 
 extern void *nextListNode(void *, s32);
-extern void func_801C3990(void);
+extern void triggerCameraKick(void);
 extern void vec2Normalize(f32 *);
 extern void *vec2Scale(f32 *, f32);
 extern s32 gObjectList;
@@ -34,7 +34,7 @@ void applyPendingLaunches(void) {
         }
         body = FLD(entry, 0x9C, void *);
         if ((s32) entry == sActiveSlot) {
-            func_801C3990();
+            triggerCameraKick();
         }
         vel[0] = FLD(FLD(body, 0xE0, void *), 0x24, f32);
         vel[1] = FLD(FLD(body, 0xE0, void *), 0x2C, f32);
@@ -50,3 +50,4 @@ void applyPendingLaunches(void) {
         }
     }
 }
+

@@ -1,7 +1,8 @@
-#include "common_local_source_657129997832.h"
-
-void *vec2Scale(void *arg0, f32 arg1) {
-    ((f32 *)arg0)[0] = ((f32 *)arg0)[0] * arg1;
-    ((f32 *)arg0)[1] = ((f32 *)arg0)[1] * arg1;
-    return arg0;
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+/* Scales a 2D float vector in place by scale. Returns vec. */
+void *vec2Scale(void *vec, f32 scale) {
+    ((f32 *)vec)[0] = ((f32 *)vec)[0] * scale;
+    ((f32 *)vec)[1] = ((f32 *)vec)[1] * scale;
+    return vec;
 }

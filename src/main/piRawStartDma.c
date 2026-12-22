@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800E3BE0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B72F0_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in pi_raw_start_dma in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ extern s32 osVirtualToPhysical(void *);
     *lenRegPtr = length - 1;
     return 0;
 }
+

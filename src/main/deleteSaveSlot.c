@@ -1,5 +1,5 @@
-#include "common_local_source_657129997802.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 initControllerPak(void);
 void startControllerRead(void);
 s32 osPfsDeleteFile(void *, u16, s32, s32, s32);

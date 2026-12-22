@@ -1,5 +1,5 @@
-#include "common_local_source_657129997778.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* Partial candidate from function #438086664926 in project #102; rechecked locally. */
 /* adapted from similar verified C in func_8009D0E0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_800BA790 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,8 +20,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK gStartMesgQueue;
+extern M2C_UNK heapLockQueue;
 
-void signalRumbleThread(void) {
-    osSendMesg(&gStartMesgQueue, 0, 0);
+/* Releases the heap lock by sending a token back to heapLockQueue; pairs with acquireHeapLock. */ void signalRumbleThread(void) {
+    osSendMesg(&heapLockQueue, 0, 0);
 }
+

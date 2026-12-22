@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 f32 safeSqrt(f32);
 
 /* Scales the three floats at vec to unit length; a near-zero vector becomes (1, 0, 0). */

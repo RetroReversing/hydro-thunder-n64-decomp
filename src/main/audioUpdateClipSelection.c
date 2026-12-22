@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002FE18 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioUpdateClipSelection in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 audioVoiceIsActive(u8);
 s32 randomU16Next(void);
 s32 func_80241A28(u32 *);
-s32 func_80241A38(u32 *, void *);
+s32 scaleDurationByTimeScale(u32 *, void *);
 
 /* Updates a voice's clip selection from its descriptor flags: picks a random or sequential clip index, then advances the voice's clip cursor. Returns 1 while a clip is active. */
 /* Updates a voice's clip selection from its descriptor flags: picks a random or sequential clip index, then advances the voice's clip cursor. Returns 1 while a clip is active. */ s32 audioUpdateClipSelection(void *voice, void *clipDesc) {
@@ -30,7 +30,7 @@ s32 func_80241A38(u32 *, void *);
         if (*(u16 *)clipDesc & 1) clipIdx = (randomU16Next() & 0xFFFF) % clipIdx;
         if (clipIdx != 0xFFFF) {
             if ((useRandom = (*(volatile u32 *)((s8 *)clipDesc + 4) >> 8) & 1) & 0xFF) func_80241A28(&clipIdx);
-            else func_80241A38(&clipIdx, voice);
+            else scaleDurationByTimeScale(&clipIdx, voice);
             if (useRandom & 0xFF) {
                 *(u32 *)((s8 *)voice + 0x9C) = *(u32 *)((s8 *)voice + 0xA4) + clipIdx;
             } else {

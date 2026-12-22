@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 setRotationFromSine(void *, s32);
 extern f32 sampleSurfaceHeight(s32, f32, f32);
 extern s32 func_802217C0(void *, s32);
@@ -27,3 +27,4 @@ extern f32 gSineTable;
         func_802217C0(bobNode, 0);
     }
 }
+

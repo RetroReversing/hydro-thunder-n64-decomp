@@ -1,5 +1,5 @@
-#include "common_local_source_657129997796.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 osRecvMesg(void *, void *, s32);
 s32 osPfsInitPak(void *, void *, s32);
 void clearPakHeaderCache(void);
@@ -29,3 +29,4 @@ block_4:
     }
     return saveStatus;
 }
+

@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void buildSineCosineTables(void);
-extern s32 D_80282F50;
+extern s32 gHeapMarkSet;
 extern s32 D_80282F54;
 extern s32 D_8028313C;
 extern s32 D_80283170;
@@ -42,6 +42,6 @@ extern s32 D_8028318C;
         index2 += 1;
     } while (index2 == 0);
     D_80282F54 = 0;
-    D_80282F50 = 0;
+    gHeapMarkSet = 0;
     return 1;
 }

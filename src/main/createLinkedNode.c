@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK initObjectList(void *, M2C_UNK);             /* extern */
 M2C_UNK appendToPool(s32, void *);                 /* extern */
-void *func_801E95CC(M2C_UNK *);                     /* extern */
+void *popListHead(M2C_UNK *);                     /* extern */
 extern M2C_UNK D_8027E010;
 
 /* Allocates a node from the pool, links it into parentGroup's list and the object's (+0x9C) list, stores object and parent in it, and initializes its 0x38-byte object list at +0xC. Returns the node. */ s32 createLinkedNode(s32 parentGroup, void *object) {
     void *node;
 
-    node = func_801E95CC(&D_8027E010);
+    node = popListHead(&D_8027E010);
     appendToPool(parentGroup + 0xC8, node);
     appendToPool(M2C_FIELD(object, s32 *, 0x9C) + 0xD4, node);
     M2C_FIELD(node, s32 *, 0) = 0;
@@ -35,3 +35,4 @@ extern M2C_UNK D_8027E010;
     initObjectList(node + 0xC, 0x38);
     return (s32) node;
 }
+

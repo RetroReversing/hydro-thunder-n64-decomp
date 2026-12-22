@@ -1,5 +1,5 @@
-#include "common_local_source_657129998150.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,8 +23,9 @@ M2C_UNK setGameState();                            /* extern */
 extern s32 D_8025F52C;
 extern s32 D_80289E04;
 
-void func_8022EA20(void) {
+/* Runs the game-state reset, clears the pending request index to -1, and copies a default value into D_80289E04. */ void func_8022EA20(void) {
     setGameState();
     setRequestIndex(-1);
     D_80289E04 = D_8025F52C;
 }
+

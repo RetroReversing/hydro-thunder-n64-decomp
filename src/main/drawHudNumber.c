@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,16 +21,17 @@ extern f32 m2c_fbits;
 s32 func_8020685C(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK drawHudText(f32, f32, s32);               /* extern */
 s32 formatIntString(M2C_UNK, s32);                    /* extern */
-extern M2C_UNK D_8027E420;
+extern M2C_UNK gHudTextBuffer;
 extern s32 D_802B2E60;
 
 /* Formats a value as text (float-style or integer, per the HUD flags) and draws it at the given screen position. */ void drawHudNumber(f32 x, f32 y, M2C_UNK value) {
     s32 text;
 
     if (D_802B2E60 & 0x10) {
-        text = func_8020685C(value, &D_8027E420);
+        text = func_8020685C(value, &gHudTextBuffer);
     } else {
         text = formatIntString(value, D_802B2E60 & 0x20);
     }
     drawHudText(x, y, text);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,3 +28,4 @@ s32 loadNamedModel(M2C_UNK *);                       /* extern */
     M2C_FIELD(glow, s8 *, 0xA) = (s8) (base + 0xC);
     M2C_FIELD(glow, s8 *, 0xB) = (s8) (base + 0xF);
 }
+

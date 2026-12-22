@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to mixAudioBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 active; u8 p0[0x5F]; u8 slot; u8 flag; u8 p1[6]; } AudioVoice;
-extern AudioVoice *audioVoiceTable;
+extern AudioVoice *gAudioVoiceTable;
 extern u16 audioVoiceCount;
 extern u16 audioMaxUnits;
 extern s32 audioCurCmdBuf;
@@ -38,12 +38,12 @@ void mixAudioBuffer(s32 cmdListEnd, u16 sampleCount) {
     slotMask = 0;
     if (audioVoiceCount != 0) {
         do {
-            if (audioVoiceTable[voiceIdx & 0xFFFF].flag != 0) {
-                audioVoiceTable[voiceIdx & 0xFFFF].flag = 0;
-                slotMask |= 1 << audioVoiceTable[voiceIdx & 0xFFFF].slot;
+            if (gAudioVoiceTable[voiceIdx & 0xFFFF].flag != 0) {
+                gAudioVoiceTable[voiceIdx & 0xFFFF].flag = 0;
+                slotMask |= 1 << gAudioVoiceTable[voiceIdx & 0xFFFF].slot;
             }
-            if (audioVoiceTable[voiceIdx & 0xFFFF].active != 0) {
-                updateAudioVoice((u8 *)&audioVoiceTable[voiceIdx & 0xFFFF], sampleCount & 0xFFFF, activeCount & 0xFF);
+            if (gAudioVoiceTable[voiceIdx & 0xFFFF].active != 0) {
+                updateAudioVoice((u8 *)&gAudioVoiceTable[voiceIdx & 0xFFFF], sampleCount & 0xFFFF, activeCount & 0xFF);
                 activeCount += 1;
             }
             voiceIdx += 1;

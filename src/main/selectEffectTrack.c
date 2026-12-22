@@ -1,6 +1,6 @@
-#include "common.h"
-
-void func_801DA094(s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+void initTrackViewAt(s32);
 void *func_801E00EC();
 void setLocalVehicle(s32, void *);
 void setEffectTrackMode(s32);
@@ -11,7 +11,7 @@ void setEffectActive(void *, s32);
 extern u16 effectTrackState;
 extern u8 effectTrackSlot;
 extern u8 D_8027A0DB;
-extern char D_8027A198[];
+extern char sDefaultVec3[];
 extern char effectSlots[];
 extern char gEffectRecords[];
 
@@ -41,8 +41,8 @@ extern char gEffectRecords[];
       break;
     }
     setEffectTrackMode(mode);
-    func_801DA094(0x4000);
+    initTrackViewAt(0x4000);
     func_801E0920();
     setEffectActive((slot * 0x330) + effectSlots, isLocalVehicleActive() == 0);
-    getLocalCameraParams(D_8027A198, D_8027A198 + 4, D_8027A198 + 8);
+    getLocalCameraParams(sDefaultVec3, sDefaultVec3 + 4, sDefaultVec3 + 8);
 }

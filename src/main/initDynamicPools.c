@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern void func_8020CC80(void);
 extern void resetPoolsForMemSize(s32);
 extern void Amemset(void *, s32, s32);
@@ -43,3 +43,4 @@ extern s32 poolBEnd;
     Amemset((void *)poolAStart, 0, poolABytes);
     Amemset((void *)*poolAEndPtr, 0, poolAEntryCount * 0x10);
 }
+

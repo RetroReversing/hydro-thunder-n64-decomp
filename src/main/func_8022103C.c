@@ -1,5 +1,5 @@
-#include "common_local_source_657129997980.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initObjectList(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_802A8750;
+extern M2C_UNK gAudioObjectList;
 
-void func_8022103C(void) {
-    initObjectList(&D_802A8750, 0xA4);
+/* Resets the audio object list header, using 0xA4 as the item size. */ void func_8022103C(void) {
+    initObjectList(&gAudioObjectList, 0xA4);
 }
+

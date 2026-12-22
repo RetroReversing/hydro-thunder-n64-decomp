@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern f32 D_8025E018;
 extern u8 D_8025E02C;
-extern char D_8025E8C0[];
+extern char gModelBankTable[];
 extern char D_8025E8C4[];
 extern s32 D_8025E8C8;
 extern s32 D_8025E8CC;
@@ -30,7 +30,7 @@ extern s32 D_802B2E60;
     do {
         groupOffset = groupIndex * 0x18;
         group = *(char **)(D_8025E8C4 + groupOffset);
-        *(s32 *)(D_8025E8C0 + groupOffset) = 0;
+        *(s32 *)(gModelBankTable + groupOffset) = 0;
         entryIndex = 0;
         while ((u32)entryIndex < *(u32 *)group) {
             *(s32 *)(*(char **)(group + 4) + entryIndex * 0x10 + 0xC) = 0;
@@ -42,3 +42,4 @@ extern s32 D_802B2E60;
     D_8027E418 = D_8025E8CC;
     D_8027E414 = D_8025E8C8;
 }
+

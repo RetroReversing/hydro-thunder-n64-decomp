@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003037C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioVoiceApplyEnvelope in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 a; s32 b; u32 c; u32 max; } EnvA20C;
@@ -52,3 +52,4 @@ void audioVoiceSetup(u8, u32 *, s32);
 __shared_return_0:
     return 0;
 }
+

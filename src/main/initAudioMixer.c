@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void audioInitVoices(u16, u32);
 void audioSetupRateBuffer(u16, u32, u8);
 extern const char D_802731F0[];
@@ -12,7 +12,7 @@ extern s32 D_8029441C;
 extern u16 audioMixIndex;
 extern s32 (*D_802A5FE8)(s32 *);
 extern s32 sPendingSamples;
-extern s32 D_802B2178;
+extern s32 sAudioWorkBuffer;
 extern s8 D_802B217C;
 extern volatile char D_802B217D;
 extern u8 D_802B227E[];
@@ -91,7 +91,7 @@ void initAudioMixer(u32 *sampleRatePtr, s32 maxVoices, s32 streamBufferMs, s32 r
   firstChar = D_802731F0[0];
   D_802B217D = 0x10;
   D_802B217C = 1;
-  D_802B2178 = rate;
+  sAudioWorkBuffer = rate;
   /*__repair_loop_weight*/do { i = 0; } while (0);
   if (firstChar != 0) {
     do {

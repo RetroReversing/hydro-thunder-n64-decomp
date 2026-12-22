@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,20 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801BE4F0(void *arg0, s32 arg1) {
-    u32 var_v1;
-    void *var_a0;
+/* Returns 1 if any of the four words starting at block+0x14 equals waveId, else 0. */ s32 func_801BE4F0(void *block, s32 waveId) {
+    u32 i;
+    void *entry;
 
-    var_a0 = arg0;
-    var_v1 = 0;
+    entry = block;
+    i = 0;
 loop_1:
-    if (M2C_FIELD(var_a0, s32 *, 0x14) != arg1) {
-        var_v1 += 1;
-        var_a0 += 4;
-        if (var_v1 >= 4U) {
+    if (M2C_FIELD(entry, s32 *, 0x14) != waveId) {
+        i += 1;
+        entry += 4;
+        if (i >= 4U) {
             return 0;
         }
         goto loop_1;
     }
     return 1;
 }
+

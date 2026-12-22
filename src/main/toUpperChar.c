@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8001EE54 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8026888C in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027010 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -17,12 +17,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 toUpperChar(s32 arg0) {
-    u8 var_v1;
+/* Returns the upper-case form of an ASCII lowercase letter; other characters are returned unchanged. */ s32 toUpperChar(s32 c) {
+    u8 result;
 
-    var_v1 = arg0;
-    if ((u32) ((arg0 - 0x61) & 0xFF) < 0x1AU) {
-        var_v1 = arg0 - 0x20;
+    result = c;
+    if ((u32) ((c - 0x61) & 0xFF) < 0x1AU) {
+        result = c - 0x20;
     }
-    return var_v1 & 0xFF;
+    return result & 0xFF;
 }
+

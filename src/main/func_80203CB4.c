@@ -1,5 +1,5 @@
-#include "common_local_source_657129997578.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801EF774(s32);                         /* extern */
+M2C_UNK setupPackedEntry(s32);                         /* extern */
 M2C_UNK restoreHeapMark(s32);                         /* extern */
-extern s32 D_8027E330;
-extern s32 D_8027E334;
+extern s32 sSavedHeapMark;
+extern s32 sSavedPackedEntry;
 
-void func_80203CB4(void) {
-    restoreHeapMark(D_8027E330);
-    func_801EF774(D_8027E334);
+/* Restores the heap mark and the packed entry saved in sSavedHeapMark and sSavedPackedEntry. */ void func_80203CB4(void) {
+    restoreHeapMark(sSavedHeapMark);
+    setupPackedEntry(sSavedPackedEntry);
 }
+

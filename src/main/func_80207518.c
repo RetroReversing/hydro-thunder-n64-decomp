@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,15 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8027E490;
-extern M2C_UNK D_8027E498;
-extern M2C_UNK D_8027E4C0;
+extern s32 sSlotClock;
+extern M2C_UNK sSlotElapsed;
+extern M2C_UNK sSlotInUse;
 
-void func_80207518(s32 arg0, s32 arg1) {
-    s32 temp_a0;
+/* For an in-use slot, stores the time elapsed since startClock in sSlotElapsed[slot]. */ void func_80207518(s32 slot, s32 startClock) {
+    s32 slotIndex;
 
-    temp_a0 = arg0;
-    if (*(&D_8027E4C0 + temp_a0) == 1) {
-        *(&D_8027E498 + temp_a0) = D_8027E490 - arg1;
+    slotIndex = slot;
+    if (*(&sSlotInUse + slotIndex) == 1) {
+        *(&sSlotElapsed + slotIndex) = sSlotClock - startClock;
     }
 }
+

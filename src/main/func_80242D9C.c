@@ -1,9 +1,9 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Returns the 16-bit modulation value for a voice from modulator slot 2, the list at offset 0x10C (slots are 36 bytes apart from 0xC4). */
+s32 computeVoiceModulation(void *voice, void *modList);
 
-/* identical to func_8002CEEC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80096D7C in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 computeVoiceModulation(s32, s32);
-s32 func_80242D9C(s32 a) { return computeVoiceModulation(a,a+268)&0xffff; }
-s32 func_80096D9C(s32 a) { return computeVoiceModulation(a,a+286)&0xffff; }
-s32 func_80096DBC(s32 a) { return computeVoiceModulation(a,a+304)&0xffff; }
-s32 func_80096DDC(s32 a) { return computeVoiceModulation(a,a+322)&0xffff; }
+s32 func_80242D9C(void *voice) {
+    return computeVoiceModulation(voice, (u8 *)voice + 268) & 0xFFFF;
+}
+

@@ -1,6 +1,6 @@
-#include "common.h"
-
-/* identical to func_801D87C4 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* identical to refreshSharedHeading (matched), with its names changed by decompdecomp */
 /* identical to startControllerRead (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800853A0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8007B960 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -18,9 +18,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022FD2C(M2C_UNK *);                      /* extern */
-extern M2C_UNK D_8027A0F8;
+M2C_UNK updateHeadingAngle(M2C_UNK *);                      /* extern */
+extern M2C_UNK sHeadingState;
 
 void func_801D879C(void) {
-    func_8022FD2C(&D_8027A0F8);
+    updateHeadingAngle(&sHeadingState);
 }
+

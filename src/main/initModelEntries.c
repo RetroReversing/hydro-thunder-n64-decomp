@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK resetModelEntryTable();                            /* extern */
-M2C_UNK func_801FE81C();                            /* extern */
-M2C_UNK func_801FE84C();                            /* extern */
+M2C_UNK resetModelVariant();                            /* extern */
+M2C_UNK notifyModelVariantChanged();                            /* extern */
 s32 allocObject(s32, s32);                        /* extern */
 extern s32 modelEntryDefs;
 extern s32 gModelEntries;
@@ -31,7 +31,7 @@ extern s32 D_8027E2E4;
     s32 entryCount;
     s32 entryOffset;
 
-    func_801FE81C();
+    resetModelVariant();
     D_8027E2E4 = -1;
     entryCount = 0;
     if (modelEntryDefs != 0) {
@@ -44,6 +44,7 @@ extern s32 D_8027E2E4;
     gModelEntryCount = entryCount;
     gModelEntries = allocObject(entryCount * 0x22C, entryCount);
     resetModelEntryTable();
-    func_801FE84C();
+    notifyModelVariantChanged();
     return 1;
 }
+

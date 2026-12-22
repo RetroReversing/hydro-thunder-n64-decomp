@@ -1,24 +1,25 @@
-#include "common.h"
-
-extern s32 func_801BB114(s32, s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 queueFlagRequest(s32, s32);
 extern s32 gCourseIndex;
 
-void func_801E1F78(void **arg0, void **arg1) {
-    void **var_a0;
-    void **var_v0;
+/* On course 5, queues a flag request from the +0x34 field of one object and the +8 field of the other; the object whose +8 is 6 is the one used for the +0x34 field. */ void func_801E1F78(void **primary, void **secondary) {
+    void **owner;
+    void **other;
 
-    var_a0 = arg0;
+    owner = primary;
     if (gCourseIndex == 5)
     {
-        if (*(s32 *)((s8 *)var_a0 + 8) != 6)
+        if (*(s32 *)((s8 *)owner + 8) != 6)
         {
-          var_v0 = arg1;
+          other = secondary;
         }
         else
         {
-            var_v0 = arg0;
-            var_a0 = arg1;
+            other = primary;
+            owner = secondary;
         }
-        func_801BB114(*(s32 *)((s8 *)var_a0 + 0x34), *(s32 *)((s8 *)*var_v0 + 8));
+        queueFlagRequest(*(s32 *)((s8 *)owner + 0x34), *(s32 *)((s8 *)*other + 8));
     }
 }
+

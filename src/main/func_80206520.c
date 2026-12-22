@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800B0F74 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E3E8 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80053750 in Gex 3 Deep Cover Gec (matched), with its names changed by decompdecomp */
@@ -19,7 +19,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearEmitterGroups();                            /* extern */
 
-s32 func_80206520(void) {
+/* Clears the emitter groups and returns 1 for the handler table. */ s32 func_80206520(void) {
     clearEmitterGroups();
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 s32 func_801B172C(s32, s32 *, u16, M2C_UNK, s32, s32); /* extern */
 s32 getVec3Yaw(s32);                             /* extern */
 s32 allocObject(M2C_UNK);                         /* extern */
-extern M2C_UNK func_801B2054;
-extern M2C_UNK func_801B207C;
+extern M2C_UNK updateLinkedEffectEmitter;
+extern M2C_UNK drawLinkedObjectParts;
 
 /* Allocates a 0x4C-byte object and initialises it from the owner's position; on success links it into the owner and marks the owner when its flag 0x20000 is set. */ s32 spawnLinkedObject(void *arg0, M2C_UNK arg1) {
     s32 pos;
@@ -32,9 +32,9 @@ extern M2C_UNK func_801B207C;
     if (obj != 0) {
         pos = arg0 + 0x24;
         if (func_801B172C(obj, M2C_FIELD(arg0, s32 **, 0xC), M2C_FIELD(arg0, u16 *, 0xA), arg1, getVec3Yaw(pos), pos) != 0) {
-            M2C_FIELD(arg0, M2C_UNK **, 0xA8) = &func_801B2054;
+            M2C_FIELD(arg0, M2C_UNK **, 0xA8) = &updateLinkedEffectEmitter;
             M2C_FIELD(arg0, s32 *, 0x10) = obj;
-            M2C_FIELD(arg0, M2C_UNK **, 0xAC) = &func_801B207C;
+            M2C_FIELD(arg0, M2C_UNK **, 0xAC) = &drawLinkedObjectParts;
             if (*M2C_FIELD(arg0, s32 **, 0xC) & 0x20000) {
                 M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x100000);
             }
@@ -42,3 +42,4 @@ extern M2C_UNK func_801B207C;
     }
     return 0;
 }
+

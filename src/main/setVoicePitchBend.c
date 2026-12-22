@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to setVoiceChainParam14 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void voiceStoreParam(u8, u8, u8, u8);
 s32 soundResolveHandle(void);
@@ -41,3 +41,4 @@ extern unsigned char gVoiceBankIdB[];
   }
   return status;
 }
+

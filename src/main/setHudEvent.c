@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void startSoundEffect(s32, s32, s32, s32, s32);
 void func_801BF4D4(s32, f32);
-void func_801DC8F0(f32);
+void setFadeLevel(f32);
 extern u32 gHudEvent;
 extern s32 hudPulse;
 
@@ -10,7 +10,7 @@ extern s32 hudPulse;
     s32 soundId;
 
     gHudEvent = event;
-    func_801DC8F0(0.0f);
+    setFadeLevel(0.0f);
     switch (event) {
     case 0:
         soundId = 0x172;
@@ -36,3 +36,4 @@ extern s32 hudPulse;
         return;
     }
 }
+

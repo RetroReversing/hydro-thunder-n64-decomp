@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct Blk {
     s32 f0;
     s32 f4;
@@ -8,8 +8,8 @@ typedef struct Blk {
 } Blk;
 
 Blk *allocPoolSlot(void);
-extern Blk *freeBlockList;
-extern s32 D_8025F538;
+extern Blk *sFreeBlockList;
+extern s32 gBlockPoolSize;
 
 /* Best-fit allocator over the free-block list: finds the smallest free block that holds size bytes, carves size bytes off its front into a new node, and drops the block from the list when it is used up. */ Blk *allocBestFitBlock(s32 size) {
     s32 curSize;
@@ -22,8 +22,8 @@ extern s32 D_8025F538;
     Blk *bestPrev;
     Blk *result;
 
-    bestSize = D_8025F538;
-    cur = freeBlockList;
+    bestSize = gBlockPoolSize;
+    cur = sFreeBlockList;
     best = NULL;
     bestPrev = NULL;
     prev = NULL;
@@ -63,7 +63,7 @@ extern s32 D_8025F538;
             else
             {
                 best->f8 = 0;
-                freeBlockList = best->next;
+                sFreeBlockList = best->next;
             }
         }
         result = newBlock;
@@ -74,3 +74,4 @@ extern s32 D_8025F538;
     }
     return result;
 }
+

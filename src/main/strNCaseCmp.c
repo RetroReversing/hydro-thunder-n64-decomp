@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80071750 in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #657129998683 in project #153; rechecked locally. */
 /* adapted from similar verified C in str_ncasecmp in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@ s32 ctypeToUpper(u8);
     zero = 0;
     return zero;
 }
+

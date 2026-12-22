@@ -1,5 +1,5 @@
-#include "common_local_source_657129997283.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK resetDefaultMatrix();                            /* extern */
+M2C_UNK setIdentityMatrix3x3();                            /* extern */
 extern M2C_UNK gSineTable;
 
 /* Fills the 2x2 rotation block of matrix (row-major 3x3 floats) for a 16-bit angle (0x10000 = full turn), using gSineTable for sin and cos. */ void * setRotationMatrix2D(void *matrix, s32 angle) {
@@ -26,7 +26,7 @@ extern M2C_UNK gSineTable;
     f32 cosVal;
     f32 sinVal;
 
-    resetDefaultMatrix();
+    setIdentityMatrix3x3();
     sineBase = &gSineTable;
     sinVal = *((f32 *)((s8 *)sineBase + ((angle >> 2) & 0x3FFC)));
     cosVal = *((f32 *)((s8 *)sineBase + (((s32) (angle + 0x4000) >> 2) & 0x3FFC)));
@@ -36,3 +36,4 @@ extern M2C_UNK gSineTable;
     M2C_FIELD(matrix, f32 *, 0xC) = (f32) -sinVal;
     return matrix;
 }
+

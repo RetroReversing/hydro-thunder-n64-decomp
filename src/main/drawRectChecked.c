@@ -1,7 +1,7 @@
-#include "common_local_source_657129997761.h"
-
-s32 func_8020F8BC(s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8020F91C(s32, s32, s32, s32, s32, s32, s32, s32);
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 appendRectDl(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 appendRectAltDl(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 gScreenWidth;
 extern s32 gScreenHeight;
 
@@ -11,9 +11,10 @@ extern s32 gScreenHeight;
             goto repair_exit;
         }
     }
-    func_8020F91C(arg0, arg1, arg2, x, y, width, height, arg7);
+    appendRectAltDl(arg0, arg1, arg2, x, y, width, height, arg7);
     return;
 repair_exit:
-    func_8020F8BC(arg0, arg1, arg2, x, y, width, height, arg7);
+    appendRectDl(arg0, arg1, arg2, x, y, width, height, arg7);
             return;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,20 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801BA1F4(void *arg0) {
-    u16 temp_a1;
-    void *temp_a0;
+/* Steps a neon light's blink state at obj+0x10: the frame counter advances each call, the phase advances every 15 frames, and both reset after phase 3 at frame 25. */ void func_801BA1F4(void *obj) {
+    u16 frame;
+    void *state;
 
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    temp_a1 = M2C_FIELD(temp_a0, u16 *, 0) + 1;
-    M2C_FIELD(temp_a0, u16 *, 0) = temp_a1;
-    if (M2C_FIELD(temp_a0, u16 *, 2) == 3) {
-        if ((temp_a1 & 0xFFFF) == 0x19) {
-            M2C_FIELD(temp_a0, u16 *, 0) = 0U;
-            M2C_FIELD(temp_a0, u16 *, 2) = 0U;
+    state = M2C_FIELD(obj, M2C_UNK **, 0x10);
+    frame = M2C_FIELD(state, u16 *, 0) + 1;
+    M2C_FIELD(state, u16 *, 0) = frame;
+    if (M2C_FIELD(state, u16 *, 2) == 3) {
+        if ((frame & 0xFFFF) == 0x19) {
+            M2C_FIELD(state, u16 *, 0) = 0U;
+            M2C_FIELD(state, u16 *, 2) = 0U;
         }
-    } else if ((temp_a1 & 0xFFFF) == 0xF) {
-        M2C_FIELD(temp_a0, u16 *, 0) = 0U;
-        M2C_FIELD(temp_a0, u16 *, 2) = (u16) (M2C_FIELD(temp_a0, u16 *, 2) + 1);
+    } else if ((frame & 0xFFFF) == 0xF) {
+        M2C_FIELD(state, u16 *, 0) = 0U;
+        M2C_FIELD(state, u16 *, 2) = (u16) (M2C_FIELD(state, u16 *, 2) + 1);
     }
 }
+

@@ -1,9 +1,9 @@
-#include "common.h"
-
-s32 func_801D86DC(void *);
-s32 func_801D879C();
-s32 func_801D87C4();
-s32 func_801D87EC();
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+s32 resetVec3ToDefault(void *);
+s32 updateHeadingState();
+s32 refreshSharedHeading();
+s32 refreshSharedOrientation();
 extern s32 gControllerSlotTable;
 extern s32 D_80279E8C;
 extern s32 D_80279E90;
@@ -19,9 +19,10 @@ extern s32 D_80279E94;
     }
     slot += 0x14;
     slotOffset = slot * 0x18;
-    func_801D86DC(slotOffset + (u8 *)&gControllerSlotTable);
-    *(s32 *)((u8 *)&D_80279E8C + slotOffset) = func_801D879C();
-    *(s32 *)((u8 *)&D_80279E90 + slotOffset) = func_801D87C4();
-    *(s32 *)((u8 *)&D_80279E94 + slotOffset) = func_801D87EC();
+    resetVec3ToDefault(slotOffset + (u8 *)&gControllerSlotTable);
+    *(s32 *)((u8 *)&D_80279E8C + slotOffset) = updateHeadingState();
+    *(s32 *)((u8 *)&D_80279E90 + slotOffset) = refreshSharedHeading();
+    *(s32 *)((u8 *)&D_80279E94 + slotOffset) = refreshSharedOrientation();
     return slot;
 }
+

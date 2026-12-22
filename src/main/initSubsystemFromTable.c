@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 func_8022FBF8(s32, void *);
 s32 loadRomBlock(void *, s32, s32);
 void func_80201AC4(void);

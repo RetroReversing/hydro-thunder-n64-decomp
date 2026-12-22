@@ -1,5 +1,5 @@
-#include "common_local_source_657129997579.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,14 +24,14 @@ M2C_UNK updateTrackPointHeights(s32, s32);                    /* extern */
 M2C_UNK func_801F3268(s32, s32);                    /* extern */
 M2C_UNK linkBoundsNode(s32, s32, s32);               /* extern */
 M2C_UNK loadNamedModelToSlot(s32, M2C_UNK *);              /* extern */
-M2C_UNK func_80205F34(M2C_UNK *);                   /* extern */
+M2C_UNK setAudioConfig(M2C_UNK *);                   /* extern */
 M2C_UNK func_80205FB4(M2C_UNK *);                   /* extern */
 M2C_UNK startPendingLoads();                            /* extern */
 M2C_UNK getFreeRamBytes();                            /* extern */
 s32 func_8021F854(M2C_UNK);                         /* extern */
 extern M2C_UNK D_8025EB18;
 extern s32 boundsLinkingEnabled;
-extern void *D_802BA530;
+extern void *sAudioConfig;
 extern s32 gCourseIndex;
 extern M2C_UNK func_801EF5A0;
 
@@ -43,7 +43,7 @@ extern M2C_UNK func_801EF5A0;
     extraResult = 0;
     getFreeRamBytes();
     getHeapFreeBytes();
-    func_80205F34(&modelHandle);
+    setAudioConfig(&modelHandle);
     getFreeRamBytes();
     getHeapFreeBytes();
     if (boundsLinkingEnabled != 0) {
@@ -51,13 +51,13 @@ extern M2C_UNK func_801EF5A0;
     }
     getFreeRamBytes();
     getHeapFreeBytes();
-    updateTrackPointHeights(M2C_FIELD(D_802BA530, s32 *, 0x1A0), M2C_FIELD(D_802BA530, s32 *, 0x160));
+    updateTrackPointHeights(M2C_FIELD(sAudioConfig, s32 *, 0x1A0), M2C_FIELD(sAudioConfig, s32 *, 0x160));
     getFreeRamBytes();
     getHeapFreeBytes();
-    func_801F3268(M2C_FIELD(D_802BA530, s32 *, 0x19C), M2C_FIELD(D_802BA530, s32 *, 0x15C));
+    func_801F3268(M2C_FIELD(sAudioConfig, s32 *, 0x19C), M2C_FIELD(sAudioConfig, s32 *, 0x15C));
     getFreeRamBytes();
     getHeapFreeBytes();
-    linkBoundsNode(M2C_FIELD(D_802BA530, s32 *, 0x19C), M2C_FIELD(D_802BA530, s32 *, 0x15C), extraResult);
+    linkBoundsNode(M2C_FIELD(sAudioConfig, s32 *, 0x19C), M2C_FIELD(sAudioConfig, s32 *, 0x15C), extraResult);
     getFreeRamBytes();
     getHeapFreeBytes();
     func_80205FB4(&func_801EF5A0);
@@ -70,3 +70,4 @@ extern M2C_UNK func_801EF5A0;
     getFreeRamBytes();
     getHeapFreeBytes();
 }
+

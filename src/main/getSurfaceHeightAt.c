@@ -1,10 +1,10 @@
-#include "common_local_source_657129997870.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 findCellAtPoint(s32);
-void func_80216A68(s32);
+void cacheCellShape(s32);
 f32 getCellSurfaceHeight(s32, f32, f32);
 
-/* Returns the surface height at (x, z) in cell, or in the cell containing that point when cell is 0 (0.0 if none); the chosen cell is cached by func_80216A68. */ f32 getSurfaceHeightAt(s32 cell, f32 x, f32 z) {
+/* Returns the surface height at (x, z) in cell, or in the cell containing that point when cell is 0 (0.0 if none); the chosen cell is cached by cacheCellShape. */ f32 getSurfaceHeightAt(s32 cell, f32 x, f32 z) {
     s32 useCell;
 
     useCell = cell;
@@ -14,6 +14,7 @@ f32 getCellSurfaceHeight(s32, f32, f32);
             return 0.0f;
         }
     }
-    func_80216A68(useCell);
+    cacheCellShape(useCell);
     return getCellSurfaceHeight(useCell, x, z);
 }
+

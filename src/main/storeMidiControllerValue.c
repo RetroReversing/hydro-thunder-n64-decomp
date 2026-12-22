@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to storeMidiControllerValue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 sAudioBankRecords[][16][0x86];
 extern u8 sAudioFallbackRecords[][0x86];

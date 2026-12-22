@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to updateSeqChannelsAlt in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateSeqChannelsAlt in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u8 pad4[8]; u8 *ptr; u8 pad10[4]; u16 pitch; u8 pad16[2]; u32 time; u8 pad1C[4]; u8 chan; u8 pad21[7]; } Ent010C;
@@ -62,3 +62,4 @@ extern Seq010C *sSeqPlayer;
         } while (!done);
     }
 }
+

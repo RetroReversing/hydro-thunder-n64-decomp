@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern f64 D_80270748;
 
@@ -33,3 +33,4 @@ typedef struct {
     (((Rec_func_80217C3C_arg1 *) outVec)->m4) = (f32) ((f64) ((((Rec_func_80217C3C_temp_v0 *) samples)->m64) + (((Rec_func_80217C3C_temp_v0 *) samples)->m6C) + (((Rec_func_80217C3C_temp_v0 *) samples)->m74) + (((Rec_func_80217C3C_temp_v0 *) samples)->m7C)) / D_80270748);
     (((Rec_func_80217C3C_arg1 *) outVec)->m8) = (f32) ((f64) ((((Rec_func_80217C3C_temp_v0 *) samples)->m68) + (((Rec_func_80217C3C_temp_v0 *) samples)->m70) + (((Rec_func_80217C3C_temp_v0 *) samples)->m78) + (((Rec_func_80217C3C_temp_v0 *) samples)->m80)) / D_80270748);
 }
+

@@ -1,8 +1,8 @@
-#include "common.h"
-
-f32 *vec3ScaleAxes(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    arg0[0] = arg0[0] * arg1;
-    arg0[1] = arg0[1] * arg2;
-    arg0[2] = arg0[2] * arg3;
-    return arg0;
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Scales each component of the 3D float vector v by its own factor (x, y, z); returns v. */ f32 *vec3ScaleAxes(f32 *v, f32 scaleX, f32 scaleY, f32 scaleZ) {
+    v[0] = v[0] * scaleX;
+    v[1] = v[1] * scaleY;
+    v[2] = v[2] * scaleZ;
+    return v;
 }

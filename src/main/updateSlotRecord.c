@@ -1,5 +1,5 @@
-#include "common_local_source_657129996940.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801EF0C8(void *);                          /* extern */
+s32 computeSlotAngle(void *);                          /* extern */
 s32 getObjectHeadingAngle(void *);                          /* extern */
 s32 getRecordHeading(void *);                          /* extern */
 M2C_UNK copyVec3(void *, void *);              /* extern */
@@ -37,9 +37,10 @@ extern M2C_UNK D_80279E94;
         slotOffset = (slotIndex - 1) * 0x18;
         copyVec3(slotOffset + gControllerSlotTable, object + 0x24);
         pose = object + 0x30;
-        *((M2C_UNK *)((s8 *)&D_80279E8C + slotOffset)) = func_801EF0C8(pose);
+        *((M2C_UNK *)((s8 *)&D_80279E8C + slotOffset)) = computeSlotAngle(pose);
         *((M2C_UNK *)((s8 *)&D_80279E90 + slotOffset)) = getObjectHeadingAngle(pose);
         *((M2C_UNK *)((s8 *)&D_80279E94 + slotOffset)) = getRecordHeading(pose);
     }
     return 2;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,22 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char gHudElements[];
+extern char gHudElementTable[];
 
-void func_801E34B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, f32 arg6) {
-    void *temp_v1;
+/* Fills HUD element hudIndex (0x60 bytes each in gHudElementTable) with the given parameters and marks it in use; spins while the element is already in use. */ void func_801E34B0(s32 hudIndex, s32 kind, s32 x, s32 y, f32 scale, s32 flags, f32 alpha) {
+    void *element;
 
-    temp_v1 = (arg0 * 0x60) + gHudElements;
-    M2C_FIELD(temp_v1, s32 *, 8) = arg1;
-    M2C_FIELD(temp_v1, s32 *, 0xC) = arg2;
-    M2C_FIELD(temp_v1, s32 *, 0x10) = arg3;
-    M2C_FIELD(temp_v1, f32 *, 0x14) = arg4;
-    M2C_FIELD(temp_v1, s32 *, 0x18) = arg5;
-    M2C_FIELD(temp_v1, f32 *, 0x1C) = arg6;
-    if (M2C_FIELD(temp_v1, s32 *, 0) != 0) {
+    element = (hudIndex * 0x60) + gHudElementTable;
+    M2C_FIELD(element, s32 *, 8) = kind;
+    M2C_FIELD(element, s32 *, 0xC) = x;
+    M2C_FIELD(element, s32 *, 0x10) = y;
+    M2C_FIELD(element, f32 *, 0x14) = scale;
+    M2C_FIELD(element, s32 *, 0x18) = flags;
+    M2C_FIELD(element, f32 *, 0x1C) = alpha;
+    if (M2C_FIELD(element, s32 *, 0) != 0) {
 loop_1:
         goto loop_1;
     }
-    M2C_FIELD(temp_v1, s32 *, 0) = 1;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    M2C_FIELD(element, s32 *, 0) = 1;
+    M2C_FIELD(element, s32 *, 4) = 0;
 }
+

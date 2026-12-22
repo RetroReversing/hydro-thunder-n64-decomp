@@ -1,5 +1,5 @@
-#include "common_local_source_657129996375.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8025647C;
+extern M2C_UNK gVehicleAudioModeTable;
 
-void func_801ADF00(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    ((void (*)()) *((M2C_UNK *)((s8 *)&D_8025647C + (M2C_FIELD(arg0, s32 *, 0x438) * 0x18))))();
+/* Clears the vehicle's audio flag at +0xF4, then calls the handler for its current mode from gVehicleAudioModeTable. */ void func_801ADF00(void *vehicle) {
+    M2C_FIELD(vehicle, s32 *, 0xF4) = 0;
+    ((void (*)()) *((M2C_UNK *)((s8 *)&gVehicleAudioModeTable + (M2C_FIELD(vehicle, s32 *, 0x438) * 0x18))))();
 }
+

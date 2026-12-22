@@ -1,5 +1,5 @@
-#include "common_local_source_657129998041.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 addRotatedOffsetToPos(s32, void *);
 void setVec3(void *, f32, f32, f32);
 

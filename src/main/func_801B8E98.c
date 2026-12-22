@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern u32 D_80256878;
+extern u32 gPartCycleCounter;
 
-void func_801B8E98(void *arg0) {
-    if ((u32) D_80256878 < 0x200U) {
-        D_80256878 += 1;
+/* Advances the part cycle counter, wrapping after 0x200, then draws the owner's part list at +0xC. */ void func_801B8E98(void *owner) {
+    if ((u32) gPartCycleCounter < 0x200U) {
+        gPartCycleCounter += 1;
     } else {
-        D_80256878 = 0;
+        gPartCycleCounter = 0;
     }
-    drawPartList(M2C_FIELD(arg0, s32 *, 0xC), 0xF, 1);
+    drawPartList(M2C_FIELD(owner, s32 *, 0xC), 0xF, 1);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997437.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_801C4198(s32, void *, f32);        /* extern */
-M2C_UNK func_801DDACC(s32, void *, f32, s32, s32, s32); /* extern */
+M2C_UNK spawnContactEffectIfFlagged(s32, void *, f32, s32, s32, s32); /* extern */
 M2C_UNK func_801F9F60(void *, f32);             /* extern */
 M2C_UNK updateSpinPart(void *, void *);              /* extern */
 extern void *pairRecA;
@@ -48,5 +48,6 @@ typedef struct {
     (((Rec_func_801FA630_D_8027E1E0 *) pairRecA)->m3C) = 0;
     (((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m3C) = 1;
     func_801C4198((((Rec_func_801FA630_D_8027E1E0 *) pairRecA)->m4), (((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m4), 1.0f);
-    func_801DDACC((((Rec_func_801FA630_D_8027E1E0 *) pairRecA)->m4), (((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m4), D_8027E200, D_8027E1F4, (((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m30), M2C_FIELD((((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m4), s32 *, 0x1C));
+    spawnContactEffectIfFlagged((((Rec_func_801FA630_D_8027E1E0 *) pairRecA)->m4), (((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m4), D_8027E200, D_8027E1F4, (((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m30), M2C_FIELD((((Rec_func_801FA630_D_8027E1E4 *) pairRecB)->m4), s32 *, 0x1C));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osSpSetPc in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FFF30 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to rsp_set_pc_if_halted in Glover (local match library) (matched), with its names changed by decompdecomp */
@@ -37,14 +37,15 @@
 /* identical to __osSpSetPc in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSpSetPc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */
-s32 __osSpSetPc(s32 pc) {
-    s32 ret;
+/* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */ s32 __osSpSetPc(s32 pc) {
+    s32 result;
 
     if (*(vu32 *)0xA4040010 & 1) {
         *(vs32 *)0xA4080000 = pc;
-        ret = 0;
+        result = 0;
     } else {
-        ret = -1;
+        result = -1;
     }
-    return ret;
+    return result;
 }
+

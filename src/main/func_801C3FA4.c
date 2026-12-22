@@ -1,5 +1,5 @@
-#include "common_local_source_657129996748.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,23 +19,24 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseRecordLink(s32);                         /* extern */
-M2C_UNK func_801C52A0(s32);                         /* extern */
+M2C_UNK releaseSoundNode(s32);                         /* extern */
 
-void func_801C3FA4(void *arg0) {
-    s32 temp_a0;
-    u32 var_s1;
-    void *var_s0;
+/* Releases each non-null record link in the three words at +0x14 of the given block. */ /* Releases the three record links stored at +0x14 of the given block, clearing each one that is set. */ void func_801C3FA4(void *links) {
+    s32 link;
+    u32 index;
+    void *linkSlot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    index = 0;
+    linkSlot = links;
     __repair_rows: {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x14);
-        var_s1 += 1;
-        if (temp_a0 != 0) {
-            func_801C52A0(temp_a0);
-            releaseRecordLink(M2C_FIELD(var_s0, s32 *, 0x14));
+        link = M2C_FIELD(linkSlot, s32 *, 0x14);
+        index += 1;
+        if (link != 0) {
+            releaseSoundNode(link);
+            releaseRecordLink(M2C_FIELD(linkSlot, s32 *, 0x14));
         }
-        var_s0 += 4;
+        linkSlot += 4;
     }
-if (var_s1 < 3U) goto __repair_rows;
+if (index < 3U) goto __repair_rows;
 }
+

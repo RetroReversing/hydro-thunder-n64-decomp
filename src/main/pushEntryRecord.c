@@ -1,17 +1,17 @@
-#include "common.h"
-
-s16 func_80201D28(s32);
-s32 func_80201E50(s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+s16 findEntryIndexByName(s32);
+s32 getNameTypeCode(s32);
 extern void *gEntryListStart;
 extern s32 gEntryRecordCount;
 
-/* Pushes an 8-byte record for entry onto the entry list (grows down from gEntryListStart) holding its id, kind (2 when func_80201E50 returns 1) and a zeroed word. */ void pushEntryRecord(s32 entry) {
+/* Pushes an 8-byte record for entry onto the entry list (grows down from gEntryListStart) holding its id, kind (2 when getNameTypeCode returns 1) and a zeroed word. */ void pushEntryRecord(s32 entry) {
     s16 entryId;
     s32 kind;
     void *record;
 
-    entryId = func_80201D28(entry);
-    kind = func_80201E50(entry);
+    entryId = findEntryIndexByName(entry);
+    kind = getNameTypeCode(entry);
     record = gEntryListStart;
     gEntryListStart = record - 8;
     gEntryRecordCount += 1;

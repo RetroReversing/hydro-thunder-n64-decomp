@@ -1,5 +1,5 @@
-#include "common_local_source_657129996303.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,8 +20,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_801AA7A4(s32, s32);                    /* extern */
 
-void func_801AA6A8(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 1) {
-        func_801AA7A4(M2C_FIELD(arg0, s32 *, 0x43C) + 0xC, M2C_FIELD(arg0, s32 *, 0));
+/* Draws the part's node group through func_801AA7A4 when the part's active flag (+0xC) is 1. */ void func_801AA6A8(void *part) {
+    if (M2C_FIELD(part, s32 *, 0xC) == 1) {
+        func_801AA7A4(M2C_FIELD(part, s32 *, 0x43C) + 0xC, M2C_FIELD(part, s32 *, 0));
     }
 }
+

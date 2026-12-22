@@ -1,5 +1,5 @@
-#include "common_local_source_657129996690.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -83,3 +83,4 @@ block_16:
     }
     slotTableLockEnd();
 }
+

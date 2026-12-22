@@ -1,22 +1,23 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80207610();
-extern s32 D_8027E490;
-extern s32 D_8027E4C0;
+s32 resetRetraceCount();
+extern s32 sSlotClock;
+extern s32 sSlotInUse;
 
-s32 func_802074B0(void) {
-    char *var_v1;
-    u32 var_a0;
+/* Resets the retrace counter, clears the global at sSlotClock, and marks all ten slots in sSlotInUse as free. Always returns 1. */ s32 func_802074B0(void) {
+    char *slot;
+    u32 slotIndex;
 
-    D_8027E490 = 0;
-    func_80207610();
-    var_a0 = 0;
-    var_v1 = &D_8027E4C0;
+    sSlotClock = 0;
+    resetRetraceCount();
+    slotIndex = 0;
+    slot = &sSlotInUse;
     do {
-        *(s32 *)var_v1 = 0;
-        var_a0 += 1;
-        var_v1 += 4;
-    } while (var_a0 < 0xAU);
+        *(s32 *)slot = 0;
+        slotIndex += 1;
+        slot += 4;
+    } while (slotIndex < 0xAU);
     return 1;
 }
+

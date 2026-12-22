@@ -1,5 +1,5 @@
-#include "common_local_source_657129998197.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern f32 D_80257EB4;
 extern f32 gCameraAngleX;
 extern f32 gCameraAngleY;
@@ -70,3 +70,4 @@ end:
     rec->m90 = 0;
     D_8025F60C = 12000.0f;
 }
+

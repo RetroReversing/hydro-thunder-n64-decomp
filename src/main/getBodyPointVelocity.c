@@ -1,5 +1,5 @@
-#include "common_local_source_657129997260.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -34,3 +34,4 @@ void getBodyPointVelocity(s32 dst, void *body, s32 offset) {
     vec3Add(localVel, (s8 *)body + 0x88);
     mat3TransformVec3(dst, rot, localVel);
 }
+

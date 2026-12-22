@@ -1,15 +1,15 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 sSlotInUse;
 
-extern s32 D_8027E4C0;
-
-u32 func_8020758C(void) {
-    u32 i = 0;
+/* Finds the first free entry (of 10) in sSlotInUse, marks it used and returns its index; returns 0 when all are in use. */ u32 func_8020758C(void) {
+    u32 slotId = 0;
     do {
-        if ((&D_8027E4C0)[i] == 0) {
-            (&D_8027E4C0)[i] = 1;
-            return i;
+        if ((&sSlotInUse)[slotId] == 0) {
+            (&sSlotInUse)[slotId] = 1;
+            return slotId;
         }
-        i++;
-    } while (i < 10);
+        slotId++;
+    } while (slotId < 10);
     return 0;
 }

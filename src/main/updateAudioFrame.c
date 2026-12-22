@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to updateAudioFrame in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 updateSoundSlots();
 s32 disableInterrupts();
 s32 __osRestoreInt(s32);
 s32 mixAudioBuffer(s32, s32);
 s32 latchAudioVoiceTimes(u16 *);
-s32 osProfileFlush();
+s32 waitForAudioFrame();
 s32 signalAudioFrame();
 s32 updateAudioClock();
 s32 updateSequencePlayers();
@@ -48,7 +48,7 @@ extern s32 func_80252ED0;
 extern u16 audioBufferCount;
 extern volatile u8 audioWriteIndex;
 extern s32 audioMixBufs;
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s32 audioCmdBufs;
 extern u16 audioMaxUnits;
 extern void *audioFadeList;
@@ -93,11 +93,11 @@ void updateAudioFrame(void)
   {
     audioPreFrameHook();
   }
-  osProfileFlush();
+  waitForAudioFrame();
   savedIntMask = disableInterrupts();
   targetMixIndex = ((audioWriteIndex == 0) ? (audioBufferCount) : (audioWriteIndex)) - 1;
   __osRestoreInt(savedIntMask);
-  if (audioSeqEnabled != 0)
+  if (gAudioSeqEnabled != 0)
   {
     updateSoundSlots();
   }
@@ -138,7 +138,7 @@ void updateAudioFrame(void)
       ((MixHead *) audioCurCmdBuf)->first = 0;
       if (audioMixIndex != targetMixIndexWide)
       {
-        if (audioSeqEnabled)
+        if (gAudioSeqEnabled)
         {
           latchAudioVoiceTimes(countPtr);
           mixOffset = 0;
@@ -166,7 +166,7 @@ void updateAudioFrame(void)
                 break;
               }
               tmpIndex = mixIndex++; bufIndex = tmpIndex;
-              if ((audioSeqEnabled != 0) && ((--audioSeqCounter) == 0))
+              if ((gAudioSeqEnabled != 0) && ((--audioSeqCounter) == 0))
               {
                 audioSeqCounter = audioSeqInterval;
                 updateSequencePlayers();
@@ -194,7 +194,7 @@ void updateAudioFrame(void)
                   break;
                 }
                 tmpIndex = mixIndex++; bufIndex = tmpIndex;
-                if ((audioSeqEnabled != 0) && (--audioSeqCounter == 0))
+                if ((gAudioSeqEnabled != 0) && (--audioSeqCounter == 0))
                 {
                   audioSeqCounter = audioSeqInterval;
                   updateSequencePlayers();
@@ -219,7 +219,7 @@ void updateAudioFrame(void)
                   break;
                 }
                 tmpIndex = mixIndex++; bufIndex = tmpIndex;
-                if ((audioSeqEnabled != 0) && (--audioSeqCounter == 0))
+                if ((gAudioSeqEnabled != 0) && (--audioSeqCounter == 0))
                 {
                   audioSeqCounter = audioSeqInterval;
                   updateSequencePlayers();
@@ -275,7 +275,7 @@ void updateAudioFrame(void)
       audioFillPending = 1;
     }
     audioBufSide ^= 1;
-    if (audioSeqEnabled != 0)
+    if (gAudioSeqEnabled != 0)
     {
       updateVoiceRingBuffers();
     }
@@ -287,3 +287,4 @@ void updateAudioFrame(void)
   signalAudioFrame();
   return;
 }
+

@@ -1,29 +1,30 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 *blockListHead;
 
-s32 func_801E9FDC(s32 arg0) {
-    s32 i;
-    s32 found;
-    s32 ret;
-    s32 *p;
+/* Walks blockListHead and returns the position of the node whose first word equals key, or -1 if none. */ s32 func_801E9FDC(s32 key) {
+    s32 index;
+    s32 isFound;
+    s32 result;
+    s32 *node;
 
-    p = blockListHead;
-    found = 0;
-    i = 0;
-    if (p != NULL) {
+    node = blockListHead;
+    isFound = 0;
+    index = 0;
+    if (node != NULL) {
         do {
-            if (p[0] == arg0) {
-                found = 1;
+            if (node[0] == key) {
+                isFound = 1;
             } else {
-                i++;
-                p = (s32 *) p[3];
+                index++;
+                node = (s32 *) node[3];
             }
-        } while ((p != NULL) & (found == 0));
+        } while ((node != NULL) & (isFound == 0));
     }
-    ret = i;
-    if (found == 0) {
-        ret = -1;
+    result = index;
+    if (isFound == 0) {
+        result = -1;
     }
-    return ret;
+    return result;
 }
+

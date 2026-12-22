@@ -1,34 +1,35 @@
-#include "common_local_source_657129996472.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 objectBucketCounts;
 extern s32 objectBuckets;
 extern s32 sActiveEntry;
 
-void func_801B3278(void) {
-    char *var_a1;
-    char *var_a3;
-    char *var_v1;
-    u32 var_a0;
-    u32 var_a2;
+/* Clears the ten object buckets and their entry counts, then resets sActiveEntry. */ void func_801B3278(void) {
+    char *countSlot;
+    char *bucket;
+    char *entry;
+    u32 j;
+    u32 offset;
 
-    var_a3 = &objectBuckets;
-    var_a2 = 0;
-    var_a1 = &objectBucketCounts;
+    bucket = &objectBuckets;
+    offset = 0;
+    countSlot = &objectBucketCounts;
     do {
-        *(s32 *)var_a1 = 0;
-        var_a0 = 0;
-        var_v1 = var_a3;
+        *(s32 *)countSlot = 0;
+        j = 0;
+        entry = bucket;
 loop_2:
-        *(s32 *)var_v1 = 0;
-        var_a0 += 1;
-        var_v1 += 4;
-        if (var_a0 < 0xAU) {
+        *(s32 *)entry = 0;
+        j += 1;
+        entry += 4;
+        if (j < 0xAU) {
             goto loop_2;
         }
-        var_a3 += 0x28;
-        var_a2 += 0x28;
-        var_a1 += 4;
-    } while (var_a2 < 0x190U);
+        bucket += 0x28;
+        offset += 0x28;
+        countSlot += 4;
+    } while (offset < 0x190U);
     sActiveEntry = 0;
 }
+

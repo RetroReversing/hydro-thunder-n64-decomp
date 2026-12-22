@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void Amemset(void *, int, unsigned int);
 extern unsigned char gHullContactsA[];
 extern unsigned char gHullContactsB[];
@@ -25,3 +25,4 @@ extern s32 gHullContactCountB;
         n++;
     } while (n < 4U);
 }
+

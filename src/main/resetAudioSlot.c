@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002C034 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audio_slot_reset in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { unsigned char bytes[134]; } AudioRecord;
 extern AudioRecord sAudioBankRecords[][16];
 extern AudioRecord sAudioFallbackRecords[];
-s32 func_802428C4();
-s32 setClipSlotEntry();
+s32 setBankedTableByte();
+s32 setClipBankByte();
 /* Resets one audio slot's 134-byte record in the given bank (255 = fallback table), sets its default fields, and updates the slot lookup maps. */
 void resetAudioSlot(s32 slot, s32 bankId) {
     s32 bankIndex;
@@ -143,7 +143,7 @@ void resetAudioSlot(s32 slot, s32 bankId) {
     {
         s32 slotArg = slot & 255;
         s32 bankArg = bankId & 255;
-        func_802428C4(slotArg, bankArg, 255);
-        setClipSlotEntry(slotArg, bankArg, 0);
+        setBankedTableByte(slotArg, bankArg, 255);
+        setClipBankByte(slotArg, bankArg, 0);
     }
 }

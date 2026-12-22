@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,20 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80230148(M2C_UNK *);                   /* extern */
+M2C_UNK initObjectDefaults(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_802883C8;
 extern s32 D_80288430;
 extern s32 D_80288440;
 extern s32 D_802A8740;
 extern s32 gTrackPointCount;
-extern s32 D_802BA530;
+extern s32 sAudioConfig;
 
-s32 func_8021E370(void) {
+/* Clears the track point count, audio config and related state globals, then resets the object defaults at D_802883C8. */ s32 func_8021E370(void) {
     D_802A8740 = 0;
-    D_802BA530 = 0;
+    sAudioConfig = 0;
     gTrackPointCount = 0;
     D_80288440 = 0;
-    func_80230148(&D_802883C8);
+    initObjectDefaults(&D_802883C8);
     D_80288430 = 0;
     return 1;
 }
+

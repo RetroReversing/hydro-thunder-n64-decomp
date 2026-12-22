@@ -1,12 +1,12 @@
-#include "common_local_source_657129997555.h"
-
-extern void func_80202D14(f32 arg0);
-extern void func_80205E80(void);
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern void setClampedUnitValue(f32 arg0);
+extern void enableSessionFlags(void);
 extern s32 D_8027E344;
 
-s32 func_80202180(void) {
-    func_80202D14(1.0f);
+/* Sets the shared unit value to full, marks the session flag, and enables the session flags. Returns 1. */ s32 func_80202180(void) {
+    setClampedUnitValue(1.0f);
     D_8027E344 = 1;
-    func_80205E80();
+    enableSessionFlags();
     return 1;
 }

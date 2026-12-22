@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osViSetSpecialFeatures in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80009BD0 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_802A0390 in Armorines Project S. (matched), with its names changed by decompdecomp */
@@ -103,3 +103,4 @@ void __osRestoreInt(u32);
 
     __osRestoreInt(savedInterrupts);
 }
+

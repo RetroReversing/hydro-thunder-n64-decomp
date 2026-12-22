@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to isVoiceHandleValid in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern char gClipLookupTable[];
 extern u8 gClipFallbackTable[];

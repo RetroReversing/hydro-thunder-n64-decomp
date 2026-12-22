@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 D_8026F894;
 extern s32 D_8026F8A0;
 extern s32 gCourseTableEntry;

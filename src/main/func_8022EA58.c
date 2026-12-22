@@ -1,5 +1,5 @@
-#include "common_local_source_657129998151.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,16 +22,17 @@ M2C_UNK setGameMode(M2C_UNK);                     /* extern */
 M2C_UNK setHudEvent(M2C_UNK);                     /* extern */
 M2C_UNK func_80229624(M2C_UNK);                     /* extern */
 M2C_UNK initGameModeState();                            /* extern */
-M2C_UNK func_8022D090();                            /* extern */
+M2C_UNK resetSlotRecordsIfPending();                            /* extern */
 extern s32 sNextModeIndex;
 extern s32 sNextModeSlot;
 
-void func_8022EA58(void) {
+/* Clears the pending mode request, switches to game mode 3 and runs the mode-3 setup: game-mode state, the HUD event and a flag reset. */ void func_8022EA58(void) {
     sNextModeIndex = -1;
     sNextModeSlot = 0;
     setGameMode(3);
     initGameModeState();
-    func_8022D090();
+    resetSlotRecordsIfPending();
     setHudEvent(4);
     func_80229624(1);
 }
+

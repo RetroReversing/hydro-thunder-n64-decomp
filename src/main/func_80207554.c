@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8027E490;
-extern M2C_UNK D_8027E498;
+extern s32 sSlotClock;
+extern M2C_UNK sSlotElapsed;
 
-s32 func_80207554(s32 arg0) {
-    return D_8027E490 - *(&D_8027E498 + arg0);
+/* Returns the ticks since the slot was last updated by updateSlotElapsed. */ s32 func_80207554(s32 slot) {
+    return sSlotClock - *(&sSlotElapsed + slot);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* Draws up to four wheel effect layers. Each layer is drawn only when its weight is above zero,
  * with the matrix stack holding that layer's transform, a shared transform and a fixed offset. */
 typedef struct { s32 dlA; s32 dlB; u8 weightA; u8 weightB; u8 weightC; u8 weightD; } WheelEffectArgs;

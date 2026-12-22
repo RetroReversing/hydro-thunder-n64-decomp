@@ -1,5 +1,5 @@
-#include "common_local_source_657129997281.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK resetDefaultMatrix();
+M2C_UNK setIdentityMatrix3x3();
 extern M2C_UNK gSineTable;
 
 /* Resets mtx to the default matrix, then fills the 2x2 rotation part (cos, sin, -sin, cos) for angle using gSineTable; a quarter turn offsets the lookup to get cos. */ void * buildPitchMatrix(void *mtx, s32 angle) {
@@ -25,7 +25,7 @@ extern M2C_UNK gSineTable;
     f32 sinVal;
     s32 pad[2];
 
-    resetDefaultMatrix();
+    setIdentityMatrix3x3();
     sinVal = *((f32 *)((s8 *)&gSineTable + ((angle >> 2) & 0x3FFC)));
     cosVal = *((f32 *)((s8 *)&gSineTable + (((s32) (angle + 0x4000) >> 2) & 0x3FFC)));
     M2C_FIELD(mtx, f32 *, 0x20) = cosVal;
@@ -34,3 +34,4 @@ extern M2C_UNK gSineTable;
     M2C_FIELD(mtx, f32 *, 0x1C) = (f32) -sinVal;
     return mtx;
 }
+

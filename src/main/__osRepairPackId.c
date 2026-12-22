@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800B5F48_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osRepairPackId in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to __osRepairPackId in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */

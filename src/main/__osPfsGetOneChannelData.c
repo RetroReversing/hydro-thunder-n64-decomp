@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osPfsGetOneChannelData in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetOneChannelData in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005ABE0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ extern M2C_UNK __osPfsPifRam;
         M2C_FIELD(info, u8 *, 2) = __repair_channel.bytes[5];
     }
 }
+

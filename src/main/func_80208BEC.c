@@ -1,5 +1,5 @@
-#include "common_local_source_657129997683.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,10 +20,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK initObjectList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK appendStridedToPool(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_80281B10;
+extern s32 gCellLinkBlock;
 extern M2C_UNK gCellLinkPool;
 
-void func_80208BEC(void) {
+/* Empties the cell link pool and refills it with the 1024 entries of the existing cell link block. */ void func_80208BEC(void) {
     initObjectList(&gCellLinkPool, 0);
-    appendStridedToPool(&gCellLinkPool, D_80281B10, 0x10, 0x400);
+    appendStridedToPool(&gCellLinkPool, gCellLinkBlock, 0x10, 0x400);
 }
+

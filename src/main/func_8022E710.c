@@ -1,5 +1,5 @@
-#include "common_local_source_657129998135.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80264C80;
-extern M2C_UNK D_802B4C88;
+extern s32 sLoadStepCount;
+extern M2C_UNK sLoadStepLog;
 
-void func_8022E710(s32 arg0) {
-    s32 temp_v0;
+/* Appends step to sLoadStepLog and advances sLoadStepCount; the load state machine logs its progress with it. */ void func_8022E710(s32 step) {
+    s32 index;
 
-    temp_v0 = D_80264C80;
-    D_80264C80 += 1;
-    *(&D_802B4C88 + temp_v0) = arg0;
+    index = sLoadStepCount;
+    sLoadStepCount += 1;
+    *(&sLoadStepLog + index) = step;
 }
+

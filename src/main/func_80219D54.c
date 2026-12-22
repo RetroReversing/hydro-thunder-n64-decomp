@@ -1,5 +1,5 @@
-#include "common_local_source_657129997910.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
-extern s32 D_80285594;
+extern s32 loopingSoundPlaying;
 
-void func_80219D54(void) {
-    if (D_80285594 != 0) {
+/* Stops the looping sound effect (id 0) if one is playing and clears its flag. */ void func_80219D54(void) {
+    if (loopingSoundPlaying != 0) {
         stopSoundEffect(0);
-        D_80285594 = 0;
+        loopingSoundPlaying = 0;
     }
 }
+

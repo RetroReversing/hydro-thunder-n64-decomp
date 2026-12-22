@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,25 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_802760F8;
-extern s32 D_80276120;
+extern s32 gPendingFlagA;
+extern s32 gPendingFlagB;
 
-void func_801BB114(s32 arg0, void *arg1) {
-    s32 *temp_v1;
-    s32 temp_a0;
-    void *temp_a2;
+/* If the sub-object's pending word has bit 0 set, clears it and marks the sub-object; otherwise raises the global pending flags. Then sets bit 0 on owner. */ void func_801BB114(s32 arg0, void *owner) {
+    s32 *pendingWord;
+    s32 pendingValue;
+    void *subObj;
 
-    temp_a2 = M2C_FIELD(arg1, s32 **, 0x10);
-    temp_v1 = M2C_FIELD(temp_a2, s32 **, 0x24);
-    if (temp_v1 != NULL) {
-        temp_a0 = *temp_v1;
-        if (temp_a0 & 1) {
-            *temp_v1 = temp_a0 & ~1;
-            M2C_FIELD(temp_a2, s32 *, 0) = 1;
+    subObj = M2C_FIELD(owner, s32 **, 0x10);
+    pendingWord = M2C_FIELD(subObj, s32 **, 0x24);
+    if (pendingWord != NULL) {
+        pendingValue = *pendingWord;
+        if (pendingValue & 1) {
+            *pendingWord = pendingValue & ~1;
+            M2C_FIELD(subObj, s32 *, 0) = 1;
         } else {
-            D_802760F8 = 1;
-            D_80276120 = 1;
+            gPendingFlagA = 1;
+            gPendingFlagB = 1;
         }
-        M2C_FIELD(arg1, s32 *, 0) |= 1;
+        M2C_FIELD(owner, s32 *, 0) |= 1;
     }
 }
+

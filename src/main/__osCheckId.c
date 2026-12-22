@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osCheckId in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osCheckId in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osCheckId in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@ s32 bcmp(void *, s32 *, s32);
     }
     return (bcmp((char *) pfsState + 0xC, idBuf, 0x20) != 0) * 2;
 }
+

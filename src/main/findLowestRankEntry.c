@@ -1,5 +1,5 @@
-#include "common_local_source_657129997310.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80201CE0(s32); /* matched callee */
-u32 func_80201DFC(s32);                             /* extern */
+s32 getEntryPtr(s32); /* matched callee */
+u32 getEntryField10(s32);                             /* extern */
 extern u32 gEntryListStart;
 extern u32 gEntryListEnd;
 
@@ -39,7 +39,7 @@ extern u32 gEntryListEnd;
                 flags = M2C_FIELD(entry, u16 *, 2);
                 if ((flags & 2)) {
                     if (!(flags & 4)) {
-                        rank = func_80201DFC(func_80201CE0((s32) M2C_FIELD(entry, u16 *, 0)));
+                        rank = getEntryField10(getEntryPtr((s32) M2C_FIELD(entry, u16 *, 0)));
                         if (rank < lowestRank) {
                             lowestRank = rank;
                             best = entry;
@@ -52,3 +52,4 @@ extern u32 gEntryListEnd;
     }
     return (void *) best;
 }
+

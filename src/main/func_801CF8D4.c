@@ -1,6 +1,6 @@
-#include "common.h"
-
-/* identical to func_801C7728 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* identical to cacheObjectPosition (matched), with its names changed by decompdecomp */
 extern f32 func_801F1218(f32 *, s32);
 extern f32 D_80279018;
 extern f32 D_8027901C[];
@@ -12,13 +12,14 @@ typedef struct {
     void *m50;
 } Rec_func_801C7728_arg0;
 
-void func_801CF8D4(void *arg0) {
-    f32 *p = &D_80279018;
-    f32 t;
-    *p = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)arg0)->m50 + 0x24);
-    D_8027901C[0] = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)arg0)->m50 + 0x28);
-    t = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)arg0)->m50 + 0x2C);
-    D_8027904C = arg0;
-    D_80279020 = t;
-    func_801F1218(p - 2, 0);
+/* Copies the position vector from object's transform block (+0x50, offsets 0x24..0x2C) into the cached position at D_80279018, records object as the current tracked object, and runs func_801F1218 on the cache. */ void func_801CF8D4(void *object) {
+    f32 *cachedPos = &D_80279018;
+    f32 zPos;
+    *cachedPos = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x24);
+    D_8027901C[0] = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x28);
+    zPos = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x2C);
+    D_8027904C = object;
+    D_80279020 = zPos;
+    func_801F1218(cachedPos - 2, 0);
 }
+

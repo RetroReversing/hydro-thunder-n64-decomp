@@ -1,5 +1,5 @@
-#include "common_local_source_657129997830.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern u8 gSineTable[];
 
 /* Rotates the 2D float vector vec in place by angle, where 0x10000 is a full turn. Cosine is read from gSineTable a quarter turn ahead of sine. */
@@ -16,3 +16,4 @@ void * rotateVec2ByAngle(void *vec, s32 angle) {
     *(f32 *) ((u8 *) vec + 4) = (orig[1] * cosAngle) - (orig[0] * sinAngle);
     return vec;
 }
+

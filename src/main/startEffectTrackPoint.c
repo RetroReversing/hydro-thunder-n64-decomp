@@ -1,8 +1,8 @@
-#include "common.h"
-
-extern void func_801DA094(s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern void initTrackViewAt(s32);
 extern void updateEffectTrackHeight(void);
-extern void func_801E00C8(void);
+extern void clearLocalVehicle(void);
 extern void setEffectActive(void *, s32);
 extern void func_8020404C(s32, s32, s32);
 extern void copyVec3(s32 *, void *);
@@ -14,11 +14,11 @@ extern u8 effectTrackSlot;
 extern s32 effectTrackParam0;
 extern s32 effectTrackParam1;
 extern s32 effectTrackParam2;
-extern s32 D_8027A198;
+extern s32 sDefaultVec3;
 extern s32 D_8027A1A0;
 extern s32 sEffectTrackCell;
 
-/* Starts the effect track at pointIndex (clamped to 24 points): stops any track already playing, copies the point's position and three parameters into the effect track state, then starts it. startParam is passed on to func_801DA094. */ void startEffectTrackPoint(u32 pointIndex, s32 startParam) {
+/* Starts the effect track at pointIndex (clamped to 24 points): stops any track already playing, copies the point's position and three parameters into the effect track state, then starts it. startParam is passed on to initTrackViewAt. */ void startEffectTrackPoint(u32 pointIndex, s32 startParam) {
     u16 prevState;
     u32 index;
     s32 param;
@@ -32,7 +32,7 @@ extern s32 sEffectTrackCell;
     param = startParam;
     prevState = effectTrackState;
     if ((prevState == 1 || prevState == 2) || ((prevState & 0xFFFF) == 3)) {
-        func_801E00C8();
+        clearLocalVehicle();
         setEffectActive((u8 *)&effectSlots + effectTrackSlot * 0x330, 0);
     }
     if (index >= 0x19) {
@@ -40,7 +40,7 @@ extern s32 sEffectTrackCell;
     }
     recOffset = index * 0x18;
     effectTrackState = 5;
-    pointPos = &D_8027A198;
+    pointPos = &sDefaultVec3;
     copyVec3(pointPos, (u8 *)&gControllerSlotTable + recOffset);
     paramB = *pointPos;
     paramC = D_8027A1A0;
@@ -53,5 +53,6 @@ extern s32 sEffectTrackCell;
     effectTrackParam1 = paramB;
     effectTrackParam2 = paramC;
     func_8020404C(paramA, paramB, paramC);
-    func_801DA094(param);
+    initTrackViewAt(param);
 }
+

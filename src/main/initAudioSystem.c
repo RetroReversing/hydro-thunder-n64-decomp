@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to initAudioSystem in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 initAudioMixer(s32 *, s32, s32, s32);
-unsigned int func_80238DAC();
+unsigned int initAudioFrameQueue();
 s32 osAiSetFrequency(s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 s32 osCreateThread(s32 *, s32, s32 *, s32, s32, s32);
@@ -25,7 +25,7 @@ extern s32 audioOutputThread;
   u8 mixerMode;
   s8 *eventMsg = &D_8029434C;
   audioOutputPaused = 0;
-  func_80238DAC();
+  initAudioFrameQueue();
   audioUseLargeRing = (flags >> 0x14) & 1;
   *eventMsg = 1;
   osCreateMesgQueue((s32 *) (((u32) (&audioSampleRate)) - 0x90), &D_8029433C, 4);
@@ -45,3 +45,4 @@ extern s32 audioOutputThread;
   initAudioMixer(sampleRate, param1 & 0xFFFF, param2 & 0xFFFF, mixerMode);
   return 0;
 }
+

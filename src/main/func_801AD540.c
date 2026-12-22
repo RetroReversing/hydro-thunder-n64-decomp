@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801AD5F8(s32, s32);                    /* extern */
+M2C_UNK drawNearestLodParts(s32, s32);                    /* extern */
 M2C_UNK findLodByDistance(s32, s32 *);                  /* extern */
 
-void func_801AD540(void *arg0) {
-    s32 sp10;
-    s32 temp_s0;
+/* Picks the LOD level for an object by distance and draws its nearest LOD parts. */ void func_801AD540(void *obj) {
+    s32 lodLevel;
+    s32 lodData;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 0x43C);
-    findLodByDistance(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0xC), &sp10);
-    func_801AD5F8(temp_s0 + 0xC, sp10);
+    lodData = M2C_FIELD(obj, s32 *, 0x43C);
+    findLodByDistance(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0), s32 *, 0xC), &lodLevel);
+    drawNearestLodParts(lodData + 0xC, lodLevel);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in logCordic in TWINE (matched), with its names changed by decompdecomp */
 extern long long func_80252A50(double);
 extern double func_80252B70(long long);

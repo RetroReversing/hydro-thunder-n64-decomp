@@ -1,19 +1,19 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Returns target if it is within maxStep of current; otherwise steps current by maxStep toward target. */ f32 func_80232C94(f32 target, f32 current, f32 maxStep) {
+    f32 diff;
+    f32 absDiff;
 
-f32 func_80232C94(f32 arg0, f32 arg1, f32 arg2) {
-    f32 d;
-    f32 ad;
-
-    d = arg0 - arg1;
-    ad = d;
-    if (!(0.0f <= d)) {
-        ad = -d;
+    diff = target - current;
+    absDiff = diff;
+    if (!(0.0f <= diff)) {
+        absDiff = -diff;
     }
-    if (arg2 < ad) {
-        if (d > 0.0f) {
-            return arg1 + arg2;
+    if (maxStep < absDiff) {
+        if (diff > 0.0f) {
+            return current + maxStep;
         }
-        return arg1 - arg2;
+        return current - maxStep;
     }
-    return arg0;
+    return target;
 }

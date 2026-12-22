@@ -1,5 +1,5 @@
-#include "common_local_source_657129997552.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 s32 loadRomBlock();
 
-void func_80201EF8(s32 arg0, void *arg1) {
-    loadRomBlock(arg0, M2C_FIELD(arg1, s32 *, 0x14) * 0x10, M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) + 8);
+/* Loads one block from ROM into dest. The size is field +0x14 times 0x10, and the start offset is +0x10 + +0xC + 8. */ void func_80201EF8(s32 dest, void *record) {
+    loadRomBlock(dest, M2C_FIELD(record, s32 *, 0x14) * 0x10, M2C_FIELD(record, s32 *, 0x10) + M2C_FIELD(record, s32 *, 0xC) + 8);
 }
+

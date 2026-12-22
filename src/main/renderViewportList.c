@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 firstListNode(void *);
 void *nextListNode(void *, void *);
 void renderViewportNode(s32, s32);
@@ -19,3 +19,4 @@ void renderViewportList(s32 viewport) {
         } while (node != NULL);
     }
 }
+

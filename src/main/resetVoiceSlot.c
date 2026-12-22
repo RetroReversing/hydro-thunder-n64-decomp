@@ -1,6 +1,6 @@
-#include "common.h"
-
-extern u8 *audioVoiceTable;
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern u8 *gAudioVoiceTable;
 
 typedef struct AudioVoice {
     u8 active;
@@ -21,7 +21,7 @@ void resetVoiceSlot(s32 index) {
     u8 *base;
     AudioVoice *voice;
 
-    base = audioVoiceTable;
+    base = gAudioVoiceTable;
     voice = (AudioVoice *)((u32)(index * 0x68) + (u32)base);
     if (voice->active != 0) {
         voice->releaseTimer = 0x14;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8023056C(M2C_UNK *, s32);              /* extern */
+M2C_UNK initRotationMatrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK matrixPushConcat(M2C_UNK *);                   /* extern */
 M2C_UNK matrixPop();                            /* extern */
 M2C_UNK applyNodeCombineOp(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
@@ -32,7 +32,7 @@ extern M2C_UNK gRearMountOuterR;
     u8 baseMatrix[0x70];
 
     if (M2C_FIELD(part, u16 *, 0x5A) == 3) {
-        func_8023056C(baseMatrix, M2C_FIELD(vehicle, s32 *, 0x20));
+        initRotationMatrix(baseMatrix, M2C_FIELD(vehicle, s32 *, 0x20));
         applyNodeCombineOp(mountMatrix, &gRearMountOuterL, baseMatrix);
         matrixPushConcat(mountMatrix);
         drawPartList(gRearMountPartList, 0xF, 1);
@@ -43,3 +43,4 @@ extern M2C_UNK gRearMountOuterR;
         matrixPop();
     }
 }
+

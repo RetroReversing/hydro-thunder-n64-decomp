@@ -1,5 +1,5 @@
-#include "common_local_source_657129996450.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initIdentityTransform(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80274F30;
-extern s32 D_80274F98;
+extern M2C_UNK sTransformA;
+extern s32 sTransformAMode;
 extern M2C_UNK sYawMatrix;
-extern s32 D_80275008;
+extern s32 sYawMatrixMode;
 
-s32 func_801B233C(void) {
-    initIdentityTransform(&D_80274F30);
-    D_80274F98 = 2;
+/* Resets the transform A and the yaw matrix to identity and sets their mode words to 2; returns 1. */ s32 func_801B233C(void) {
+    initIdentityTransform(&sTransformA);
+    sTransformAMode = 2;
     initIdentityTransform(&sYawMatrix);
-    D_80275008 = 2;
+    sYawMatrixMode = 2;
     return 1;
 }
+

@@ -1,11 +1,12 @@
-#include "common_local_source_657129997927.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_802B0858;
+extern s32 sVertexBatchCount;
 extern s32 D_802C0E00;
-extern s32 D_802C1858;
+extern s32 sVertexBatchBase;
 
-void func_8021C708(void) {
-    D_802B0858 = 0;
-    D_802C1858 = D_802C0E00;
+/* Clears the vertex batch count and points the batch base at the next block. */ void func_8021C708(void) {
+    sVertexBatchCount = 0;
+    sVertexBatchBase = D_802C0E00;
 }
+

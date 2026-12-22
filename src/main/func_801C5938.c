@@ -1,5 +1,5 @@
-#include "common_local_source_657129996768.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,17 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK stopSoundSlotsByTag(s32);                         /* extern */
-s32 func_801C581C();                                /* extern */
-extern M2C_UNK D_802779D0;
+s32 findSoundSlotTagIndex();                                /* extern */
+extern M2C_UNK sSoundSlotTags;
 
-void func_801C5938(s32 arg0) {
-    s32 temp_v0;
+/* When release is nonzero, finds this tag's index in the sound slot tag table, stops the slots carrying that tag and clears the entry. */ void func_801C5938(s32 release) {
+    s32 tagIndex;
 
-    if (arg0 != 0) {
-        temp_v0 = func_801C581C();
-        if (temp_v0 != -1) {
-            stopSoundSlotsByTag(temp_v0 + 0xB);
-            *(&D_802779D0 + temp_v0) = 0;
+    if (release != 0) {
+        tagIndex = findSoundSlotTagIndex();
+        if (tagIndex != -1) {
+            stopSoundSlotsByTag(tagIndex + 0xB);
+            *(&sSoundSlotTags + tagIndex) = 0;
         }
     }
 }
+

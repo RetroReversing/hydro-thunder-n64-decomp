@@ -1,5 +1,5 @@
-#include "common_local_source_657129997405.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void *nextListNode(void *, void *);
 extern u32 gObjectList;
 
@@ -26,3 +26,4 @@ extern u32 gObjectList;
         node[0x80 / 4] = flags;
     }
 }
+

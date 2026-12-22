@@ -1,5 +1,5 @@
-#include "common_local_source_657129996647.h"
-
+#include "decompdecomp_sync_5d60a63d892dff93fb76.h"
+#line 1 "func.c"
 s32 func_80214CE8(s32, f32);
 extern s32 gWaveSlots;
 extern u32 gWaveSlotCount;
@@ -15,3 +15,4 @@ extern u32 gWaveSlotCount;
             func_80214CE8(*((&gWaveSlots) + slot * 1), gain);
 }
 }
+

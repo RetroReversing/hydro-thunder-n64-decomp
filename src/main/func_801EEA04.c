@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,28 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801EEA04(void *arg0, void *arg1) {
-    f32 temp_ft0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    u32 var_a2;
-    void *var_a1;
-    void *var_v1;
+/* Copies three consecutive 3-float vectors (36 bytes) from src to dst and returns dst. */ void *func_801EEA04(void *dst, void *src) {
+    f32 z;
+    f32 x;
+    f32 y;
+    u32 count;
+    void *srcCursor;
+    void *dstCursor;
 
-    var_a1 = arg1;
-    var_a2 = 0;
-    var_v1 = arg0;
+    srcCursor = src;
+    count = 0;
+    dstCursor = dst;
     __repair_rows: {
-        temp_fv0 = M2C_FIELD(var_a1, f32 *, 0);
-        temp_fv1 = M2C_FIELD(var_a1, f32 *, 4);
-        temp_ft0 = M2C_FIELD(var_a1, f32 *, 8);
-        var_a1 += 0xC;
-        var_a2 += 1;
-        M2C_FIELD(var_v1, f32 *, 0) = temp_fv0;
-        M2C_FIELD(var_v1, f32 *, 4) = temp_fv1;
-        M2C_FIELD(var_v1, f32 *, 8) = temp_ft0;
-        var_v1 += 0xC;
+        x = M2C_FIELD(srcCursor, f32 *, 0);
+        y = M2C_FIELD(srcCursor, f32 *, 4);
+        z = M2C_FIELD(srcCursor, f32 *, 8);
+        srcCursor += 0xC;
+        count += 1;
+        M2C_FIELD(dstCursor, f32 *, 0) = x;
+        M2C_FIELD(dstCursor, f32 *, 4) = y;
+        M2C_FIELD(dstCursor, f32 *, 8) = z;
+        dstCursor += 0xC;
     }
-if (var_a2 < 3U) goto __repair_rows;
-    return arg0;
+if (count < 3U) goto __repair_rows;
+    return dst;
 }
+

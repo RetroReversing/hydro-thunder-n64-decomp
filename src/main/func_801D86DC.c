@@ -1,5 +1,5 @@
-#include "common_local_source_657129996943.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* identical to func_8003C854 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,8 +16,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 copyVec3();
-extern char D_8027A198[];
+extern char sDefaultVec3[];
 
-void func_801D86DC(s32 arg0) {
-    copyVec3(arg0, D_8027A198);
+/* Copies the default vector into dst, the 3-float value used to reset a slot or camera vector. */ void func_801D86DC(s32 dst) {
+    copyVec3(dst, sDefaultVec3);
 }
+

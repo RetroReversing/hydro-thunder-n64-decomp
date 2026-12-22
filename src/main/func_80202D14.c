@@ -1,16 +1,17 @@
-#include "common_local_source_657129997564.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_8027E338;
+extern f32 gUnitValue;
 
-void func_80202D14(f32 arg0) {
-    f32 var_fa0;
-    f32 var_fv0;
+/* Clamps value to the range [0, 1] and stores it in the shared unit-interval global. */ void func_80202D14(f32 value) {
+    f32 clamped;
+    f32 bound;
 
-    var_fa0 = arg0;
-    var_fv0 = 0.0f;
-    if ((var_fa0 < 0.0f) || (var_fv0 = 1.0f, (var_fa0 > 1.0f))) {
-        var_fa0 = var_fv0;
+    clamped = value;
+    bound = 0.0f;
+    if ((clamped < 0.0f) || (bound = 1.0f, (clamped > 1.0f))) {
+        clamped = bound;
     }
-    D_8027E338 = var_fa0;
+    gUnitValue = clamped;
 }
+

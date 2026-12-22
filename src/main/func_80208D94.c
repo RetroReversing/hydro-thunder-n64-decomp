@@ -1,6 +1,5 @@
-#include "common_local_source_657129997687.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,21 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
 s32 firstListNode(void *); /* matched callee */
 s32 nextListNode(void *, s32);                     /* extern */
 M2C_UNK releaseCellLinks(s32);                         /* extern */
 
-void func_80208D94(void *arg0) {
-    s32 temp_a0;
-    s32 var_s0;
+/* Releases every cell link in the list, walking from its first node to the last. */
+void func_80208D94(void *list) {
+    s32 current;
+    s32 node;
 
-    var_s0 = firstListNode(arg0);
-    if (var_s0 != 0) {
+    node = firstListNode(list);
+    if (node != 0) {
         do {
-            temp_a0 = var_s0;
-            var_s0 = nextListNode(arg0, var_s0);
-            releaseCellLinks(temp_a0);
-        } while (var_s0 != 0);
+            current = node;
+            node = nextListNode(list, node);
+            releaseCellLinks(current);
+        } while (node != 0);
     }
 }
+

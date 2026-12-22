@@ -1,7 +1,7 @@
-#include "common_local_source_657129997397.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_801DC8F0(f32); /* matched callee */
+void setFadeLevel(f32); /* matched callee */
 extern s32 gCurrentMode;
 extern s32 D_8027E0EC;
 extern s32 D_8027E0F0;
@@ -18,7 +18,7 @@ extern s32 D_8027E104;
     if (mode != prevMode) {
         gCurrentMode = mode;
         D_8027E0EC = 0;
-        func_801DC8F0(0.0f);
+        setFadeLevel(0.0f);
     }
     D_8027E0F0 = 0;
     D_8027E0F4 = 0;
@@ -28,3 +28,4 @@ extern s32 D_8027E104;
     D_8027E104 = 0;
     return prevMode;
 }
+

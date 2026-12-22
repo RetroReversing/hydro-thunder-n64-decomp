@@ -1,6 +1,6 @@
-#include "common_local_source_657129997223.h"
-
-s32 func_801EA75C(void *, s32);
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 runPartCullTest(void *, s32);
 s32 emitPartEntryDl(void *, s32, s32, s32);
 
 /* Checks the part list header, then draws each of its 0x20-byte entries; returns arg1, or -1 if the header check fails. */ s32 drawPartList(void *partList, s32 arg1, s32 drawParam) {
@@ -13,7 +13,7 @@ s32 emitPartEntryDl(void *, s32, s32, s32);
     if (partList == NULL) {
         return -1;
     }
-    if (func_801EA75C((u8 *)partList + 0x2C, arg1) == -1) {
+    if (runPartCullTest((u8 *)partList + 0x2C, arg1) == -1) {
         return -1;
     }
     count = *(u16 *)((u8 *)partList + 4);
@@ -28,3 +28,4 @@ s32 emitPartEntryDl(void *, s32, s32, s32);
     }
     return arg1;
 }
+

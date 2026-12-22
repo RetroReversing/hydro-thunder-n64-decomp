@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 setModeCallbacks();
-s32 func_801E2C7C();
+s32 resetSceneDefaults();
 extern s32 D_8027B304;
 extern s32 D_8027B30C;
 extern s32 D_802A84B0;
@@ -20,7 +20,7 @@ extern s32 updateGameMode;
     D_802B4480 = 0;
     gCycleDisabled = 0;
     D_802A84B0 = 0;
-    func_801E2C7C();
+    resetSceneDefaults();
     i = 0x31;
     slot = &D_802B281C;
     do {
@@ -34,3 +34,4 @@ extern s32 updateGameMode;
     setModeCallbacks(&func_8020486C, 0, &updateGameMode, 0);
     return 1;
 }
+

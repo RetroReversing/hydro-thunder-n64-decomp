@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to startSoundRegionVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 retargetMatchingVoices(s32, s32, s32);
-s32 func_80242990(s32, s32);
+s32 lookupClipByte(s32, s32);
 void *findSceneGroupByKey(u32, u16 *);
 s32 allocVoice(void *);
 s32 allocAndStartVoice(u32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -57,7 +57,7 @@ do {
       var_v0_2 = (var_v0_2 < 0x80) ? (var_v0_2 & (((s32) (~var_v0_2)) >> 0x1F)) : 0x7F;
 do {
 do {
-      if (((temp_s3 == 0xFF) || (!(func_80242990(temp_s3, temp_s4) & 0xFF))) || ((var_v0 = retargetMatchingVoices(var_v0_2 & 0x7F, temp_s3, temp_s4), var_v0 == neg1)))
+      if (((temp_s3 == 0xFF) || (!(lookupClipByte(temp_s3, temp_s4) & 0xFF))) || ((var_v0 = retargetMatchingVoices(var_v0_2 & 0x7F, temp_s3, temp_s4), var_v0 == neg1)))
       {
         var_v0 = -1;
       }
@@ -164,3 +164,6 @@ do {
   }
   return var_v0;
 }
+
+
+

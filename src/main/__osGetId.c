@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800B6398_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osGetId in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct {u8 pad00[4];s32 channel; s32 id; u8 pad0c[0x40]; s32 version,dir_size,inode_size,bank,off5c; s32 off60; volatile u8 status64; u8 status;} OSPfs;
@@ -17,3 +17,4 @@ if(rawIdBlock[14]!=sum||rawIdBlock[15]!=inv){result=__osCheckPackId(pfs,idBlock)
 if(!(idBlock[12]&1)){result=__osRepairPackId(pfs,idBlock,repairedIdBlock);if(result!=0)return result;idBlock=repairedIdBlock;if(!(idBlock[12]&1))return 11;}
 bcopy(idBlock,(u8*)pfs+0xc,0x20);pfs->version=((u8*)idBlock)[0x1B];bankCount=((u8*)idBlock)[0x1A];pfs->dir_size=0x10;pfs->inode_size=8;pfs->status64=bankCount;pfs->off60=bankCount*2+3;pfs->bank=(pfs->status64+1)*8;pfs->off5c=pfs->bank+pfs->status64*8;
 result=__osContRamRead(pfs->channel,pfs->id,7,(u16*)((u8*)pfs+0x2c));if(result!=0)return result;return 0;}
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,18 +24,19 @@ extern s32 D_80277418;
 extern s32 gPlaybackSoundActive;
 extern s32 gPlaybackSoundId;
 
-void func_801C38E0(s32 arg0, s32 arg1) {
-    s32 var_a0;
+/* Restarts the state sound: plays priority sound stateBase + 0x27 (alternate) or + 0x17, first stopping any playing sound effect and clearing D_80277418. */ void func_801C38E0(s32 stateBase, s32 alternate) {
+    s32 soundId;
 
-    if (arg1 != 0) {
-        var_a0 = arg0 + 0x27;
+    if (alternate != 0) {
+        soundId = stateBase + 0x27;
     } else {
-        var_a0 = arg0 + 0x17;
+        soundId = stateBase + 0x17;
     }
-    playPrioritySound(var_a0);
+    playPrioritySound(soundId);
     if (gPlaybackSoundActive != 0) {
         stopSoundEffect(gPlaybackSoundId);
         gPlaybackSoundActive = 0;
     }
     D_80277418 = 0;
 }
+

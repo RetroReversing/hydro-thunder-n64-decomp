@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osSpTaskStartGo in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010016C in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in Glover (local match library) (matched), with its names changed by decompdecomp */
@@ -34,13 +34,14 @@
 /* identical to osSpTaskStartGo in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8024FFB0(void);
-void func_8024FFE0(u32 value);
+s32 __osSpGetStatus(void);
+void __osSpSetStatus(u32 value);
 
 /* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */
-void osSpTaskStartGo(void) {
+/* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */ void osSpTaskStartGo(void) {
     do {
 
-    } while (func_8024FFB0() != 0);
-    func_8024FFE0(0x125);
+    } while (__osSpGetStatus() != 0);
+    __osSpSetStatus(0x125);
 }
+

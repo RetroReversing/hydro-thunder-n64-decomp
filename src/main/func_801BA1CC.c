@@ -1,5 +1,5 @@
-#include "common_local_source_657129996585.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawPartByIndex(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void func_801BA1CC(void *arg0) {
-    drawPartByIndex(M2C_FIELD(arg0, s32 *, 0xC), 0xF, 1);
+/* Draws the part whose index is stored at object+0xC, with draw flags 0xF and 1. */ void func_801BA1CC(void *object) {
+    drawPartByIndex(M2C_FIELD(object, s32 *, 0xC), 0xF, 1);
 }
+

@@ -1,20 +1,21 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Links the node at pool base + offset onto the end of the pool's list and bumps its count; returns offset (0 means nothing to add). */ s32 appendToPool(void *pool, s32 offset) {
+    s32 *tail;
+    s32 *node;
 
-s32 appendToPool(void *arg0, s32 arg1) {
-    s32 *temp_v0;
-    s32 *temp_v1;
-
-    if (arg1 != 0) {
-        temp_v1 = (s32 *)(arg1 + *(s32 *)((u8 *)arg0 + 8));
-        *temp_v1 = 0;
-        temp_v0 = *(s32 **)((u8 *)arg0 + 4);
-        if (temp_v0 != NULL) {
-            *temp_v0 = (s32)temp_v1;
+    if (offset != 0) {
+        node = (s32 *)(offset + *(s32 *)((u8 *)pool + 8));
+        *node = 0;
+        tail = *(s32 **)((u8 *)pool + 4);
+        if (tail != NULL) {
+            *tail = (s32)node;
         } else {
-            *(s32 **)arg0 = temp_v1;
+            *(s32 **)pool = node;
         }
-        *(s32 **)((u8 *)arg0 + 4) = temp_v1;
-        *(s32 *)((u8 *)arg0 + 0xC) = *(s32 *)((u8 *)arg0 + 0xC) + 1;
+        *(s32 **)((u8 *)pool + 4) = node;
+        *(s32 *)((u8 *)pool + 0xC) = *(s32 *)((u8 *)pool + 0xC) + 1;
     }
-    return arg1;
+    return offset;
 }
+

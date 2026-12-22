@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801DFE8C();     /* extern */
-M2C_UNK func_801DFEC0(M2C_UNK);                     /* extern */
+M2C_UNK loadViewportSaveSlot();     /* extern */
+M2C_UNK saveViewportSlot(M2C_UNK);                     /* extern */
 M2C_UNK func_801E0920();                            /* extern */
 M2C_UNK func_80203A10(M2C_UNK, M2C_UNK, s32, s32);  /* extern */
 M2C_UNK applyViewportTrackMode(M2C_UNK);                     /* extern */
@@ -84,7 +84,7 @@ typedef struct {
     void *viewportCmd2;
     void *linkCmd3;
 
-    func_801DFE8C(0);
+    loadViewportSaveSlot(0);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(0);
         func_801E0920();
@@ -96,7 +96,7 @@ typedef struct {
     emitSetScissor(&gGfxCursor, 0xC, 0xC, (s32) gScreenWidth / 2, (s32) gScreenHeight / 2);
     func_80203A10(0, 1, 0, 0);
     gViewportCount += 1;
-    func_801DFEC0(0);
+    saveViewportSlot(0);
     linkCmd0 = gGfxCursor;
     prevSubDl0 = gSubDlHead;
     subDl0 = gSubDlCursor + 8;
@@ -107,7 +107,7 @@ typedef struct {
     (((Rec_func_802030B4_temp_v1 *) linkCmd0)->m0) = 0xDE000000;
     (((Rec_func_802030B4_temp_v1 *) linkCmd0)->m4) = prevSubDl0;
     gSubDlHead = subDl0;
-    func_801DFE8C(1, subDl0);
+    loadViewportSaveSlot(1, subDl0);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(1);
         func_801E0920();
@@ -119,7 +119,7 @@ typedef struct {
     emitSetScissor(&gGfxCursor, (s32) gScreenWidth / 2, 0xC, gScreenWidth - 0xC, (s32) gScreenHeight / 2);
     func_80203A10(1, 1, (s32) (gScreenWidth + ((u32) gScreenWidth >> 0x1F)) >> 1, 0);
     gViewportCount += 1;
-    func_801DFEC0(1);
+    saveViewportSlot(1);
     linkCmd1 = gGfxCursor;
     prevSubDl1 = gSubDlHead;
     subDl1 = gSubDlCursor + 8;
@@ -130,7 +130,7 @@ typedef struct {
     (((Rec_func_802030B4_temp_v1_2 *) linkCmd1)->m0) = 0xDE000000;
     (((Rec_func_802030B4_temp_v1_2 *) linkCmd1)->m4) = prevSubDl1;
     gSubDlHead = subDl1;
-    func_801DFE8C(2, subDl1);
+    loadViewportSaveSlot(2, subDl1);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(2);
         func_801E0920();
@@ -142,7 +142,7 @@ typedef struct {
     emitSetScissor(&gGfxCursor, 0xC, (s32) gScreenHeight / 2, (s32) gScreenWidth / 2, gScreenHeight - 0xC);
     func_80203A10(2, 1, 0, (s32) (gScreenHeight + ((u32) gScreenHeight >> 0x1F)) >> 1);
     gViewportCount += 1;
-    func_801DFEC0(2);
+    saveViewportSlot(2);
     linkCmd3 = gGfxCursor;
     prevSubDl3 = gSubDlHead;
     subDl3 = gSubDlCursor + 8;
@@ -153,7 +153,7 @@ typedef struct {
     (((Rec_func_802030B4_temp_v1_4 *) linkCmd3)->m0) = 0xDE000000;
     (((Rec_func_802030B4_temp_v1_4 *) linkCmd3)->m4) = prevSubDl3;
     gSubDlHead = subDl3;
-    func_801DFE8C(3, subDl3);
+    loadViewportSaveSlot(3, subDl3);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(3);
         func_801E0920();
@@ -165,5 +165,6 @@ typedef struct {
     emitSetScissor(&gGfxCursor, (s32) gScreenWidth / 2, (s32) gScreenHeight / 2, gScreenWidth - 0xC, gScreenHeight - 0xC);
     func_80203A10(3, 0, (s32) gScreenWidth / 2, (s32) (gScreenHeight + ((u32) gScreenHeight >> 0x1F)) >> 1);
     gViewportCount += 1;
-    func_801DFEC0(3);
+    saveViewportSlot(3);
 }
+

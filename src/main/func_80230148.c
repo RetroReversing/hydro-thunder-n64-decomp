@@ -1,5 +1,5 @@
-#include "common_local_source_657129998183.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x10];
     f32 f10;
@@ -13,12 +13,13 @@ typedef struct {
 
 void * initIdentityTransform(void);
 
-Obj *func_80230148(Obj *arg0) {
+/* Resets an object to an identity transform with default scale and mode 2. */ Obj *func_80230148(Obj *obj) {
     initIdentityTransform();
-    arg0->i68 = 2;
-    arg0->f10 = -1.0f;
-    arg0->f40 = -1.0f;
-    arg0->f60 = 1.0f;
-    arg0->f64 = 1.0f;
-    return arg0;
+    obj->i68 = 2;
+    obj->f10 = -1.0f;
+    obj->f40 = -1.0f;
+    obj->f60 = 1.0f;
+    obj->f64 = 1.0f;
+    return obj;
 }
+

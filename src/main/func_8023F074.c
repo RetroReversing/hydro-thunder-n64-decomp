@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002AAC4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80092354 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,12 +19,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK workerLockAcquire();                            /* extern */
 M2C_UNK workerLockRelease();                            /* extern */
 M2C_UNK processSoundRequest(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
-void func_8023F074(s32 arg0, M2C_UNK arg1) {
-    if (audioSeqEnabled != 0) {
+/* Passes a sound request to processSoundRequest under the worker lock, but only while audio sequencing is enabled. */ void func_8023F074(s32 request, M2C_UNK requestArg) {
+    if (gAudioSeqEnabled != 0) {
         workerLockAcquire();
-        processSoundRequest(arg0, arg1, 0);
+        processSoundRequest(request, requestArg, 0);
         workerLockRelease();
     }
 }
+

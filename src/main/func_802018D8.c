@@ -1,5 +1,5 @@
-#include "common_local_source_657129997530.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80201074(s32, M2C_UNK *, M2C_UNK);     /* extern */
+M2C_UNK quatMultiply(s32, M2C_UNK *, M2C_UNK);     /* extern */
 M2C_UNK axisAngleToQuat(M2C_UNK *, M2C_UNK);          /* extern */
 
-s32 func_802018D8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    u8 sp10[0x10];
+/* Converts axisAngle to a quaternion delta and writes delta * quat to dst. */ s32 func_802018D8(s32 dst, M2C_UNK quat, M2C_UNK axisAngle) {
+    u8 delta[0x10];
 
-    axisAngleToQuat(sp10, arg2);
-    func_80201074(arg0, sp10, arg1);
-    return arg0;
+    axisAngleToQuat(delta, axisAngle);
+    quatMultiply(dst, delta, quat);
+    return dst;
 }
+

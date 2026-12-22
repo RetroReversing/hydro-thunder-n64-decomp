@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80214320(M2C_UNK *);                   /* extern */
+M2C_UNK zeroVec3(M2C_UNK *);                   /* extern */
 extern s32 D_80288CE0;
 extern s32 D_80288CE4;
 extern s32 D_80288CE8;
 extern s8 D_80288CEC;
-extern s8 D_80288CED;
-extern s8 D_80288CEE;
-extern s8 D_80288CEF;
+extern s8 sEntryInitial0;
+extern s8 sEntryInitial1;
+extern s8 sEntryInitial2;
 extern s32 D_80288CF0;
 extern s32 D_80288CF4;
 extern s32 D_80288CF8;
@@ -51,9 +51,9 @@ extern s32 D_80288E9C;
     D_80288CE8 = 0x13;
     D_80288CE0 = 0;
     D_80288CE4 = 0;
-    D_80288CEF = 0x20;
-    D_80288CEE = 0x20;
-    D_80288CED = 0x20;
+    sEntryInitial2 = 0x20;
+    sEntryInitial1 = 0x20;
+    sEntryInitial0 = 0x20;
     D_80288CF0 = 0;
     D_80288CEC = 0;
     D_80288CF4 = 0;
@@ -64,7 +64,7 @@ extern s32 D_80288E9C;
     D_80288DAC = 0;
     D_80288DA8 = 0;
     D_80288DA4 = 0;
-    func_80214320(&D_80288DB0);
+    zeroVec3(&D_80288DB0);
     D_80288DBC = 0;
     D_80288DC0 = 1;
     D_80288E68 = 0;
@@ -77,3 +77,4 @@ extern s32 D_80288E9C;
     D_80288E9C = 0;
     return 1;
 }
+

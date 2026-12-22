@@ -1,5 +1,5 @@
-#include "common_local_source_657129997736.h"
-
+#include "decompdecomp_sync_5d60a63d892dff93fb76.h"
+#line 1 "func.c"
 extern s32 gScissorUly;
 extern s32 gScissorLrx;
 extern s32 gScissorLry;
@@ -20,3 +20,4 @@ extern s32 gScissorUlx;
     temp_a2[1] = (((s32) ((f32) lrx * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) lry * 4.0f) & 0xFFF);
     *dlPtr = cmd;
 }
+

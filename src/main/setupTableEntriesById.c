@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void func_801B7504(void *);
 extern s32 gSetupEntries;
 
@@ -20,3 +20,4 @@ extern s32 gSetupEntries;
         offset += 0x54;
     } while (index < 9U);
 }
+

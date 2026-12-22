@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 D_802AB144;
 extern s32 D_802B274C;
 extern s32 D_802B2850;
 extern s32 D_802B6294;
-extern s32 workHeapStart;
+extern s32 gWorkHeapStart;
 extern u32 workHeapEnd;
 extern s32 D_802C0FE8;
 
@@ -12,7 +12,7 @@ extern s32 D_802C0FE8;
 void carveWorkBuffers(void) {
     s32 cursor;
 
-    cursor = workHeapStart;
+    cursor = gWorkHeapStart;
     D_802B2850 = cursor;
     cursor += 0x1400;
     D_802C0FE8 = cursor;

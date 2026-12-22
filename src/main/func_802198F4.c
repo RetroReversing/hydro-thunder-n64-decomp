@@ -1,5 +1,5 @@
-#include "common_local_source_657129997908.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,19 +19,20 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseCell(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_802831A0;
+extern M2C_UNK gCellTable;
 
-void func_802198F4(void) {
-    M2C_UNK *var_s0;
-    u32 var_s1;
+/* Walks the global cell table (25 entries) and releases each cell that has its flag at +0x128 set. */ void func_802198F4(void) {
+    M2C_UNK *cell;
+    u32 index;
 
-    var_s1 = 0;
-    var_s0 = &D_802831A0;
+    index = 0;
+    cell = &gCellTable;
     do {
-        if (M2C_FIELD(var_s0, s8 *, 0x128) != 0) {
-            releaseCell(var_s0);
+        if (M2C_FIELD(cell, s8 *, 0x128) != 0) {
+            releaseCell(cell);
         }
-        var_s1 += 1;
-        var_s0 += 92;
-    } while (var_s1 < 0x19U);
+        index += 1;
+        cell += 92;
+    } while (index < 0x19U);
 }
+

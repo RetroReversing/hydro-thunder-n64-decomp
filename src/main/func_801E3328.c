@@ -1,13 +1,14 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 sLimitEntryTable;
 
-extern s32 D_802B5D0C;
+/* Returns 1 when value is below the limit field (offset 0) of entry index in sLimitEntryTable (0x50-byte entries), else 0. */ s32 func_801E3328(f32 value, s32 index) {
+    s32 result;
 
-s32 func_801E3328(f32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 1;
-    if (!(arg0 < *(f32 *)((u8 *)&D_802B5D0C + arg1 * 0x50))) {
-        var_v0 = 0;
+    result = 1;
+    if (!(value < *(f32 *)((u8 *)&sLimitEntryTable + index * 0x50))) {
+        result = 0;
     }
-    return var_v0;
+    return result;
 }
+

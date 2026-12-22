@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct {
     s32 count;
     void *p4;
@@ -14,7 +14,7 @@ typedef struct {
 } Func801C4D5COuter;
 
 s32 appendToPool(void *, void *);
-s32 func_801E9544(void *, void *);
+s32 unlinkObjectFromList(void *, void *);
 extern s32 recordPool;
 extern s32 D_80277408;
 
@@ -34,7 +34,7 @@ extern s32 D_80277408;
     rec->count = count;
     if (count == 0) {
         *(s32 *) ((u8 *) rec->p4 + 0x20) = 0;
-        func_801E9544(&D_80277408, rec);
+        unlinkObjectFromList(&D_80277408, rec);
         appendToPool(&recordPool, rec);
         rec->p4 = NULL;
         for (i = 0; i < 3; i++) {
@@ -51,3 +51,4 @@ extern s32 D_80277408;
         }
     }
 }
+

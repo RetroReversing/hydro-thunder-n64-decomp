@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 gIdListCounts[];
 extern s32 gIdLists[];
 
@@ -37,3 +37,4 @@ extern s32 gIdLists[];
     } while (listIndex < 16);
     return 0;
 }
+

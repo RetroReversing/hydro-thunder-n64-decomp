@@ -1,7 +1,8 @@
-#include "common_local_source_657129997694.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void osViBlack(s32); /* matched callee */
-void setScreenVisible(s32 arg0) {
-    osViBlack(arg0 == 0);
+/* Shows or hides the screen by blanking the video output with osViBlack. */ void setScreenVisible(s32 visible) {
+    osViBlack(visible == 0);
 }
+

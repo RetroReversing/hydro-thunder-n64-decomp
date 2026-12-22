@@ -1,5 +1,5 @@
-#include "common_local_source_657129996462.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 *allocObject(s32);
 void copyVec3(s32, s32);
 extern s32 updateOrbitMotion;

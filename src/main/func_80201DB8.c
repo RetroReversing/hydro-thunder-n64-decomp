@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct {
     u32 a;
     u32 b;
@@ -8,8 +8,8 @@ typedef struct {
     s8 e;
 } __attribute__((packed)) S11;
 
-S11 *func_80201DB8(S11 *arg0, S11 *arg1) {
-    *arg0 = *arg1;
-    ((s8 *)arg0)[11] = 0;
-    return arg0;
+/* Copies a 12-byte entry record from src to dst and clears its final flag byte; returns dst. */ S11 *func_80201DB8(S11 *dst, S11 *src) {
+    *dst = *src;
+    ((s8 *)dst)[11] = 0;
+    return dst;
 }

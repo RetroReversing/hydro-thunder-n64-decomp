@@ -1,6 +1,6 @@
-#include "common.h"
-
-void setSlotValue(s32 *, s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+void setSlotVolume(s32 *, s32);
 void slotTableLockBegin(void);
 void slotTableLockEnd(void);
 extern s32 slotSystemEnabled;
@@ -40,7 +40,7 @@ s32 __repair_branch_tmp_0;
 
                 __repair_branch_tmp_0 = entryFlags & (-5);
                 entry[0] = __repair_branch_tmp_0 & (-0x11);
-                setSlotValue(entry, value);
+                setSlotVolume(entry, value);
                 released = 1;
             }
             remaining--;

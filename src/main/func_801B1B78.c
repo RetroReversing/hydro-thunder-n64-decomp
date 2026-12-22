@@ -1,5 +1,5 @@
-#include "common_local_source_657129996441.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801B24A0(s32, void *, s32);            /* extern */
+M2C_UNK drawFrameParts(s32, void *, s32);            /* extern */
 M2C_UNK drawPartByIndex(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void func_801B1B78(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) & 4) {
-        func_801B24A0(M2C_FIELD(arg0, s32 *, 0x2C), arg0 + 0x14, M2C_FIELD(arg0, s32 *, 0x24));
+/* Draws an object's parts: when flag bit 4 is set, draws its frame parts, otherwise draws part 0xF by index. */ void func_801B1B78(void *obj) {
+    if (M2C_FIELD(obj, s32 *, 0) & 4) {
+        drawFrameParts(M2C_FIELD(obj, s32 *, 0x2C), obj + 0x14, M2C_FIELD(obj, s32 *, 0x24));
         return;
     }
-    drawPartByIndex(M2C_FIELD(arg0, s32 *, 0x28), 0xF, 1);
+    drawPartByIndex(M2C_FIELD(obj, s32 *, 0x28), 0xF, 1);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997299.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,17 +20,18 @@ extern f32 m2c_fbits;
 
 M2C_UNK loadModelByIndex(M2C_UNK *);                   /* extern */
 s32 func_801F079C(M2C_UNK *);                       /* extern */
-M2C_UNK func_8022FB70(M2C_UNK *);                   /* extern */
+M2C_UNK toUpperString(M2C_UNK *);                   /* extern */
 M2C_UNK strcpy(M2C_UNK *, s32);              /* extern */
-extern s32 D_8027B540;
+extern s32 gCurrentModelIndex;
 
-void loadNamedModel(s32 arg0) {
-    u8 sp10[0x10];
+/* Loads a model by name: copies the name to upper case, looks it up, and if no entry matches, passes the upper-case name to loadModelByIndex. */ /* Loads a model by name: copies the name to upper case, tries the named lookup first, and falls back to loading by index. */ void loadNamedModel(s32 name) {
+    u8 upperName[0x10];
 
-    D_8027B540 = -1;
-    strcpy(sp10, arg0);
-    func_8022FB70(sp10);
-    if (func_801F079C(sp10) == 0) {
-        loadModelByIndex(sp10);
+    gCurrentModelIndex = -1;
+    strcpy(upperName, name);
+    toUpperString(upperName);
+    if (func_801F079C(upperName) == 0) {
+        loadModelByIndex(upperName);
     }
 }
+

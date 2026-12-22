@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to getLockedSlotValue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,5 +13,5 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern char D_802CA238[];
-/* Returns the s16 entry of D_802CA238 for the slot index (low 4 bits). */ s16 func_802358B8(s32 slot) { return *(s16 *)(D_802CA238 + ((slot & 0xF) * 2)); }
+extern char gWorkerSlots[];
+/* Returns the s16 entry of gWorkerSlots for the slot index (low 4 bits). */ s16 func_802358B8(s32 slot) { return *(s16 *)(gWorkerSlots + ((slot & 0xF) * 2)); }

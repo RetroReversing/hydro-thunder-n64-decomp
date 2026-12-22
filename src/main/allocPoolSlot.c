@@ -1,5 +1,5 @@
-#include "common_local_source_657129997205.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void Amemset(u8 *arg0, s32 arg1, s32 arg2);
 extern s32 gSlotPool;
 
@@ -29,3 +29,4 @@ extern s32 gSlotPool;
     }
     return result;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osViSetEvent in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80100290 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062750 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -35,12 +35,13 @@ s32 disableInterrupts();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *__osViNext;
 
-void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
-    s32 saved;
+/* Stores the retrace message queue, message and retrace count in the VI state block, with interrupts disabled. */ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
+    s32 prevIntState;
 
-    saved = disableInterrupts();
+    prevIntState = disableInterrupts();
     M2C_FIELD(__osViNext, s32 *, 0x10) = mq;
     M2C_FIELD(__osViNext, s32 *, 0x14) = msg;
     M2C_FIELD(__osViNext, s16 *, 2) = retraceCount;
-    __osRestoreInt(saved);
+    __osRestoreInt(prevIntState);
 }
+

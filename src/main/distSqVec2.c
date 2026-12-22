@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,11 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 distSqVec2(void *arg0, void *arg1) {
-    f32 temp_fv0;
-    f32 temp_fv1;
+/* Returns the squared distance between the x/y parts of two Vec2f points. */
+f32 distSqVec2(Vec2f *a, Vec2f *b) {
+    f32 dx;
+    f32 dy;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-    return (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0);
+    dx = a->x - b->x;
+    dy = a->y - b->y;
+    return (dx * dx) + (dy * dy);
 }
+

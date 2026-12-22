@@ -1,21 +1,21 @@
-#include "common_local_source_657129996796.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+/* Returns 1 when the offset (dir - from) is under limit on the side dir points: below +limit for dir >= 0, above -limit otherwise. Returns 0 otherwise. */ s32 func_801C8180(f32 from, f32 dir, f32 limit) {
+    s32 inRange;
 
-s32 func_801C8180(f32 arg0, f32 arg1, f32 arg2) {
-    s32 ret;
-
-    if (arg1 >= 0.0f) {
-        ret = 0;
-        if ((arg1 - arg0) < arg2)
+    if (dir >= 0.0f) {
+        inRange = 0;
+        if ((dir - from) < limit)
         {
-        ret = 1;
+        inRange = 1;
     }
     } else {
-        ret = 0;
-        if (-arg2 < (arg1 - arg0))
+        inRange = 0;
+        if (-limit < (dir - from))
         {
-        ret = 1;
+        inRange = 1;
     }
     }
 
-    return ret;
+    return inRange;
 }

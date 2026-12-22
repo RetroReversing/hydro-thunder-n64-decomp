@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to updateSineModulator (matched), with its names changed by decompdecomp */
 extern s32 gSineIndex;
 extern f32 gSineTable;
@@ -18,3 +18,4 @@ void func_802217C0(void *, s32);
     setRotationFromSine((u8 *)modulator + 0x24, sineValue, sineParams);
     func_802217C0(modulator, 0);
 }
+

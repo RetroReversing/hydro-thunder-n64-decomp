@@ -1,5 +1,5 @@
-#include "common_local_source_657129996561.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -39,3 +39,4 @@ M2C_UNK buildYawTransform(M2C_UNK *);                   /* extern */
     drawPartList(M2C_FIELD(clawData, s32 *, 0), 0xF, 1);
     matrixPopN(2);
 }
+

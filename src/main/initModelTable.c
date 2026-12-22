@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,22 +19,23 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadModelTable(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80256330;
+extern M2C_UNK gGlowModelTable;
 
-void initModelTable(void *arg0) {
-    s32 var_v1;
-    u32 var_a1;
-    void *var_a0;
+/* Fills gGlowModelTable with 16 consecutive pointers into block, clears block's word at 0x40, and loads the table with loadModelTable. */ void initModelTable(void *block) {
+    s32 tableOff;
+    u32 index;
+    void *part;
 
-    var_a0 = arg0;
-    var_a1 = 0;
-    var_v1 = 0;
-    M2C_FIELD(var_a0, s32 *, 0x40) = 0;
+    part = block;
+    index = 0;
+    tableOff = 0;
+    M2C_FIELD(part, s32 *, 0x40) = 0;
     do {
-        *((M2C_UNK *)((s8 *)&D_80256330 + var_v1)) = var_a0;
-        var_a0 += 4;
-        var_a1 += 1;
-        var_v1 += 8;
-    } while (var_a1 < 0x10U);
-    loadModelTable(&D_80256330, 0);
+        *((M2C_UNK *)((s8 *)&gGlowModelTable + tableOff)) = part;
+        part += 4;
+        index += 1;
+        tableOff += 8;
+    } while (index < 0x10U);
+    loadModelTable(&gGlowModelTable, 0);
 }
+

@@ -1,6 +1,6 @@
-#include "common.h"
-
-/* identical to func_8022D554 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* identical to teardownGameMode (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8005CAC8 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,6 +18,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK cycleValueTables();                            /* extern */
 
-void func_801EAFB0(void) {
+/* Per-frame update: advances every cycled value table. */ void func_801EAFB0(void) {
     cycleValueTables();
 }
+

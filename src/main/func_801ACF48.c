@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801ACF48(void *arg0) {
-    u8 temp_v0;
+/* Advances the 24-entry ring index stored at offset 8 of ring, wrapping back to 0 at 24. */ void func_801ACF48(void *ring) {
+    u8 nextIndex;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 8) + 1;
-    M2C_FIELD(arg0, u8 *, 8) = temp_v0;
-    if ((u32) (temp_v0 & 0xFF) >= 0x18U) {
-        M2C_FIELD(arg0, u8 *, 8) = 0U;
+    nextIndex = M2C_FIELD(ring, u8 *, 8) + 1;
+    M2C_FIELD(ring, u8 *, 8) = nextIndex;
+    if ((u32) (nextIndex & 0xFF) >= 0x18U) {
+        M2C_FIELD(ring, u8 *, 8) = 0U;
     }
 }
+

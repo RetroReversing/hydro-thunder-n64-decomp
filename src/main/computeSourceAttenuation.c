@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in computeSourceAttenuation in TWINE (matched), with its names changed by decompdecomp */
 typedef struct Worker {
     struct Worker *next;
@@ -106,3 +106,4 @@ void computeSourceAttenuation(Source *source, f32 *outVolume, f32 *outRatio, f32
         *outDirZ = dirSum[2] / (f32)workerCount;
     }
 }
+

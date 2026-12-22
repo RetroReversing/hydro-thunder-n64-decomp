@@ -1,6 +1,6 @@
-#include "common.h"
-
-s32 func_801C18D0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+s32 trySetVoiceVolume(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern s32 slotSystemEnabled;
 extern s32 slotUpdateFlagA;
 extern s32 slotUpdateFlagB;
@@ -20,5 +20,6 @@ extern s32 slotUpdateFlagB;
     } else {
         return 0;
     }
-    return func_801C18D0(ctx, slot, 0, 0x7F, 0x7F);
+    return trySetVoiceVolume(ctx, slot, 0, 0x7F, 0x7F);
 }
+

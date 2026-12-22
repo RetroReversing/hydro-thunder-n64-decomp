@@ -1,5 +1,5 @@
-#include "common_local_source_657129997414.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,14 +21,15 @@ extern f32 m2c_fbits;
 s32 findCellAtPoint(s32, s32, s32);                   /* extern */
 M2C_UNK func_802217C0(void *, M2C_UNK);             /* extern */
 
-void func_801F5DE0(void *arg0) {
-    s32 temp_v0_2;
-    void *temp_v0;
+/* Re-finds the cell under the object's position (keeping the old cell if none is found), then runs the body update. */ void func_801F5DE0(void *obj) {
+    s32 cell;
+    void *body;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x100);
-    temp_v0_2 = findCellAtPoint(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(temp_v0, s32 *, 0x24), M2C_FIELD(temp_v0, s32 *, 0x2C));
-    if (temp_v0_2 != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = temp_v0_2;
+    body = M2C_FIELD(obj, M2C_UNK **, 0x100);
+    cell = findCellAtPoint(M2C_FIELD(obj, s32 *, 0), M2C_FIELD(body, s32 *, 0x24), M2C_FIELD(body, s32 *, 0x2C));
+    if (cell != 0) {
+        M2C_FIELD(obj, s32 *, 0) = cell;
     }
-    func_802217C0(M2C_FIELD(arg0, M2C_UNK **, 0x100), 0);
+    func_802217C0(M2C_FIELD(obj, M2C_UNK **, 0x100), 0);
 }
+

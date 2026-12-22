@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 initIdentityTransform();
 
 /* Resets outNode to identity, then writes the product of nodeA's and nodeB's scale and inverse-scale values into the diagonal of its two 3x4 matrices and sets its type flag to 3. */ void combineScaleNodes(f32 *outNode, void *nodeA, void *nodeB) {

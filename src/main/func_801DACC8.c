@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80279288 in blitz2k (matched), with its names changed by decompdecomp */
 /* identical to func_80293A4C in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80026C78 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
@@ -21,18 +21,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (12)
 #endif
 
-extern void *sTimedEntryList;
+extern void *gTimedEntryList;
 
-void *func_801DACC8(s32 arg0) {
+/* Walks the timed entry list and returns the entry whose id matches, or NULL. */ void *func_801DACC8(s32 id) {
     void *var_v0;
-    void *var_v1;
+    void *entry;
 
-    var_v1 = sTimedEntryList;
-    while (var_v1 != NULL) {
-        if (M2C_FIELD(var_v1, s32 *, 0) == arg0) {
-            return var_v1;
+    entry = gTimedEntryList;
+    while (entry != NULL) {
+        if (M2C_FIELD(entry, s32 *, 0) == id) {
+            return entry;
         }
-        var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 12);
+        entry = M2C_FIELD(entry, M2C_UNK **, 12);
     }
     return NULL;
 }
+

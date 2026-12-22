@@ -1,5 +1,5 @@
-#include "common_local_source_657129996871.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,7 +25,7 @@ extern f32 D_80279104;
 extern s32 D_80279108;
 extern s32 D_8027910C;
 extern s32 D_80279118;
-extern s32 D_8027911C;
+extern s32 gEffectState;
 extern M2C_UNK *D_80279124;
 extern M2C_UNK *D_80279128;
 extern M2C_UNK alwaysActiveScroll;
@@ -38,8 +38,9 @@ extern M2C_UNK func_801D02DC;
     D_80279108 = 0;
     D_8027910C = 0;
     D_80279118 = 0;
-    D_8027911C = 0;
+    gEffectState = 0;
     D_80279128 = &func_801D02DC;
     D_80279100 = 1.0f;
     D_80279104 = 1.0f;
 }
+

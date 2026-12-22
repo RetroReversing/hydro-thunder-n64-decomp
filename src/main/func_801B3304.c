@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801B52A4(M2C_UNK, void *);             /* extern */
+M2C_UNK noopObjectHook(M2C_UNK, void *);             /* extern */
 
-s32 func_801B3304(s32 *arg0) {
-    *arg0 |= 1;
-    func_801B52A4(0, (s8 *) arg0 + 0x24);
+/* Sets bit 0 of the object's first word (done flag), calls the no-op hook on its +0x24 sub-record, and returns 0. */ s32 func_801B3304(s32 *obj) {
+    *obj |= 1;
+    noopObjectHook(0, (s8 *) obj + 0x24);
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8020BFC0 in Armorines Project S. (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,9 +20,10 @@ extern s32 D_80275668;
 extern s32 D_8027566C;
 extern s32 D_80275668;
 
-void func_801B8908(void) {
+/* Clears four scene stat words (D_80275664..D_8027566C) at level reset. */ void func_801B8908(void) {
     D_80275668 = 0;
     D_80275664 = 0;
     D_80275668 = 0;
     D_8027566C = 0;
 }
+

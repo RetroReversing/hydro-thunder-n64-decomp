@@ -1,5 +1,5 @@
-#include "common_local_source_657129997477.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008804C in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,9 +15,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E242C(s32);                         /* extern */
-extern s32 D_8027E2E8;
+M2C_UNK emptyModelVariantHook(s32);                         /* extern */
+extern s32 modelVariantState;
 
-void func_801FE84C(void) {
-    func_801E242C(D_8027E2E8);
+/* Passes the current model variant state to the variant hook. */ void func_801FE84C(void) {
+    emptyModelVariantHook(modelVariantState);
 }
+

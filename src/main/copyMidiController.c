@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -73,3 +73,4 @@ void copyMidiController(s32 controller, void *dstPlayer, void *srcPlayer) {
         *to = *from;
     }
 }
+

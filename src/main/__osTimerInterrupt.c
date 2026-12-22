@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osTimerInterrupt in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osTimerInterrupt in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osTimerInterrupt in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -68,3 +68,4 @@ extern void osSendMesg(OSMesgQueue *, OSMesg, s32);
         }
     }
 }
+

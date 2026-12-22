@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003922C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EF6C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void func_80241A28(u32 *);
-extern u8 D_802B2E80;
+extern u8 channelGroupTable;
 extern s32 D_802B2E84;
 extern s32 D_802B2E88;
 extern s32 D_802B2E8C;
@@ -47,7 +47,7 @@ void applyChannelFade(u8 targetVolume, u16 fadeTicks, u8 channel) {
         entryPtr = &D_802B2E88;
         offset = 0;
         do {
-            if ((u8) *(&D_802B2E80 + offset) < 2U) {
+            if ((u8) *(&channelGroupTable + offset) < 2U) {
                 *entryPtr = value;
                 *((s32 *)((u8 *)&D_802B2E90 + offset)) = tick;
                 current = *entryPtr;
@@ -70,7 +70,7 @@ void applyChannelFade(u8 targetVolume, u16 fadeTicks, u8 channel) {
         entryPtr2 = &D_802B2E88;
         offset2 = 0;
         do {
-            if ((u32) (*(&D_802B2E80 + offset2) - 2) < 2U) {
+            if ((u32) (*(&channelGroupTable + offset2) - 2) < 2U) {
                 *entryPtr2 = value;
                 *((s32 *)((u8 *)&D_802B2E90 + offset2)) = tick;
                 current = *entryPtr2;
@@ -105,7 +105,7 @@ block_18: {
         entryPtr3 = &D_802B2E88;
         offset3 = 0;
         do {
-            if (*(&D_802B2E80 + offset3) == selected) {
+            if (*(&channelGroupTable + offset3) == selected) {
                 *entryPtr3 = value;
                 *((s32 *)((u8 *)&D_802B2E90 + offset3)) = tick;
                 current = *entryPtr3;
@@ -131,3 +131,4 @@ block_18: {
     }
     }
 }
+

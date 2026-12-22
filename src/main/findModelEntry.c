@@ -1,5 +1,5 @@
-#include "common_local_source_657129997468.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 strcasecmp(s32, s32);
 extern s32 gModelEntries;
 extern u32 gModelEntryCount;
@@ -22,3 +22,4 @@ extern u32 gModelEntryCount;
     }
     return 0;
 }
+

@@ -1,7 +1,7 @@
-#include "common.h"
-
-s32 func_801C4E24(u32 arg0) {
-    switch (arg0) {
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Maps an input code to its group code (4, 0xA-0xE or 0xC), returning 0x63 for anything not listed. */ s32 func_801C4E24(u32 code) {
+    switch (code) {
     case 0x1:
     case 0x2:
     case 0x3:

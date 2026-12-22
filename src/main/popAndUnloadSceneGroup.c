@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002B544 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to popAndUnloadSceneGroup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -21,7 +21,7 @@ s32 releaseSortedEntry();
 s32 releaseResourceById();
 s32 removeWorkerEntry();
 s32 releaseEntryRef();
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s16 sceneGroupDepth;
 extern char sceneGroupStack[];
 
@@ -50,7 +50,7 @@ typedef struct { unsigned char pad_0[4]; unsigned short argument; unsigned short
     void *groupEPtr;
     void *groupBPtr;
 
-    if ((audioSeqEnabled != 0) && (sceneGroupDepth != 0)) {
+    if ((gAudioSeqEnabled != 0) && (sceneGroupDepth != 0)) {
         newDepth = sceneGroupDepth - 1;
         groupRecord = *((s32 *)((s8 *)sceneGroupStack + ((s32) (newDepth << 0x10) >> 0xE)));
         sceneGroupDepth = newDepth;

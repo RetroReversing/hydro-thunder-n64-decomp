@@ -1,18 +1,19 @@
-#include "common.h"
-
-/* identical to func_801DACA4 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* identical to countTimedEntries (matched), with its names changed by decompdecomp */
 extern void *blockListHead;
 
-s32 func_801EA05C(void) {
-    void *p;
-    s32 n = 0;
+/* Counts the nodes in blockListHead; each node's link is at offset 0xC. */ s32 func_801EA05C(void) {
+    void *node;
+    s32 count = 0;
 
-    p = blockListHead;
-    if (p != NULL) {
+    node = blockListHead;
+    if (node != NULL) {
         do {
-            p = *(void **)((char *)p + 0xC);
-            n++;
-        } while (p != NULL);
+            node = *(void **)((char *)node + 0xC);
+            count++;
+        } while (node != NULL);
     }
-    return n;
+    return count;
 }
+

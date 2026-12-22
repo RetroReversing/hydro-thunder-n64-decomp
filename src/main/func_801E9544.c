@@ -1,5 +1,5 @@
-#include "common_local_source_657129997185.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,9 +20,10 @@ extern f32 m2c_fbits;
 
 s32 unlinkListNode();
 
-s32 func_801E9544(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        unlinkListNode(arg0, arg1 + M2C_FIELD(arg0, s32 *, 8));
+/* If obj is non-zero, unlinks it from list through its link field (at the offset stored in list+8); returns obj. */ s32 func_801E9544(void *list, s32 obj) {
+    if (obj != 0) {
+        unlinkListNode(list, obj + M2C_FIELD(list, s32 *, 8));
     }
-    return arg1;
+    return obj;
 }
+

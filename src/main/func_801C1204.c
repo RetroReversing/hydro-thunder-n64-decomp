@@ -1,5 +1,5 @@
-#include "common_local_source_657129996719.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,12 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK stopChannelVoice(s32);                         /* extern */
 
-void func_801C1204(void) {
-    s32 var_s0;
+/* Stops all sixteen audio channel voices. */ void func_801C1204(void) {
+    s32 voice;
 
-    var_s0 = 0;
+    voice = 0;
     do {
-        stopChannelVoice(var_s0);
-        var_s0 += 1;
-    } while (var_s0 < 0x10);
+        stopChannelVoice(voice);
+        voice += 1;
+    } while (voice < 0x10);
 }
+

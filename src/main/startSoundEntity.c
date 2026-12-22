@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to startSoundEntity in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #296352744009 in project #69; rechecked locally. */
 s32 resetAudioSlot(s32, s32);
@@ -380,3 +380,5 @@ block_70:
   }
   return -1;
 }
+
+

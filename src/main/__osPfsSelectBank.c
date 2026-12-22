@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osPfsSelectBank in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsSelectBank in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsSelectBank in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ int __osContRamWrite(int a, int b, int c, char *d, int e);
         pakState[0x65] = bankNum;
     }
 }
+

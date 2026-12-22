@@ -1,13 +1,14 @@
-#include "common_local_source_657129998105.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+void clearPoolLimit(void);
+void setFadeLevel(f32 a);
+extern s32 sSlotResetPending;
 
-void func_801E2F18(void);
-void func_801DC8F0(f32 a);
-extern s32 D_80289CD0;
-
-void func_8022D048(void) {
-    func_801E2F18();
-    if (D_80289CD0 != 0) {
-        D_80289CD0 = 0;
+/* Clears the round-progress flag and the track-limit state, then zeroes the float timer at 0.0. */ void func_8022D048(void) {
+    clearPoolLimit();
+    if (sSlotResetPending != 0) {
+        sSlotResetPending = 0;
     }
-    func_801DC8F0(0.0f);
+    setFadeLevel(0.0f);
 }
+

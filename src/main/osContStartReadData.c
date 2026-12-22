@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8000A280 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern unsigned char __osContLastCmd;
@@ -7,7 +7,7 @@ s32 osRecvMesg();
 s32 __osPackReadData();
 s32 __osSiRawStartDma();
 s32 acquireContAccess();
-s32 func_80249BE0();
+s32 signalContAccessQueue();
 extern char D_802A7598[];
 extern char D_80020110[];
 
@@ -22,6 +22,7 @@ extern char D_80020110[];
     }
     result = __osSiRawStartDma(0, (char *)D_802A7598 + 0x11C8);
     __osContLastCmd = 1U;
-    func_80249BE0();
+    signalContAccessQueue();
     return result;
 }
+

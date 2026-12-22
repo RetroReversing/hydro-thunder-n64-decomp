@@ -1,5 +1,5 @@
-#include "common_local_source_657129997270.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,28 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801EEA40(void *arg0, void *arg1, f32 arg2) {
-    f32 temp_ft0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    u32 var_a2;
-    void *var_a1;
-    void *var_v1;
+/* Writes src scaled by scale into dest, one 3-float row at a time, and returns dest. */ void *func_801EEA40(void *dest, void *src, f32 scale) {
+    f32 x;
+    f32 z;
+    f32 y;
+    u32 row;
+    void *srcRow;
+    void *destRow;
 
-    var_a1 = arg1;
-    var_a2 = 0;
-    var_v1 = arg0;
+    srcRow = src;
+    row = 0;
+    destRow = dest;
     __repair_rows: {
-        temp_ft0 = M2C_FIELD(var_a1, f32 *, 0) * arg2;
-        temp_fv1 = M2C_FIELD(var_a1, f32 *, 4) * arg2;
-        temp_fv0 = M2C_FIELD(var_a1, f32 *, 8) * arg2;
-        var_a1 += 0xC;
-        var_a2 += 1;
-        M2C_FIELD(var_v1, f32 *, 0) = temp_ft0;
-        M2C_FIELD(var_v1, f32 *, 4) = temp_fv1;
-        M2C_FIELD(var_v1, f32 *, 8) = temp_fv0;
-        var_v1 += 0xC;
+        x = M2C_FIELD(srcRow, f32 *, 0) * scale;
+        y = M2C_FIELD(srcRow, f32 *, 4) * scale;
+        z = M2C_FIELD(srcRow, f32 *, 8) * scale;
+        srcRow += 0xC;
+        row += 1;
+        M2C_FIELD(destRow, f32 *, 0) = x;
+        M2C_FIELD(destRow, f32 *, 4) = y;
+        M2C_FIELD(destRow, f32 *, 8) = z;
+        destRow += 0xC;
     }
-if (var_a2 < 3U) goto __repair_rows;
-    return arg0;
+if (row < 3U) goto __repair_rows;
+    return dest;
 }
+

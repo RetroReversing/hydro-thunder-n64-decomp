@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 spinStepFromSpeed(f32);
 void drawPartList(void *, s32, s32);
 void initRotatedNode(void *, s32, float, f32, f32);
@@ -53,3 +53,4 @@ void drawPropellerPairAlt(void *rig, void *driver) {
         matrixPop();
     }
 }
+

@@ -1,12 +1,5 @@
-#include "common.h"
-
-/* identical to func_8002B198 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80092A28 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern s32 func_80096A70(s32, s32);
-extern f64 func_800AA8B0(f64, f64);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern void registerWorkerEntry(s32, void *, s32);
-extern void (*gDataBankFree)(void);
-s32 func_80096DFC(s32 x) { return func_80096A70(x, x + 340) & 0xffff; }
-f32 func_80082A4C(f32 x, f32 y) { return func_800AA8B0(x, y); }
-void registerWorkerFromRecord(s32 x, u16 *p) { registerWorkerEntry(x & 0xffff, p + 2, *p); }
-void stream_call_prev_handler(void) { gDataBankFree(); }
+/* Registers a worker from a record: the first u16 is the flag count and the data block starts 4 bytes in. */
+void registerWorkerFromRecord(s32 workerId, u16 *record) { registerWorkerEntry(workerId & 0xffff, record + 2, *record); }

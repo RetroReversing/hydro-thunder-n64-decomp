@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osSpTaskYielded in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801001C0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,20 +28,21 @@
 /* identical to osSpTaskYielded in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-u32 func_8024FFD0();
+u32 readSpStatus();
 
 /* Reads the SP status register. If the task yielded (bit 0x80), copies the signal bit (bit 8)
  * into bit 0 of the task's flags at +4 and clears bit 1. Returns the signal bit. */
-s32 osSpTaskYielded(void *task)
+/* Reads the SP status register. If the task yielded (bit 0x80), copies the signal bit (bit 8) into bit 0 of the task's flags at +4 and clears bit 1. Returns the signal bit. */ s32 osSpTaskYielded(void *task)
 {
-  s32 signal;
-  u32 status;
-  status = func_8024FFD0();
-  signal = status >> 8;
-  signal = signal & 1;
-  if (status & 0x80)
+  s32 signalBit;
+  u32 spStatus;
+  spStatus = readSpStatus();
+  signalBit = spStatus >> 8;
+  signalBit = signalBit & 1;
+  if (spStatus & 0x80)
   {
-    *((s32 *) (((s8 *) task) + 4)) = (s32) (((*((s32 *) (((s8 *) task) + 4))) | signal) & (~2));
+    *((s32 *) (((s8 *) task) + 4)) = (s32) (((*((s32 *) (((s8 *) task) + 4))) | signalBit) & (~2));
   }
-  return signal;
+  return signalBit;
 }
+

@@ -1,11 +1,11 @@
-#include "common_local_source_657129997077.h"
-
-extern s32 func_8021FE84(void *, void *, void *, void *, s32);
-extern s32 D_8027B1D0;
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern s32 setPairHandlers(void *, void *, void *, void *, s32);
+extern s32 gByteFlagTable;
 extern s32 checkPairOvertake;
-extern s32 func_801E1C68;
+extern s32 resolveRacerPair;
 extern s32 advanceAttachedChild;
 
-void func_801E1618(void) {
-    func_8021FE84(&checkPairOvertake, &func_801E1C68, &advanceAttachedChild, &D_8027B1D0, 0x100);
+/* Registers the racer pair callbacks and the 256-byte pair flag table. */ void func_801E1618(void) {
+    setPairHandlers(&checkPairOvertake, &resolveRacerPair, &advanceAttachedChild, &gByteFlagTable, 0x100);
 }

@@ -1,24 +1,24 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 *gSharedFlagsPtr;
 
-extern s32 *D_8025687C;
+/* Sets bit 0x2 in the shared flags word when enable is nonzero, otherwise clears it; does nothing if the pointer is NULL. */ void func_801B828C(s32 unused0, s32 unused1, s32 enable) {
+    s32 *flags;
+    s32 newFlags;
+    s32 oldFlags;
 
-void func_801B828C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 *p;
-    s32 v;
-    s32 t;
-
-    p = D_8025687C;
-    if (p == NULL) {
+    flags = gSharedFlagsPtr;
+    if (flags == NULL) {
         return;
     }
-    if (arg2 != 0) {
-        v = *p | 2;
+    if (enable != 0) {
+        newFlags = *flags | 2;
     } else {
-        t = *p;
-        if (!(t & 2)) {
+        oldFlags = *flags;
+        if (!(oldFlags & 2)) {
             return;
         }
-        v = t ^ 2;
+        newFlags = oldFlags ^ 2;
     }
-    *p = v;
+    *flags = newFlags;
 }

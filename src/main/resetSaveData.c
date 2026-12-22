@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,8 +24,8 @@ s32 func_801DA1E0();
 s32 Amemset();
 s32 resetSlotTables();
 extern char gSaveBuffer[];
-extern s32 D_802B61D4;
-extern s32 D_802B61D8;
+extern s32 gChannelVolumeScale;
+extern s32 gVolumeScale;
 extern s32 D_802B61E0;
 extern s32 D_802B61E4;
 extern s32 D_802B61E8;
@@ -41,8 +41,8 @@ extern s32 D_802B6200;
     resetSlotTables();
     copyDefaultHighScores();
     func_801DA1E0();
-    D_802B61D4 = 7;
-    D_802B61D8 = 6;
+    gChannelVolumeScale = 7;
+    gVolumeScale = 6;
     D_802B61E0 = 5;
     D_802B61E4 = 5;
     D_802B61E8 = 5;
@@ -53,3 +53,4 @@ extern s32 D_802B6200;
     D_802B6200 = 0;
     M2C_FIELD(gSaveBuffer, s16 *, 0) = computeSaveChecksum(gSaveBuffer + 2, 0x5FE);
 }
+

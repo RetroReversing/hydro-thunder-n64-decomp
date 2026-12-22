@@ -1,20 +1,21 @@
-#include "common_local_source_657129998034.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_80288CB8;
-extern s32 D_80288CBC;
-extern s32 D_80288CC0;
-extern f32 D_80288CC4;
-extern f32 D_80288CC8;
-extern s32 D_80288CCC;
-extern s32 D_80288CD0;
+extern s32 sSegmentQueued;
+extern s32 sSegmentParam1;
+extern s32 sSegmentParam2;
+extern f32 sSegmentParam3;
+extern f32 sSegmentParam4;
+extern s32 sSegmentStart;
+extern s32 sSegmentLimit;
 
-void func_80224E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-    D_80288CCC = arg0;
-    D_80288CB8 = 1;
-    D_80288CD0 = arg0 + arg1;
-    D_80288CBC = arg2;
-    D_80288CC0 = arg3;
-    D_80288CC4 = arg4;
-    D_80288CC8 = arg5;
+/* Stores a pending segment request: start, end (start + length) and four parameters, and marks it queued. */ void func_80224E30(s32 start, s32 length, s32 param1, s32 param2, f32 param3, f32 param4) {
+    sSegmentStart = start;
+    sSegmentQueued = 1;
+    sSegmentLimit = start + length;
+    sSegmentParam1 = param1;
+    sSegmentParam2 = param2;
+    sSegmentParam3 = param3;
+    sSegmentParam4 = param4;
 }
+

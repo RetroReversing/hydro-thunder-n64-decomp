@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002B864 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to runSceneGroupEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad[4]; u16 id; u16 busy; u8 pad8[0x14]; s32 o1C; s32 o20; s32 o24; } Bank;
 s32 workerLockAcquire();
 s32 workerLockRelease();
 s32 startSoundEntity();
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s16 sceneGroupDepth;
 extern u8 sceneGroupStack[];
 
@@ -22,7 +22,7 @@ extern u8 sceneGroupStack[];
     s32 curEntry;
     s32 result;
 
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         groupIndex = 0;
         if (groupIndex < sceneGroupDepth) {
         sceneGroupId &= 0xFFFF;

@@ -1,13 +1,14 @@
-#include "common_local_source_657129997609.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_801E20B4();
+s32 allocHeapBlock();
 s32 Amemset();
 
-s32 allocZeroed(s32 arg0) {
-    s32 temp_v0;
+/* Allocates size bytes from the top of the work heap and zeroes them. */ s32 allocZeroed(s32 size) {
+    s32 block;
 
-    temp_v0 = func_801E20B4(arg0, 1);
-    Amemset(temp_v0, 0, arg0);
-    return temp_v0;
+    block = allocHeapBlock(size, 1);
+    Amemset(block, 0, size);
+    return block;
 }
+

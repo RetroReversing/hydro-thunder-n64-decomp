@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void initFixedNode(char *p, f32 a, f32 b, f32 c);
 void initRotatedNode(char *p, s32 n, f32 a, f32 b, f32 c);
 extern char sSideNodeLeft[];
@@ -19,3 +19,4 @@ extern char sJetNodes[];
     initRotatedNode(sJetNodes + 0x2F4, 0xD900, 2.0f, 2.8f, -12.0f);
     return 1;
 }
+

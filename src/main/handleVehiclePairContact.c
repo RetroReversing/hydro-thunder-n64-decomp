@@ -1,5 +1,5 @@
-#include "common_local_source_657129997439.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x4];
     s32 m4;

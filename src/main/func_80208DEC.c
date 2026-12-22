@@ -1,5 +1,5 @@
-#include "common_local_source_657129997688.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,15 +20,16 @@ extern f32 m2c_fbits;
 
 s32 func_8021EE78();
 
-void func_80208DEC(void *arg0) {
-    s32 temp_v0;
+/* Copies the vector at +0x1C into +0x2C, calls func_8021EE78, then copies a nonzero +0x14 into +0x28. */ void func_80208DEC(void *obj) {
+    s32 value;
 
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) M2C_FIELD(arg0, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) M2C_FIELD(arg0, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x34) = (f32) M2C_FIELD(arg0, f32 *, 0x24);
-    func_8021EE78(arg0, 0);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x28) = temp_v0;
+    M2C_FIELD(obj, f32 *, 0x2C) = (f32) M2C_FIELD(obj, f32 *, 0x1C);
+    M2C_FIELD(obj, f32 *, 0x30) = (f32) M2C_FIELD(obj, f32 *, 0x20);
+    M2C_FIELD(obj, f32 *, 0x34) = (f32) M2C_FIELD(obj, f32 *, 0x24);
+    func_8021EE78(obj, 0);
+    value = M2C_FIELD(obj, s32 *, 0x14);
+    if (value != 0) {
+        M2C_FIELD(obj, s32 *, 0x28) = value;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996318.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,13 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void drawLodBaseParts(void *arg0, s32 arg1) {
-    s32 temp_a0;
+/* On the first draw pass, draws the base part list for the object's current LOD level. */ void drawLodBaseParts(void *lodObject, s32 drawPass) {
+    s32 partList;
 
-    if (arg1 == 0) {
-        temp_a0 = *(s32 *)((M2C_FIELD(arg0, s32 *, 0x40) * 4) + arg0);
-        if (temp_a0 != 0) {
-            drawPartList(temp_a0, 0xF, 1);
+    if (drawPass == 0) {
+        partList = *(s32 *)((M2C_FIELD(lodObject, s32 *, 0x40) * 4) + lodObject);
+        if (partList != 0) {
+            drawPartList(partList, 0xF, 1);
         }
     }
 }
+

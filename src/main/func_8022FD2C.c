@@ -1,5 +1,5 @@
-#include "common_local_source_657129998174.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK atan2Angle16(f32, f32);                    /* extern */
 
-void func_8022FD2C(void *arg0) {
-    atan2Angle16(M2C_FIELD(arg0, f32 *, 0x48), M2C_FIELD(arg0, f32 *, 0x50));
+/* Runs atan2Angle16 on the state's x and z components (offsets 0x48 and 0x50); the angle it returns is not used here. */ /* Computes the heading angle from the state's x and z components (offsets 0x48 and 0x50) and stores it. */ void func_8022FD2C(void *state) {
+    atan2Angle16(M2C_FIELD(state, f32 *, 0x48), M2C_FIELD(state, f32 *, 0x50));
 }
+

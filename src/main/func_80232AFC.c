@@ -1,11 +1,12 @@
-#include "common_local_source_657129998235.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 f32 randomFloat01(s32);
+/* Returns a random integer in the inclusive range [min, max]. */
+s32 func_80232AFC(s32 min, s32 max) {
+    s32 count;
+    f32 countF;
 
-s32 func_80232AFC(s32 arg0, s32 arg1) {
-    f32 f;
-
-    arg1 = arg1 - arg0 + 1;
-    f = (f32) arg1;
-    return (s32) (randomFloat01(arg0) * f) + arg0;
+    count = max - min + 1;
+    countF = (f32) count;
+    return (s32) (randomFloat01(min) * countF) + min;
 }

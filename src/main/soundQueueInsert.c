@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003B108 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to soundQueueInsert in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Adds a sound slot to its group's priority-ordered queue (groups are keyed by slot id).

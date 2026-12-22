@@ -1,5 +1,5 @@
-#include "common_local_source_657129998039.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,17 +22,17 @@ M2C_UNK releaseObjectResources(s32);                         /* extern */
 extern s32 objectPoolsReady;
 extern u32 objectPoolCount;
 extern s32 objectPoolBase;
-extern f32 D_80288CA8;
-extern f32 D_80288CAC;
-extern f32 D_80288CB0;
-extern f32 D_80288CB4;
-extern s32 D_80288CB8;
-extern f32 D_80288CBC;
-extern f32 D_80288CC0;
-extern f32 D_80288CC4;
-extern f32 D_80288CC8;
-extern s32 D_80288CCC;
-extern s32 D_80288CD0;
+extern f32 gResultsAnimSpeed;
+extern f32 gResultsAnimDelay;
+extern f32 gResultsAnimFrames;
+extern f32 gResultsAnimFlags;
+extern s32 sSegmentQueued;
+extern f32 sSegmentParam1;
+extern f32 sSegmentParam2;
+extern f32 sSegmentParam3;
+extern f32 sSegmentParam4;
+extern s32 sSegmentStart;
+extern s32 sSegmentLimit;
 
 /* Releases every pool entry (0xB0 bytes each) and resets the pool count, its flags, and the default float values, when the pool is ready. */ void resetObjectPool(void) {
     u64 scratch;
@@ -45,16 +45,17 @@ extern s32 D_80288CD0;
                 releaseObjectResources(objectPoolBase + i * 0xB0);
 }
         objectPoolCount = 0;
-        D_80288CB8 = 0;
-        D_80288CD0 = 0;
-        D_80288CCC = 0;
-        D_80288CB4 = 1.0f;
-        D_80288CB0 = 1.0f;
-        D_80288CAC = 1.0f;
-        D_80288CA8 = 1.0f;
-        D_80288CC8 = 1.0f;
-        D_80288CC4 = 1.0f;
-        D_80288CC0 = 1.0f;
-        D_80288CBC = 1.0f;
+        sSegmentQueued = 0;
+        sSegmentLimit = 0;
+        sSegmentStart = 0;
+        gResultsAnimFlags = 1.0f;
+        gResultsAnimFrames = 1.0f;
+        gResultsAnimDelay = 1.0f;
+        gResultsAnimSpeed = 1.0f;
+        sSegmentParam4 = 1.0f;
+        sSegmentParam3 = 1.0f;
+        sSegmentParam2 = 1.0f;
+        sSegmentParam1 = 1.0f;
     }
 }
+

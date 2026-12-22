@@ -1,10 +1,10 @@
-#include "common_local_source_657129996651.h"
-
-extern s32 D_802764D0;
-extern s32 D_802764D4;
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern s32 gEffectEnabled;
+extern s32 gEffectElapsed;
 extern s32 gWaveFadeActive;
 extern f32 gWaveGain;
-extern s32 D_802764E0;
+extern s32 gGateEnabled;
 extern s32 waveActive;
 extern s32 waveTimer;
 extern s32 waveLevel0;
@@ -31,9 +31,9 @@ void setAllWaveGains(f32);
     s32 one;
     u32 entry;
 
-    D_802764E0 = 0;
-    D_802764D0 = 0;
-    D_802764D4 = 0;
+    gGateEnabled = 0;
+    gEffectEnabled = 0;
+    gEffectElapsed = 0;
     waveActive = 0;
     waveTimer = 0;
     gWaveFadeActive = 0;
@@ -65,3 +65,4 @@ void setAllWaveGains(f32);
     D_80276544 = 0;
     D_80276540 = 0;
 }
+

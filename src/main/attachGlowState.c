@@ -1,7 +1,7 @@
-#include "common.h"
-
-/* adapted from similar verified C in func_801AD108 (matched), with its names changed by decompdecomp */
-extern void func_801A9A9C(void *);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* adapted from similar verified C in initEffectSlotState (matched), with its names changed by decompdecomp */
+extern void resetGlowState(void *);
 extern void initGlowModels(s32, s32);
 extern s32 allocZeroed(s32);
 
@@ -12,6 +12,7 @@ extern s32 allocZeroed(s32);
     if (state != 0) {
         initGlowModels(state + 0xC, glowParam);
         *(s32 *)((u8 *)owner + 0x43C) = state;
-        func_801A9A9C(owner);
+        resetGlowState(owner);
     }
 }
+

@@ -1,11 +1,11 @@
-#include "common_local_source_657129997849.h"
-
-f32 *vec3Scale(f32 *arg0, f32 *arg1, f32 arg2) {
-    f32 x = arg1[0] * arg2;
-    f32 y = arg1[1] * arg2;
-    f32 z = arg1[2] * arg2;
-    arg0[0] = x;
-    arg0[1] = y;
-    arg0[2] = z;
-    return arg0;
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+/* Stores the vector v multiplied by scale in dst and returns dst. */ f32 *vec3Scale(f32 *dst, f32 *v, f32 scale) {
+    f32 x = v[0] * scale;
+    f32 y = v[1] * scale;
+    f32 z = v[2] * scale;
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    return dst;
 }

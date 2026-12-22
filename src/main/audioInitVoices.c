@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80033644 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioInitVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 a; u8 pad[0x5F]; u8 b60; u8 b61; u8 pad2[6]; } Voice;
 extern u32 (*audioAllocFn)(s32, s32);
-extern Voice *audioVoiceTable, *D_802943C0;
+extern Voice *gAudioVoiceTable, *D_802943C0;
 extern u32 audioCmdBufs, D_80294404, audioStateBlock;
 extern u16 audioVoiceCount, audioMaxUnits;
 extern s16 audioCmdCounts, D_8029440A;
@@ -22,7 +22,7 @@ void audioInitVoices(u16 audioRingVoiceCount, u32 rateArg) {
     audioVoiceCount = audioRingVoiceCount;
     p = (Voice *)audioAllocFn(audioRingVoiceCount * 0x68, 0);
     D_802943C0 = p;
-    audioVoiceTable = p;
+    gAudioVoiceTable = p;
     audioBufSide = 0;
     for (voiceIdx = 0; voiceIdx < audioVoiceCount; voiceIdx++) {
         D_802943C0[voiceIdx].a = 0;
@@ -48,3 +48,4 @@ void audioInitVoices(u16 audioRingVoiceCount, u32 rateArg) {
     bzero(p, 0x298);
     osWritebackDCache(audioStateBlock, 0x298);
 }
+

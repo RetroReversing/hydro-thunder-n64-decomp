@@ -1,6 +1,6 @@
-#include "common.h"
-
-/* identical to func_80205F88 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* identical to shutdownAudioIfConfigured (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80050A4C in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,11 +16,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801DC728();                            /* extern */
+M2C_UNK resetSlotRecords();                            /* extern */
 extern s32 gModelLoadFailed;
 
-void func_8022E938(void) {
+/* Clears the slot records when a model load has failed (gModelLoadFailed is set). */ void func_8022E938(void) {
     if (gModelLoadFailed != 0) {
-        func_801DC728();
+        resetSlotRecords();
     }
 }
+

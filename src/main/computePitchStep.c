@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80036EF8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to computePitchStep in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Converts a voice's current pitch toward a target note into a 16.16 output step, scaled by the audio output rate. */
@@ -53,3 +53,4 @@ extern s32 gAudioOutputRate;
     stepInt = (u32) stepFloat;
     return stepInt;
 }
+

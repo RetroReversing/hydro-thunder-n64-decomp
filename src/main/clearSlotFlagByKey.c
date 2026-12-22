@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 slotSystemEnabled;
 extern s32 slotUpdateFlagA;
 extern s32 slotUpdateFlagB;
 extern s32 activeSlotCount;
 extern u8 slotTable[];
 
-s32 storeSlotValue(void *, s32);
+s32 setSlotFlags(void *, s32);
 void slotTableLockBegin(void);
 void slotTableLockEnd(void);
 
@@ -38,7 +38,7 @@ void slotTableLockEnd(void);
         if (flags & 1) {
             if (*(s32 *)(entry + 0x8) == slotKey) {
                 *(s32 *)entry = flags & ~8;
-                storeSlotValue(entry, value);
+                setSlotFlags(entry, value);
                 found = 1;
             }
             remaining -= 1;
@@ -54,3 +54,4 @@ void slotTableLockEnd(void);
     slotTableLockEnd();
     return found;
 }
+

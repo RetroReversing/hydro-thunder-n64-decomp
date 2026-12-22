@@ -1,5 +1,5 @@
-#include "common_local_source_657129997423.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void releaseSlotByTag(s32, s32);
 void clearSlotFlagByTag(s32, s32);
 

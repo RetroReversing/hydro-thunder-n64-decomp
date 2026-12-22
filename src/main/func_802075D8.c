@@ -1,20 +1,21 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern u32 sSlotClock;
+extern u32 sSlotElapsed[];
 
-extern u32 D_8027E490;
-extern u32 D_8027E498[];
+/* Adds a signed delta to a slot's elapsed time, capping the result at sSlotClock. */ void func_802075D8(s32 delta, s32 slot) {
+    int slotIndex;
+    u32 elapsed;
+    u32 clock;
 
-void func_802075D8(s32 arg0, s32 arg1) {
-    int temp_a1_index;
-    u32 temp_v0;
-    u32 limit;
-
-    temp_a1_index = 0;
-    temp_a1_index += arg1;
-    temp_v0 = D_8027E498[temp_a1_index];
-    limit = D_8027E490;
-    temp_v0 = temp_v0 + arg0;
-    D_8027E498[temp_a1_index] = temp_v0;
-    do { if (limit < temp_v0) {
-        D_8027E498[temp_a1_index] = limit;
+    slotIndex = 0;
+    slotIndex += slot;
+    elapsed = sSlotElapsed[slotIndex];
+    clock = sSlotClock;
+    elapsed = elapsed + delta;
+    sSlotElapsed[slotIndex] = elapsed;
+    do { if (clock < elapsed) {
+        sSlotElapsed[slotIndex] = clock;
     } } while (0);
 }
+

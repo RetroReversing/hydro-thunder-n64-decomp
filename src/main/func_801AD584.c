@@ -1,5 +1,5 @@
-#include "common_local_source_657129996365.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,22 +19,23 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadModelTable(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_802563E0;
+extern M2C_UNK gEffectSlotTable;
 
-void func_801AD584(void *arg0) {
-    s32 var_v1;
-    u32 var_a1;
-    void *var_a0;
+/* Points each of the 16 entries of the effect slot table at a consecutive word of the slot array, clears the slot at +0x40, then loads the model table. */ void func_801AD584(void *slots) {
+    s32 tableOffset;
+    u32 index;
+    void *slotPtr;
 
-    var_a0 = arg0;
-    var_a1 = 0;
-    var_v1 = 0;
-    M2C_FIELD(var_a0, s32 *, 0x40) = 0;
+    slotPtr = slots;
+    index = 0;
+    tableOffset = 0;
+    M2C_FIELD(slotPtr, s32 *, 0x40) = 0;
     do {
-        *((M2C_UNK *)((s8 *)&D_802563E0 + var_v1)) = var_a0;
-        var_a0 += 4;
-        var_a1 += 1;
-        var_v1 += 8;
-    } while (var_a1 < 0x10U);
-    loadModelTable(&D_802563E0, 0);
+        *((M2C_UNK *)((s8 *)&gEffectSlotTable + tableOffset)) = slotPtr;
+        slotPtr += 4;
+        index += 1;
+        tableOffset += 8;
+    } while (index < 0x10U);
+    loadModelTable(&gEffectSlotTable, 0);
 }
+

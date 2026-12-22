@@ -1,5 +1,5 @@
-#include "common_local_source_657129998109.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80225564(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
+/* Enters the default game mode by calling the mode setup routine with mode -1, state 3 and zero flags. */
 void func_8022D528(void) {
     func_80225564(-1, 3, 0, 0);
 }
+

@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 releaseVoiceSlot(s32);
-s32 func_801C0DE0(s32, s32, s32, s32);
+s32 setMenuItemSlot(s32, s32, s32, s32);
 extern s32 gMenuRowFieldA;
 extern s32 gMenuRowFieldB;
 extern s32 gMenuRowFieldC;
@@ -24,10 +24,11 @@ extern s32 gMenuItemIndices;
         itemEntry = &gMenuItemIndices;
         do {
             rowOffset = *itemEntry * 0x10;
-            func_801C0DE0(itemIdx, *((s32 *)((s8 *)&gMenuRowFieldA + rowOffset)), *((s32 *)((s8 *)&gMenuRowFieldB + rowOffset)), *((s32 *)((s8 *)&gMenuRowFieldC + rowOffset)));
+            setMenuItemSlot(itemIdx, *((s32 *)((s8 *)&gMenuRowFieldA + rowOffset)), *((s32 *)((s8 *)&gMenuRowFieldB + rowOffset)), *((s32 *)((s8 *)&gMenuRowFieldC + rowOffset)));
             itemIdx += 1;
             itemEntry += 1;
         } while (itemIdx < gMenuResult);
     }
     return 1;
 }
+

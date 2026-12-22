@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* Fills size bytes at dst with value. Word-sized stores are used when dst and size are both 4-byte aligned; otherwise it stores byte by byte. */ void Amemset(u8 *dst, s32 value, s32 size) {
     u8 *bytePtr;
     s32 i;

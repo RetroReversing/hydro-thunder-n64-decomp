@@ -1,10 +1,11 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Reads two big-endian u16 values from the data pointer at header+4: the first into *first, the second into *second. */ void func_801EC948(u8 *header, s32 *first, s32 *second) {
+    u8 *data;
 
-void func_801EC948(u8 *arg0, s32 *arg1, s32 *arg2) {
-    u8 *temp_v1;
-
-    temp_v1 = *(u8 **)(arg0 + 4);
-    *arg1 = (temp_v1[0] << 8) | temp_v1[1];
-    temp_v1 += 2;
-    *arg2 = (temp_v1[0] << 8) | temp_v1[1];
+    data = *(u8 **)(header + 4);
+    *first = (data[0] << 8) | data[1];
+    data += 2;
+    *second = (data[0] << 8) | data[1];
 }
+

@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void slotTableLockBegin(void);
 void slotTableLockEnd(void);
 void func_801C11FC(s32, s32);
 
-void storeSlotValue(void *arg0, s32 arg1) {
+/* Stores new flags in a slot record under the table lock, and updates the slot's entry for its key. */ void storeSlotValue(void *slot, s32 flags) {
     slotTableLockBegin();
-    ((s32 *)arg0)[7] = arg1;
-    func_801C11FC(((s32 *)arg0)[1], arg1);
+    ((s32 *)slot)[7] = flags;
+    func_801C11FC(((s32 *)slot)[1], flags);
     slotTableLockEnd();
 }

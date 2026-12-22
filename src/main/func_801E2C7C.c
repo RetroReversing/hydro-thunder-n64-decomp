@@ -1,11 +1,12 @@
-#include "common_local_source_657129997110.h"
-
-extern f32 D_8027B300;
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern f32 gFrameDelta;
 extern s32 D_8027B308;
-void func_801E2D84(void);
+void resetViewportAndScroll(void);
 
-void func_801E2C7C(void) {
-    func_801E2D84();
+/* Resets viewport and scroll state to defaults, then sets the 30 Hz frame delta. */ void func_801E2C7C(void) {
+    resetViewportAndScroll();
     D_8027B308 = 1;
-    D_8027B300 = 0.033333335f;
+    gFrameDelta = 0.033333335f;
 }
+

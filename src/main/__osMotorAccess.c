@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osMotorAccess in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osMotorAccess in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osMotorAccess in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,7 +28,7 @@ extern u8 __osContLastCmd;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 __osSiRawStartDma(s32, void *);
 void acquireContAccess(void);
-void func_80249BE0(void);
+void signalContAccessQueue(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
 /* Runs one rumble-pak command on the channel's 32-byte block. flag is the fill byte:
@@ -70,7 +70,8 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         }
     }
 
-    func_80249BE0();
+    signalContAccessQueue();
 
     return result;
 }
+

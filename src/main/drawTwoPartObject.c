@@ -1,5 +1,5 @@
-#include "common_local_source_657129996492.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern s32 sPartListA;
 extern s32 sPartListB;
 void drawPartByIndex(s32, s32, s32);

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996936.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void matrixPushConcat(s32);
 void setNodeRotationFromMatrix(void *);
 s32 drawPartList(void *, s32, s32);
@@ -14,7 +14,7 @@ extern void *D_80279D64;
 extern void *D_80279D68;
 extern void *D_80279D6C;
 extern s32 D_80279D70;
-extern s32 D_80279DB8;
+extern s32 sDefaultFixedNode;
 
 /* Draws one vehicle effect node: pushes the node's transform, then draws either a single effect entry or the pair of entries for its type, and pops the matrices again. */ void drawVehicleEffectNode(void *arg0) {
     u8 sp10[0x70];
@@ -43,13 +43,13 @@ extern s32 D_80279DB8;
             *(s32 *)(*(u8 **)(var_s3 + 0x10) + 8) = *(&D_80279D70 + *(u8 *)(temp_s1 + 0x22));
         }
         if (*(u8 *)(temp_s1 + 0x22) < 7U) {
-            matrixPushConcat((s32) &D_80279DB8);
+            matrixPushConcat((s32) &sDefaultFixedNode);
             setNodeRotationFromMatrix(sp10);
             matrixPushConcat((s32) sp10);
             drawPartList(D_80279D60, 0xF, 1);
             matrixPopN(2);
         } else {
-            matrixPushConcat((s32) &D_80279DB8);
+            matrixPushConcat((s32) &sDefaultFixedNode);
             randomFloat01();
             drawPartList(D_80279D68, 0xF, 1);
             if (*(s16 *)(temp_s2 + 0x58) == 0) {

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800DF1E0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A41F0 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -23,6 +23,7 @@ extern f32 m2c_fbits;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK __osPiAccessQueue;
 
-void func_80247820(void) {
+/* Posts a zero message to the PI access queue, signalling a PI access request. */ void func_80247820(void) {
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }
+

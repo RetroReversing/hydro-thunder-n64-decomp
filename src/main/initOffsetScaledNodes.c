@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 initPointNode(void *, void *);
 s32 initScaleNode(void *, f32);
 s32 applyNodeCombineOp(void *, void *, void *);
@@ -17,3 +17,4 @@ extern s32 sCombinedNode;
     applyNodeCombineOp(&sCombinedNode, pointNode, scaleNode);
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8025E8C0;
+extern M2C_UNK gModelBankTable;
 
-void unloadModelBank(u32 arg0) {
-    if (arg0 < 9U) {
-        *(&D_8025E8C0 + arg0 * 0x6) = 0;
+/* Clears the first word of model bank bankIndex (0-8, 24 bytes each) to mark it unloaded; out-of-range indices are ignored. */ void unloadModelBank(u32 bankIndex) {
+    if (bankIndex < 9U) {
+        *(&gModelBankTable + bankIndex * 0x6) = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996642.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK resetWaveState();                            /* extern */
-extern s32 D_802764E0;
+extern s32 gGateEnabled;
 
-void func_801BE1BC(void) {
+/* Resets the wave state, then enables the gate. Called through a table, so it has no direct callers in the code. */ void func_801BE1BC(void) {
     resetWaveState();
-    D_802764E0 = 1;
+    gGateEnabled = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void Amemset(void *, s32, s32);
 extern u32 osMemSize;
 
@@ -20,3 +20,4 @@ extern u32 osMemSize;
         Amemset(buf, 0, size);
     }
 }
+

@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to startSceneGroupSound in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s16 sceneGroupDepth;
 extern char *sceneGroupStack[];
 void workerLockAcquire(void);
@@ -16,7 +16,7 @@ s32 startSoundEntity();
   char *instrTable;
   char *entryRec;
   u16 recEntryId;
-  if (audioSeqEnabled)
+  if (gAudioSeqEnabled)
   {
     {
       for (groupIndex = 0; groupIndex < sceneGroupDepth; groupIndex++)
@@ -50,3 +50,4 @@ if (skipLock) { result = startSoundEntity(bankData, instrTable, entryRec, seqDat
   }
   return -1;
 }
+

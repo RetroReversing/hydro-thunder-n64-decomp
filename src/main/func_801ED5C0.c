@@ -1,23 +1,24 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct MotionState {
     char _pad0[0x70];
     f32 pos[3];
 } MotionState;
 
-void func_801ED5C0(MotionState *motion, f32 *vel) {
-    f32 p2;
-    f32 p1;
-    f32 p0;
+/* Adds delta to the position stored at offset 0x70 of body (v += delta, per component). */ void func_801ED5C0(MotionState *body, f32 *delta) {
+    f32 z;
+    f32 y;
+    f32 x;
     f32 __repair_v_1;
 
-    p0 = motion->pos[0];
-    p1 = motion->pos[1];
-    p0 = p0 + (vel[0]);
-    p2 = motion->pos[2];
-    p1 = p1 + (vel[1]);
-    p2 = p2 + (vel[2]);
-    motion->pos[0] = p0;
-    motion->pos[1] = p1;
-    motion->pos[2] = p2;
+    x = body->pos[0];
+    y = body->pos[1];
+    x = x + (delta[0]);
+    z = body->pos[2];
+    y = y + (delta[1]);
+    z = z + (delta[2]);
+    body->pos[0] = x;
+    body->pos[1] = y;
+    body->pos[2] = z;
 }
+

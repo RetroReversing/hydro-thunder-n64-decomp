@@ -1,5 +1,5 @@
-#include "common_local_source_657129997324.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #define FLD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Fills viewMatrix from a camera record: the axis vectors are copied into the matrix, and the translation column is the negated dot product of each axis with the camera position. */ void *buildViewMatrix(void *viewMatrix, void *camera) {
@@ -59,3 +59,4 @@
     FLD(viewMatrix, f32 *, 0x5C) = (f32) (((negCamX * FLD(viewMatrix, f32 *, 0x38)) - (camY * FLD(viewMatrix, f32 *, 0x44))) - (camZ * FLD(viewMatrix, f32 *, 0x50)));
     return viewMatrix;
 }
+

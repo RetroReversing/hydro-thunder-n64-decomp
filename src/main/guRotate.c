@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to guRotate in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRotate in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044E60 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -55,3 +55,4 @@ f32 mathSinf(f32); f32 mathCosf(f32);
     r[0][1] = xyOneMinusCos + (axisZn * sine);
     guMtxF2L(r, m);
 }
+

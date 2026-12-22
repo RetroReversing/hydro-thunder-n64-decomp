@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002A048 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800918D8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -40,12 +40,12 @@ static inline s32 find_snd(s32 id) {
 
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
 /* Returns the flag byte of the active sound entity with the given id, or 0 when audio sequences are disabled or no entity matches. */ s32 getSoundEntityFlag(s32 soundId) {
     s32 entryIndex;
 
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         entryIndex = find_snd(soundId);
         if (entryIndex != -1) {
             return sSoundEntityPool[entryIndex].bFC4;
@@ -53,3 +53,4 @@ extern u8 audioSeqEnabled;
     }
     return 0;
 }
+

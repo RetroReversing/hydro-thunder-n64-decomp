@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern void workerLockAcquire(void);
 extern void workerLockRelease(void);
 extern s32 soundResolveHandle(s32);
 extern void voiceStoreParam(u8, u8, u8, u8);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern s32 gVoicePrevTable, gVoicePoolFlags, gVoicePoolHandles;
 extern u8 gVoiceBankIdA, gVoiceBankIdB;
 
@@ -15,7 +15,7 @@ s32 voiceSetParamForHandle(s32 soundHandle, s32 paramValue) {
     voiceHandle = soundHandle;
     result = -1;
     param = paramValue;
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         workerLockAcquire();
         voiceHandle = soundResolveHandle(voiceHandle);
         if (voiceHandle == result) goto unlock;
@@ -38,3 +38,4 @@ unlock:
     }
     return result;
 }
+

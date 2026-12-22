@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021BEE8(void *arg0) {
+/* For a non-NULL entry, decrements the reference count its +0xC pointer names and clears its byte at +0x10. */ void func_8021BEE8(void *entry) {
     s32 *temp_v1;
 
-    if (arg0 != NULL) {
-        temp_v1 = M2C_FIELD(arg0, s32 **, 0xC);
+    if (entry != NULL) {
+        temp_v1 = M2C_FIELD(entry, s32 **, 0xC);
         *temp_v1 -= 1;
-        M2C_FIELD(arg0, s8 *, 0x10) = 0;
+        M2C_FIELD(entry, s8 *, 0x10) = 0;
     }
 }
+

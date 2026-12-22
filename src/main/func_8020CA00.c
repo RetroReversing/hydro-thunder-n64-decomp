@@ -1,15 +1,15 @@
-#include "common_local_source_657129997749.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 resetRumbleSlot(s32, s32, s32);
 
-s32 func_8020C9A4(s32, s32, s32);
+/* Resets a rumble slot when it is inactive (active == 0) or its timer has run out (timer < 1). */ void func_8020CA00(s32 slot, s32 timer, s32 active) {
+    s32 timerDone;
+    s32 resetSlot;
 
-void func_8020CA00(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
-    s32 temp_a2;
-
-    temp_a2 = arg2 == 0;
-    temp_a1 = arg1 < 1;
-    temp_a2 = temp_a2 | temp_a1;
-    if (temp_a2 != 0) {
-        func_8020C9A4(arg0, temp_a1, temp_a2);
+    resetSlot = active == 0;
+    timerDone = timer < 1;
+    resetSlot = resetSlot | timerDone;
+    if (resetSlot != 0) {
+        resetRumbleSlot(slot, timerDone, resetSlot);
     }
 }

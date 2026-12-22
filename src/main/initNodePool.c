@@ -1,6 +1,6 @@
-#include "common.h"
-
-s32 func_80205DA0(void);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+s32 queryWorkHeapFreeAlt(void);
 s32 allocObject(u32);
 extern s32 gNodeList;
 extern s32 gNodeCapacity;
@@ -15,10 +15,11 @@ extern s32 gNodeCapacity;
         gNodeCapacity = 0x14;
     }
     poolBytes = gNodeCapacity * 0x58;
-    freeBytes = func_80205DA0();
+    freeBytes = queryWorkHeapFreeAlt();
     if ((u32) freeBytes >= poolBytes) {
         gNodeList = allocObject(poolBytes);
         return poolBytes;
     }
     return 0;
 }
+

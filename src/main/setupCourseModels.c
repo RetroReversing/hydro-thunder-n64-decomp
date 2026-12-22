@@ -1,5 +1,5 @@
-#include "common_local_source_657129996776.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getPoolMark(void); /* matched callee */
-void func_801EF774(u32); /* matched callee */
+void setupPackedEntry(u32); /* matched callee */
 void * initFixedNode(void *, f32, f32, f32); /* matched callee */
 s32 loadModelTable(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK modelTable;
@@ -35,10 +35,11 @@ extern M2C_UNK gFallbackNodeB;
     gCourseModelsFallback = 0;
     D_802779F4 = 0;
     if (loadModelTable(&modelTable, 0) != -1) {
-        func_801EF774((u32) modelHandle);
+        setupPackedEntry((u32) modelHandle);
         return;
     }
     initFixedNode(&gFallbackNodeA, 0.0f, 5.0f, 0.0f);
     initFixedNode(&gFallbackNodeB, 0.0f, 7.5f, 0.0f);
     gCourseModelsFallback = 1;
 }
+

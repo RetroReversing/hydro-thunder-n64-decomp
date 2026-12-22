@@ -1,5 +1,5 @@
-#include "common_local_source_657129997600.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,14 +21,14 @@ extern f32 m2c_fbits;
 s32 getHeapFreeBytes(void); /* matched callee */
 void func_801E3308(f32, s32); /* matched callee */
 void restoreHeapMark(s32); /* matched callee */
-M2C_UNK func_801EF774(s32);                         /* extern */
+M2C_UNK setupPackedEntry(s32);                         /* extern */
 M2C_UNK func_80202918(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK getFreeRamBytes();                            /* extern */
-M2C_UNK func_80221C50();                            /* extern */
+M2C_UNK resetTrackRoundState();                            /* extern */
 M2C_UNK shutdownGameModeState();                            /* extern */
-M2C_UNK func_802280A4();                            /* extern */
+M2C_UNK resetMemoryMarkState();                            /* extern */
 M2C_UNK func_80228C3C();                            /* extern */
-M2C_UNK func_8022D048();                            /* extern */
+M2C_UNK resetRoundProgress();                            /* extern */
 M2C_UNK resetLoadState();                            /* extern */
 extern s32 sNextModeIndex;
 extern s32 sNextModeSlot;
@@ -36,16 +36,17 @@ extern s32 sInitHeapMark;
 extern s32 sInitPoolMark;
 
 /* Tears down and resets the per-round subsystems in order, then checks free RAM; called when a round or intro starts. */ void resetRoundSystems(void) {
-    func_8022D048();
+    resetRoundProgress();
     resetLoadState();
     func_80228C3C();
     shutdownGameModeState();
-    func_80221C50();
-    func_802280A4();
+    resetTrackRoundState();
+    resetMemoryMarkState();
     restoreHeapMark(sInitHeapMark);
-    func_801EF774(sInitPoolMark);
+    setupPackedEntry(sInitPoolMark);
     func_801E3308(0.0f, 1);
     func_80202918(sNextModeIndex, sNextModeSlot, 0);
     getFreeRamBytes();
     getHeapFreeBytes();
 }
+

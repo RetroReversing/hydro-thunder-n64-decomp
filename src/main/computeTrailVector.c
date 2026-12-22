@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void vec2Sub(f32 *, void *, void *);
-void func_80214080(f32 *, f32 *);
+void accumulateVec2(f32 *, f32 *);
 void vec2Normalize(f32 *);
 extern char trailX[];
 extern s32 trailTail;
@@ -24,7 +24,7 @@ void computeTrailVector(void *out) {
             index = index + 1;
             index = index & -(index != 0x1E);
             vec2Sub(segment, trailX + index * 8, trailX + prevIndex * 8);
-            func_80214080(total, segment);
+            accumulateVec2(total, segment);
             prevIndex = index;
         } while (index != trailHead);
     }

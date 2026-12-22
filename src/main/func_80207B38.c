@@ -1,5 +1,5 @@
-#include "common_local_source_657129997664.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80207B38(void *arg0, s16 arg1, s16 arg2) {
-    s32 temp_a3;
-    void *temp_v0;
+/* Writes two 16-bit colors into the palette of a HUD texture: firstColor to entry 0 and lastColor to entry 15, located after the image data. Does nothing if the texture has no data. */ void func_80207B38(void *tex, s16 firstColor, s16 lastColor) {
+    s32 texData;
+    void *palette;
 
-    if (arg0 != NULL) {
-        temp_a3 = M2C_FIELD(arg0, s32 *, 0x18);
-        if (temp_a3 != 0) {
-            temp_v0 = temp_a3 + ((u32) (((M2C_FIELD(arg0, u16 *, 0xC) + 0xF) & ~0xF) * M2C_FIELD(arg0, u16 *, 0xE)) >> 1);
-            M2C_FIELD(temp_v0, s16 *, 0) = arg1;
-            M2C_FIELD(temp_v0, s16 *, 0x1E) = arg2;
+    if (tex != NULL) {
+        texData = M2C_FIELD(tex, s32 *, 0x18);
+        if (texData != 0) {
+            palette = texData + ((u32) (((M2C_FIELD(tex, u16 *, 0xC) + 0xF) & ~0xF) * M2C_FIELD(tex, u16 *, 0xE)) >> 1);
+            M2C_FIELD(palette, s16 *, 0) = firstColor;
+            M2C_FIELD(palette, s16 *, 0x1E) = lastColor;
         }
     }
 }
+

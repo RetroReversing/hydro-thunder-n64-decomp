@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 findEntryByName(M2C_UNK *);                       /* extern */
-M2C_UNK func_8022FB70(M2C_UNK *);                   /* extern */
+M2C_UNK toUpperString(M2C_UNK *);                   /* extern */
 M2C_UNK strcpy(M2C_UNK *, s32);              /* extern */
 
-s32 func_801EF7EC(s32 arg0) {
-    u8 sp10[0x10];
+/* Copies name into a 16-byte buffer, uppercases it, and returns whether findEntryByName finds it. */ s32 func_801EF7EC(s32 name) {
+    u8 upperName[0x10];
 
-    strcpy(sp10, arg0);
-    func_8022FB70(sp10);
-    return findEntryByName(sp10) != 0;
+    strcpy(upperName, name);
+    toUpperString(upperName);
+    return findEntryByName(upperName) != 0;
 }
+

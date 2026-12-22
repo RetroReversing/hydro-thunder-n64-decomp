@@ -1,5 +1,5 @@
-#include "common_local_source_657129997876.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8028315C;
-extern void *D_80283160;
-extern s32 D_80283164;
-extern s32 D_80283168;
-extern s32 D_8028316C;
+extern void *gCachedCell;
+extern void *gCachedCellShape;
+extern s32 gCachedShapeData;
+extern s32 gCachedShapeDataA;
+extern s32 gCachedShapeDataB;
 
-void func_80216A68(void *arg0) {
+/* Caches a cell, its shape and the shape's data pointers in the gCached* globals for later height lookups. */ void func_80216A68(void *arg0) {
     s32 temp_v1;
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x9C);
     temp_v1 = M2C_FIELD(temp_v0, s32 *, 0xD0);
-    D_8028315C = arg0;
-    D_80283160 = temp_v0;
-    D_80283164 = temp_v1;
-    D_80283168 = temp_v1 + 0x14;
-    D_8028316C = temp_v1 + 0x40;
+    gCachedCell = arg0;
+    gCachedCellShape = temp_v0;
+    gCachedShapeData = temp_v1;
+    gCachedShapeDataA = temp_v1 + 0x14;
+    gCachedShapeDataB = temp_v1 + 0x40;
 }
+

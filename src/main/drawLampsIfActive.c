@@ -1,5 +1,5 @@
-#include "common_local_source_657129996341.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 drawDepthSortedLamps(void *, s32);
 s32 drawBlinkingLamp(void *, s32);
 
@@ -14,3 +14,4 @@ s32 drawBlinkingLamp(void *, s32);
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997117.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,6 +21,7 @@ extern f32 m2c_fbits;
 s32 getTextureDataSize(void *, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK memcpy(s32, s32, s32);                      /* extern */
 
-void func_801E2FF8(s32 arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    memcpy(arg0, M2C_FIELD(arg1, s32 *, 4), getTextureDataSize(arg1, arg2, arg3));
+/* Copies a texture's pixel data (at texture+4) into dest, sized from its flags and the given width and height. */ void func_801E2FF8(s32 dest, void *texture, M2C_UNK width, M2C_UNK height) {
+    memcpy(dest, M2C_FIELD(texture, s32 *, 4), getTextureDataSize(texture, width, height));
 }
+

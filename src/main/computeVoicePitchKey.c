@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to computeVoicePitchKey in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_80265D50;
 inline static s16 inline_fn(int arg0)
@@ -110,3 +110,4 @@ inline static u16 inline_fn2(u16 arg0)
   *((s32 *) (((char *) voice) + 0x24)) = (s32) ((*((s32 *) (((char *) voice) + 0x24))) | 0x100);
   return 0;
 }
+

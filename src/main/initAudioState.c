@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80039594 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F2D4 in TWINE (matched), with its names changed by decompdecomp */
-void func_80243040(void);
+void initVoicePool(void);
 void initVoiceAllocator(void);
 void initClipTables(void);
 extern s32 D_80294490;
@@ -10,7 +10,7 @@ extern s8 D_802B2750;
 extern u8 D_802B2E6C[];
 extern u8 D_802B2E70[];
 extern u8 D_802B2E78[];
-extern u8 D_802B2E80[];
+extern u8 channelGroupTable[];
 extern u8 D_802B2E84[];
 extern s32 D_802B31B4;
 extern s32 D_802B31DC;
@@ -106,7 +106,7 @@ extern s16 D_802CA256;
         *(s32 *)(D_802B2E6C + offset) = 0;
         *(s32 *)(D_802B2E70 + offset) = 0;
         *(s32 *)(D_802B2E78 + offset) = 0;
-        *(D_802B2E80 + offset) = defaultMode;
+        *(channelGroupTable + offset) = defaultMode;
         *(s32 *)(D_802B2E84 + offset) = defaultVolume;
         offset += 0x28;
         i += 1;
@@ -115,13 +115,13 @@ extern s16 D_802CA256;
     i = 7;
     lastChannelOffset = 0x4B0;
     do {
-        *(D_802B2E80 + lastChannelOffset) = 0;
+        *(channelGroupTable + lastChannelOffset) = 0;
         i -= 1;
         lastChannelOffset -= 0x28;
     } while (i >= 0);
     D_802B31B4 = 0x7F0000;
     D_802B31DC = 0x7F0000;
-    func_80243040();
+    initVoicePool();
     initVoiceAllocator();
     i = 0xF;
     clearPtr = &D_802CA256;
@@ -132,3 +132,5 @@ extern s16 D_802CA256;
     } while (i >= 0);
     initClipTables();
 }
+
+

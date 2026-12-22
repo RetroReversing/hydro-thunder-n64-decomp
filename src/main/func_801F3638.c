@@ -1,11 +1,11 @@
-#include "common_local_source_657129997366.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 lookupSlotValue(s32, s32);
 
-s32 func_801F34D0(s32, s32);
-
-void func_801F3638(s32 *arg0, s32 *arg1, s32 arg2) {
-    if (!(arg1[0] & 1)) {
-        *arg0 = arg1[4];
+/* Stores the node's value in outValue; if the node's flag bit 0 is set, the value is looked up by key instead. */ void func_801F3638(s32 *outValue, s32 *node, s32 key) {
+    if (!(node[0] & 1)) {
+        *outValue = node[4];
     } else {
-        *arg0 = func_801F34D0(arg1[4], arg2);
+        *outValue = lookupSlotValue(node[4], key);
     }
 }

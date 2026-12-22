@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002A0E0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091970 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -41,12 +41,12 @@ static inline s32 find_snd(s32 id) {
 
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
 void setChannelGroup(u8, s32);
 
 /* When audio sequencing is enabled, stores group in the entity's slot table (slot is taken as a byte) and applies it to the channel group; does nothing if the entity is not found. */ void setSoundEntityGroup(s32 entityId, s32 slot, s32 group) {
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         entityId = find_snd(entityId);
         if (entityId != -1) {
             sSoundEntityPool[entityId].tbl528[(u8)slot] = group;
@@ -54,3 +54,4 @@ void setChannelGroup(u8, s32);
         }
     }
 }
+

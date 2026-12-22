@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { s32 a, b, c, d; } Blk;
 extern Blk sIdentity3x4[];
 

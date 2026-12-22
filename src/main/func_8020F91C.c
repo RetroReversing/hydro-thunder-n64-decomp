@@ -1,13 +1,14 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* identical to appendRectDl (matched), with its names changed by decompdecomp */
+s32 appendColorRectDl(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+s32 appendTexturedRectDlAlt(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
-/* identical to func_8020F8BC (matched), with its names changed by decompdecomp */
-s32 func_8020DA28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-s32 func_8020EE54(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-
-void func_8020F91C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    if (arg7 & 2) {
-        func_8020DA28(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+/* Same as appendRectDl: flags bit 2 selects appendColorRectDl, otherwise appendTexturedRectDlAlt. */ void func_8020F91C(s32 dlPtr, s32 texBase, s32 srcPtr, s32 width, s32 height, s32 x, s32 y, s32 flags) {
+    if (flags & 2) {
+        appendColorRectDl(dlPtr, texBase, srcPtr, width, height, x, y, flags);
         return;
     }
-    func_8020EE54(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    appendTexturedRectDlAlt(dlPtr, texBase, srcPtr, width, height, x, y, flags);
 }
+

@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 resetVoiceSlot();
 s32 voiceListRemove();
 s32 releaseVoiceHandle();
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern void *activeVoices;
 extern u8 sFreeVoiceHead;
 extern u8 D_802BADB4;
@@ -32,7 +32,7 @@ s32 sndStopNode(u32 soundHandle) {
     Node *node;
     u32 nodeKey;
     Node *foundNode;
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         if (soundHandle == -1U) {
             goto no_head;
         }

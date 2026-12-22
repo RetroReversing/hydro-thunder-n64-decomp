@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * initFixedNode(void *, f32, f32, f32); /* matched callee */
-void matrixPushConcat(s32); /* matched callee */
-M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK initScaleNode(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_80230360(M2C_UNK *, s32, f32, f32, f32); /* extern */
-M2C_UNK func_80230610(M2C_UNK *, s32, f32, f32, f32); /* extern */
-M2C_UNK matrixPop();                            /* extern */
-M2C_UNK applyNodeCombineOp(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+void * initFixedNode(void *, f32, f32, f32);
+void matrixPushConcat(s32);
+M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);
+M2C_UNK initScaleNode(M2C_UNK *, s32);
+M2C_UNK func_80230360(M2C_UNK *, s32, f32, f32, f32);
+M2C_UNK func_80230610(M2C_UNK *, s32, f32, f32, f32);
+M2C_UNK matrixPop();
+M2C_UNK applyNodeCombineOp(M2C_UNK *, M2C_UNK *, M2C_UNK *);
 extern s32 D_80278140;
 extern s32 D_80278144;
 extern s32 D_80278148;
@@ -49,51 +48,52 @@ extern M2C_UNK D_802787D0;
 extern M2C_UNK D_80278840;
 extern M2C_UNK D_802788B0;
 
-void func_801CA494(void *arg0) {
-    u8 sp18[0x70];
-    u8 sp88[0x70];
-    u8 spF8[0x70];
-    u8 sp168[0x70];
+/* Draws a vehicle's spinning parts: eight parts turn by the angle at +0x1C (mirrored left and right), a pair is placed by the offset at +0x20 when the flag at +0x28 is set, and two parts turn by the angle at +0x18. */
+void func_801CA494(void *spinState) {
+    u8 spinMtx[0x70];
+    u8 partMtx[0x70];
+    u8 finalMtx[0x70];
+    u8 scaleMtx[0x70];
 
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        func_80230360(sp18, M2C_FIELD(arg0, s32 *, 0x1C), -3.97f, 2.602f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_802784C0);
-        matrixPushConcat((s32) sp88);
+    if (*(s32 *)((u8 *)spinState + 0x1C) != 0) {
+        func_80230360(spinMtx, *(s32 *)((u8 *)spinState + 0x1C), -3.97f, 2.602f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_802784C0);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_80278158, 0xF, 1);
         matrixPop();
-        func_80230610(sp18, -M2C_FIELD(arg0, s32 *, 0x1C), -2.823f, 1.785f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_80278530);
-        matrixPushConcat((s32) sp88);
+        func_80230610(spinMtx, -*(s32 *)((u8 *)spinState + 0x1C), -2.823f, 1.785f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_80278530);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_8027815C, 0xF, 1);
         matrixPop();
-        func_80230360(sp18, -M2C_FIELD(arg0, s32 *, 0x1C), -3.964f, 0.969f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_802785A0);
-        matrixPushConcat((s32) sp88);
+        func_80230360(spinMtx, -*(s32 *)((u8 *)spinState + 0x1C), -3.964f, 0.969f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_802785A0);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_80278160, 0xF, 1);
         matrixPop();
-        func_80230610(sp18, M2C_FIELD(arg0, s32 *, 0x1C), -5.112f, 1.705f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_80278610);
-        matrixPushConcat((s32) sp88);
+        func_80230610(spinMtx, *(s32 *)((u8 *)spinState + 0x1C), -5.112f, 1.705f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_80278610);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_80278164, 0xF, 1);
         matrixPop();
-        func_80230360(sp18, M2C_FIELD(arg0, s32 *, 0x1C), 3.97f, 2.602f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_80278680);
-        matrixPushConcat((s32) sp88);
+        func_80230360(spinMtx, *(s32 *)((u8 *)spinState + 0x1C), 3.97f, 2.602f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_80278680);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_80278168, 0xF, 1);
         matrixPop();
-        func_80230610(sp18, -M2C_FIELD(arg0, s32 *, 0x1C), 5.112f, 1.705f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_802786F0);
-        matrixPushConcat((s32) sp88);
+        func_80230610(spinMtx, -*(s32 *)((u8 *)spinState + 0x1C), 5.112f, 1.705f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_802786F0);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_8027816C, 0xF, 1);
         matrixPop();
-        func_80230360(sp18, -M2C_FIELD(arg0, s32 *, 0x1C), 3.964f, 0.969f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_80278760);
-        matrixPushConcat((s32) sp88);
+        func_80230360(spinMtx, -*(s32 *)((u8 *)spinState + 0x1C), 3.964f, 0.969f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_80278760);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_80278170, 0xF, 1);
         matrixPop();
-        func_80230610(sp18, M2C_FIELD(arg0, s32 *, 0x1C), 2.823f, 1.785f, -7.133f);
-        applyNodeCombineOp(sp88, sp18, &D_802787D0);
-        matrixPushConcat((s32) sp88);
+        func_80230610(spinMtx, *(s32 *)((u8 *)spinState + 0x1C), 2.823f, 1.785f, -7.133f);
+        applyNodeCombineOp(partMtx, spinMtx, &D_802787D0);
+        matrixPushConcat((s32) partMtx);
         drawPartList(D_80278174, 0xF, 1);
         matrixPop();
     } else {
@@ -106,19 +106,19 @@ void func_801CA494(void *arg0) {
         drawPartList(D_80278170, 0xF, 1);
         drawPartList(D_80278174, 0xF, 1);
     }
-    if (M2C_FIELD(arg0, s8 *, 0x28) != 0) {
-        if (M2C_FIELD(arg0, f32 *, 0x20) > 0.0f) {
-            initScaleNode(sp168, M2C_FIELD(arg0, s32 *, 0x24));
-            applyNodeCombineOp(sp18, &D_80278840, sp168);
-            initFixedNode(sp88, 3.965f, -1.78f, M2C_FIELD(arg0, f32 *, 0x20) + 6.665f);
-            applyNodeCombineOp(spF8, sp18, sp88);
-            matrixPushConcat((s32) spF8);
+    if (*(s8 *)((u8 *)spinState + 0x28) != 0) {
+        if (*(f32 *)((u8 *)spinState + 0x20) > 0.0f) {
+            initScaleNode(scaleMtx, *(s32 *)((u8 *)spinState + 0x24));
+            applyNodeCombineOp(spinMtx, &D_80278840, scaleMtx);
+            initFixedNode(partMtx, 3.965f, -1.78f, *(f32 *)((u8 *)spinState + 0x20) + 6.665f);
+            applyNodeCombineOp(finalMtx, spinMtx, partMtx);
+            matrixPushConcat((s32) finalMtx);
             drawPartList(D_80278140, 0xF, 1);
             matrixPop();
-            applyNodeCombineOp(sp18, &D_802788B0, sp168);
-            initFixedNode(sp88, -3.965f, -1.78f, M2C_FIELD(arg0, f32 *, 0x20) + 6.665f);
-            applyNodeCombineOp(spF8, sp18, sp88);
-            matrixPushConcat((s32) spF8);
+            applyNodeCombineOp(spinMtx, &D_802788B0, scaleMtx);
+            initFixedNode(partMtx, -3.965f, -1.78f, *(f32 *)((u8 *)spinState + 0x20) + 6.665f);
+            applyNodeCombineOp(finalMtx, spinMtx, partMtx);
+            matrixPushConcat((s32) finalMtx);
             drawPartList(D_80278144, 0xF, 1);
             matrixPop();
         } else {
@@ -126,14 +126,15 @@ void func_801CA494(void *arg0) {
             drawPartList(D_80278144, 0xF, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        func_80230610(sp18, M2C_FIELD(arg0, s32 *, 0x18), 0.633f, 3.407f, -7.688f);
-        matrixPushConcat((s32) sp18);
+    if (*(s32 *)((u8 *)spinState + 0x18) != 0) {
+        func_80230610(spinMtx, *(s32 *)((u8 *)spinState + 0x18), 0.633f, 3.407f, -7.688f);
+        matrixPushConcat((s32) spinMtx);
         drawPartList(D_8027814C, 0xF, 1);
         matrixPop();
-        func_80230610(sp18, -M2C_FIELD(arg0, s32 *, 0x18), -0.633f, 3.407f, -7.688f);
-        matrixPushConcat((s32) sp18);
+        func_80230610(spinMtx, -*(s32 *)((u8 *)spinState + 0x18), -0.633f, 3.407f, -7.688f);
+        matrixPushConcat((s32) spinMtx);
         drawPartList(D_80278148, 0xF, 1);
         matrixPop();
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003AACC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009450C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct Node8009450C {
@@ -10,7 +10,7 @@ typedef struct Node8009450C {
     s32 unk34;
 } Node8009450C;
 extern Node8009450C *soundSlotList;
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 void workerLockAcquire(void);
 void workerLockRelease(void);
 void soundVoiceRelease(s32);
@@ -21,7 +21,7 @@ void releaseSoundSlots(void) {
     Node8009450C *nextSlot;
     while (slot != NULL) {
         nextSlot = slot->next;
-        if (audioSeqEnabled != 0) {
+        if (gAudioSeqEnabled != 0) {
             workerLockAcquire();
             if (slot->next != NULL) {
                 slot->next->prev = slot->prev;

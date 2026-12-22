@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in audioCmdNoteOn in TARZAN (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in audioCmdNoteOn in TWINE (matched), with its names changed by decompdecomp */
 s32 allocAndStartVoice(u32, s32, s32, u8, u8, u8, u8, u16, u16, u8, u8);
@@ -80,3 +80,4 @@ extern s32 gVoiceChannelTable[];
 
     return 0;
 }
+

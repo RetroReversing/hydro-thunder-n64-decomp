@@ -1,14 +1,15 @@
-#include "common_local_source_657129998033.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_80288CA8;
-extern f32 D_80288CAC;
-extern s32 D_80288CB0;
-extern s32 D_80288CB4;
+extern f32 gResultsAnimSpeed;
+extern f32 gResultsAnimDelay;
+extern s32 gResultsAnimFrames;
+extern s32 gResultsAnimFlags;
 
-void func_80224E08(f32 arg0, f32 arg1, s32 arg2, s32 arg3) {
-    D_80288CA8 = arg0;
-    D_80288CAC = arg1;
-    D_80288CB0 = arg2;
-    D_80288CB4 = arg3;
+/* Stores the four parameters that drive the results screen animation. */ void func_80224E08(f32 speed, f32 delay, s32 frames, s32 flags) {
+    gResultsAnimSpeed = speed;
+    gResultsAnimDelay = delay;
+    gResultsAnimFrames = frames;
+    gResultsAnimFlags = flags;
 }
+

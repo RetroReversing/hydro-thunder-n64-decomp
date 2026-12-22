@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,23 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *freeBlockList;
+extern void *sFreeBlockList;
 
-s32 func_801E9B78(void) {
-    s32 temp_a0;
-    s32 var_a1;
-    void *var_v1;
+/* Walks sFreeBlockList and returns the largest block size (field at +4) in the list, or 0 if empty. */ s32 func_801E9B78(void) {
+    s32 blockSize;
+    s32 largest;
+    void *block;
 
-    var_v1 = freeBlockList;
-    var_a1 = 0;
-    if (var_v1 != NULL) {
+    block = sFreeBlockList;
+    largest = 0;
+    if (block != NULL) {
         do {
-            temp_a0 = M2C_FIELD(var_v1, s32 *, 4);
-            if (var_a1 < temp_a0) {
-                var_a1 = temp_a0;
+            blockSize = M2C_FIELD(block, s32 *, 4);
+            if (largest < blockSize) {
+                largest = blockSize;
             }
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0xC);
-        } while (var_v1 != NULL);
+            block = M2C_FIELD(block, M2C_UNK **, 0xC);
+        } while (block != NULL);
     }
-    return var_a1;
+    return largest;
 }
+

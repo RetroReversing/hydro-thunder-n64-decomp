@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to updateAudioVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #296352744174 in project #69; rechecked locally. */
 s32 updateAudioEnvelope();
@@ -379,3 +379,5 @@ temp_s1->m44 = 0;
   advanceLoopPosition(arg0, 0xC0);
   arg0->m0 = sp28;
 }
+
+

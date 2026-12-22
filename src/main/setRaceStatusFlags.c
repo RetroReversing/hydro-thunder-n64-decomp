@@ -1,5 +1,5 @@
-#include "common_local_source_657129997169.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 f32 func_801E9270(f32);                             /* extern */
 extern s32 D_80258310;
@@ -8,7 +8,7 @@ extern s16 D_8027B46C;
 extern s16 D_8027B46E;
 extern s32 D_8027B4E4;
 extern f32 D_8027B4E8;
-extern f32 D_802B084C;
+extern f32 gEffectSlotDefault;
 
 /* Sets (set != 0) or clears the given race status flag bits, resetting the timers tied to those bits. */ void setRaceStatusFlags(s32 set, s32 mask) {
     if (set != 0) {
@@ -32,9 +32,10 @@ extern f32 D_802B084C;
             D_8027B4E4 = 0;
         }
         if (mask & 0x400) {
-            D_8027B4E8 = func_801E9270(D_802B084C);
+            D_8027B4E8 = func_801E9270(gEffectSlotDefault);
         }
     } else {
         raceStatusFlags &= ~mask;
     }
 }
+

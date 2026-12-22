@@ -1,5 +1,5 @@
-#include "common_local_source_657129996760.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,29 +21,29 @@ extern f32 m2c_fbits;
 s32 firstListNode();
 s32 destroyListNode();
 s32 nextListNode();
-extern char gActiveNodeList[];
-extern s32 D_802779D0;
+extern char sActiveNodeList[];
+extern s32 sSoundSlotTags;
 extern s32 D_802779DC;
 extern s32 D_802779E0;
 
-/* Frees every node on gActiveNodeList, then clears the three-word state block at D_802779D0 and the two words after it. */ void resetActiveNodes(void) {
+/* Frees every node on sActiveNodeList, then clears the three-word state block at sSoundSlotTags and the two words after it. */ void resetActiveNodes(void) {
     char *stateWord;
     s32 nodeToFree;
     s32 node;
     u32 index;
 
-    node = firstListNode(gActiveNodeList);
+    node = firstListNode(sActiveNodeList);
     index = 0;
     if (node != 0) {
         __repair_rows: {
             nodeToFree = node;
-            node = nextListNode(gActiveNodeList, node);
+            node = nextListNode(sActiveNodeList, node);
             destroyListNode(nodeToFree);
             index = 0;
         }
 if (node != 0) goto __repair_rows;
     }
-    stateWord = &D_802779D0;
+    stateWord = &sSoundSlotTags;
     __repair_rows_: {
         *(s32 *)stateWord = 0;
         index += 1;
@@ -53,3 +53,4 @@ if (index < 3U) goto __repair_rows_;
     D_802779DC = 0;
     D_802779E0 = 0;
 }
+

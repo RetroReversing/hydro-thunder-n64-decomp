@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateLocalVehicle(void);                         /* extern */
-M2C_UNK func_801E1438();                            /* extern */
+M2C_UNK stopLocalLoopingSound();                            /* extern */
 M2C_UNK setActiveSlot(s32, s32);                    /* extern */
 extern s32 sLocalVehicle;
 extern s32 sEffectTrackCell;
@@ -38,7 +38,8 @@ extern s32 sEffectTrackCell;
     }
     setActiveSlot(ctx, vehicle);
     if (vehicle == 0) {
-        func_801E1438();
+        stopLocalLoopingSound();
     }
     return prevVehicle;
 }
+

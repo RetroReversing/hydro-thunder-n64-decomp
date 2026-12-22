@@ -1,5 +1,5 @@
-#include "common_local_source_657129997571.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,8 +23,9 @@ s32 func_801E00FC();                                /* extern */
 extern s32 D_8027E340;
 extern s32 D_8027E344;
 
-void func_80202E98(s32 arg0) {
+/* Saves the current effect track mode, clears the pending flag, and starts an effect track in the given slot. */ void func_80202E98(s32 slot) {
     D_8027E344 = func_801E00FC();
     D_8027E340 = 0;
-    func_801D9E30(arg0, 0x4000);
+    func_801D9E30(slot, 0x4000);
 }
+

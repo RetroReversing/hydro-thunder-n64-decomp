@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,9 +26,10 @@ typedef struct {
     void *mA8;
 } Rec_func_801BABEC_arg0;
 
-s32 func_801BABEC(void *arg0) {
-    (((Rec_func_801BABEC_arg0 *) arg0)->mA8) = &syncObjectToLocalCamera;
-    sSharedFlags = arg0;
-    (((Rec_func_801BABEC_arg0 *) arg0)->m0) = (s32) ((((Rec_func_801BABEC_arg0 *) arg0)->m0) | 1);
+/* Links a shared object to the local camera sync and sets flag bit 0. */
+s32 func_801BABEC(void *object) {
+    (((Rec_func_801BABEC_arg0 *) object)->mA8) = &syncObjectToLocalCamera;
+    sSharedFlags = object;
+    (((Rec_func_801BABEC_arg0 *) object)->m0) = (s32) ((((Rec_func_801BABEC_arg0 *) object)->m0) | 1);
     return 0;
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to startControllerRead (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800853A0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8007B960 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -20,6 +20,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osContStartReadData(M2C_UNK *);                      /* extern */
 extern M2C_UNK pakMesgQueue;
 
-void func_802139EC(void) {
+/* Starts a controller read into the pak message queue. */ void func_802139EC(void) {
     osContStartReadData(&pakMesgQueue);
 }
+

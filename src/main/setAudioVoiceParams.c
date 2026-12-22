@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8008C3D8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad[0x20];
@@ -9,11 +9,11 @@ typedef struct {
     u8 tail[0x3e];
 } Entry8C;
 
-extern Entry8C *audioVoiceTable;
+extern Entry8C *gAudioVoiceTable;
 extern f64 D_80273218;
 
 /* Stores four 16-bit voice parameters into the audio voice table entry for voiceIndex, scaling the third value to float. */ void setAudioVoiceParams(s32 voiceIndex, u16 *params) {
-    u32 tableBase = (u32)audioVoiceTable;
+    u32 tableBase = (u32)gAudioVoiceTable;
     s32 voiceSlot = voiceIndex * 13;
     u16 a = params[0];
     Entry8C *voice = (Entry8C *)((u32)(voiceSlot * 8) + tableBase);
@@ -39,59 +39,59 @@ typedef s32 M2C_UNK32;
 
 extern u8 gInputBindingTables;
 
-s32 func_800819EC(s32 arg0, s32 arg1) {
+s32 func_800819EC(s32 arg0, s32 arg1) ;
     
-int __repair_literal;
+                     
 
-    s32 temp_a2;
-    s32 temp_v1;
-    s32 var_v0;
-s32 __repair_phase_var_v0;
-    s32 var_v0_2;
-    u8 *temp_a0_2;
-    u8 temp_v1_2;
-    u8 temp_v1_3;
-    void *temp_a0;
-    void *temp_t0;
+                
+                
+               
+                          
+                 
+                  
+                 
+                 
+                  
+                  
 
-    temp_a2 = arg0 * 0xA0;
-    temp_t0 = temp_a2 + &gInputBindingTables;
-    temp_a0 = (arg1 * 2) + temp_t0;
-    temp_v1_2 = M2C_FIELD(temp_a0, u8 *, 1);
-    if (temp_v1_2 != 0) {
-        temp_v1 = *(s32 *)((temp_v1_2 * 4) + (&gInputBindingTables + 0x70) + temp_a2);
-        if (!(M2C_FIELD(temp_a0, u8 *, 0) & 0x40)) {
-__repair_literal = 2;
+                          
+                                             
+                                   
+                                            
+                         
+                                                                                      
+                                                    
+                     
 
-            var_v0_2 = arg1 * __repair_literal;
-            if (temp_v1 > 0) {
-                return temp_v1;
-            }
-            goto block_6;
-        }
-        var_v0 = temp_v1;
-        if (temp_v1 >= 0) {
-            goto block_5;
-        }
-        /* Duplicate return node #11. Try simplifying control flow for better match */
-        return var_v0;
-    }
-block_5:
-    var_v0_2 = arg1 * 2;
-block_6:
-    temp_a0_2 = var_v0_2 + temp_t0;
-    temp_v1_3 = *temp_a0_2;
-    if (!(temp_v1_3 & 2)) {
-        return 0;
-    }
-    if (temp_v1_3 & 0x80) {
-        *temp_a0_2 = temp_v1_3 & 0x7F;
-        return 0;
-    }
-    __repair_literal = -((temp_v1_3 & 0x20) != 0);
-    __repair_phase_var_v0 = (__repair_literal << 16) | 0x10000;
-    return __repair_phase_var_v0;
-}
+                                               
+                              
+                               
+             
+                         
+         
+                         
+                           
+                         
+         
+                                                                                      
+                      
+     
+        
+                        
+        
+                                   
+                           
+                           
+                 
+     
+                           
+                                      
+                 
+     
+                                                  
+                                                               
+                                 
+ 
 
 
 #ifndef M2C_DEFINES
@@ -113,24 +113,25 @@ extern void *D_80100304;
 extern s16 gExpansionPakPresent;
 extern u16 sMatrixPoolSlotCount;
 
-void func_800081C4(s32 arg0) {
-    s32 var_s2;
-    char *var_s1;
-    u32 var_s0;
-/* Inferred frame reservation; original purpose unknown. */
-char __repair_stack_padding[8];
+void func_800081C4(s32 arg0) ;
+               
+                 
+               
+                                                           
+                               
 
-    var_s2 = 0x25800;
-    if (gExpansionPakPresent != 0) {
-        var_s2 = 0x4B000;
-    }
-    var_s0 = 0;
-    if (sMatrixPoolSlotCount != 0) {
-        var_s1 = &D_80100304;
-        do {
-            memset(*(void **)var_s1, arg0 & 0xFF, var_s2);
-            var_s0 += 1;
-            var_s1 += 4;
-        } while (var_s0 < (u16) sMatrixPoolSlotCount);
-    }
-}
+                     
+                                    
+                         
+     
+               
+                                    
+                             
+            
+                                                          
+                        
+                        
+                                                      
+     
+ 
+

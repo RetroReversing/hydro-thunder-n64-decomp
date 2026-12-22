@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,13 +22,13 @@ M2C_UNK func_801C4EA0();                            /* extern */
 M2C_UNK initObjectList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK appendStridedToPool(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Amemset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80214320(M2C_UNK *);                   /* extern */
+M2C_UNK zeroVec3(M2C_UNK *);                   /* extern */
 extern s32 gLineRecordIndex;
 extern s32 gLineRecordFrames;
 extern s32 gLineRecordValue;
 extern s32 D_8027714C;
-extern s32 D_80277150;
-extern s32 D_80277154;
+extern s32 gCameraKickActive;
+extern s32 gCameraKickPhase;
 extern s32 D_80277158;
 extern s32 triggerFireEvents;
 extern s32 D_80277160;
@@ -44,7 +44,7 @@ extern s32 D_80277184;
 extern s32 D_80277188;
 extern M2C_UNK D_8027718C;
 extern M2C_UNK D_80277198;
-extern s32 D_802771A4;
+extern s32 sLastSoundSineIndex;
 extern s32 D_802771A8;
 extern s32 D_802771AC;
 extern s32 D_802771B0;
@@ -63,8 +63,8 @@ extern s32 gVehicleCueRotation;
     gLineRecordFrames = -1;
     gLineRecordValue = -1;
     D_8027714C = -1;
-    D_80277150 = 0;
-    D_80277154 = 0;
+    gCameraKickActive = 0;
+    gCameraKickPhase = 0;
     D_80277158 = 0;
     triggerFireEvents = 0;
     D_80277160 = 0;
@@ -84,9 +84,9 @@ extern s32 gVehicleCueRotation;
     D_80277424 = 0;
     D_80277428 = 0;
     gVehicleCueRotation = 0;
-    func_80214320(&D_8027718C);
-    func_80214320(&D_80277198);
-    D_802771A4 = 0;
+    zeroVec3(&D_8027718C);
+    zeroVec3(&D_80277198);
+    sLastSoundSineIndex = 0;
     D_802771A8 = 0;
     D_802771AC = 0;
     D_802771B0 = 0;
@@ -96,3 +96,4 @@ extern s32 gVehicleCueRotation;
     initObjectList(&D_80277408, 0x20);
     func_801C4EA0();
 }
+

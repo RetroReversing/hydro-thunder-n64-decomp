@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002D190 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to insertOrCountEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 workerLockAcquire();
@@ -74,3 +74,4 @@ block_15:
     workerLockRelease();
     return 1;
 }
+

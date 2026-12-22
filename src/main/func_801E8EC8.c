@@ -1,5 +1,5 @@
-#include "common_local_source_657129997171.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,12 +26,13 @@ extern s8 D_8027B4CA;
 extern s8 D_8027B4CB;
 extern s32 D_8027B4CC;
 
-void func_801E8EC8(f32 arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4) {
-    D_8027B4C8 = arg1;
-    D_8027B4C4 = arg0;
-    D_8027B4C9 = arg2;
-    D_8027B4CA = arg3;
+/* Stores the result fields (time, name index, position, flags, extra) in their globals, clears D_8027B4CB, and raises race status flags 0x100. */ void func_801E8EC8(f32 time, s8 nameIndex, s8 position, s8 flags, s32 extra) {
+    D_8027B4C8 = nameIndex;
+    D_8027B4C4 = time;
+    D_8027B4C9 = position;
+    D_8027B4CA = flags;
     D_8027B4CB = 0;
-    D_8027B4CC = arg4;
+    D_8027B4CC = extra;
     setRaceStatusFlags(1, 0x100);
 }
+

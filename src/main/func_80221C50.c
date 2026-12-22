@@ -1,5 +1,5 @@
-#include "common_local_source_657129997998.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,22 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801FE138(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setModelVariant(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_802007D0(M2C_UNK);                     /* extern */
 M2C_UNK resetTrackWindowState();                            /* extern */
 M2C_UNK func_8022E974();                            /* extern */
 extern s8 D_80288778;
-extern s32 D_802887B4;
+extern s32 gPendingLoadFlags;
 extern s32 D_802887B8;
 extern s32 sTrackWindowActive;
 
-void func_80221C50(void) {
+/* Clears the per-round track state: the track window, pending load flags and model variant. */ void func_80221C50(void) {
     func_8022E974();
     D_80288778 = 0;
-    D_802887B4 = 0;
+    gPendingLoadFlags = 0;
     resetTrackWindowState();
     func_802007D0(0);
-    func_801FE138(0, 0);
+    setModelVariant(0, 0);
     D_802887B8 = 0;
     sTrackWindowActive = 0;
 }
+

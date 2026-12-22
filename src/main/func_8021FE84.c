@@ -1,5 +1,5 @@
-#include "common_local_source_657129997965.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801DA4A4(M2C_UNK, s32);                /* extern */
-extern s32 D_80288678;
-extern s32 D_8028867C;
-extern s32 D_80288680;
+M2C_UNK setPairFlagTable(M2C_UNK, s32);                /* extern */
+extern s32 sPairOvertakeHandler;
+extern s32 sPairResolveHandler;
+extern s32 sPairAdvanceHandler;
 
-void func_8021FE84(s32 arg0, s32 arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
-    D_80288678 = arg0;
-    D_8028867C = arg1;
-    D_80288680 = arg2;
-    func_801DA4A4(arg3, arg4);
+/* Stores the three racer pair callbacks in globals, then passes the pair flag table and its count to setPairFlagTable. */ void func_8021FE84(s32 overtakeHandler, s32 resolveHandler, s32 advanceHandler, M2C_UNK flagTable, s32 flagCount) {
+    sPairOvertakeHandler = overtakeHandler;
+    sPairResolveHandler = resolveHandler;
+    sPairAdvanceHandler = advanceHandler;
+    setPairFlagTable(flagTable, flagCount);
 }
+

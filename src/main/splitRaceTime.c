@@ -1,5 +1,5 @@
-#include "common_local_source_657129998242.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* Splits a race time in seconds into minutes, seconds and hundredths for display; each part is written to its out pointer. */ void splitRaceTime(f32 seconds, s32 *outMinutes, s32 *outSeconds, s32 *outHundredths) {
     s32 centiseconds;
     s32 part;

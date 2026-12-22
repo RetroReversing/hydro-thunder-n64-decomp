@@ -1,16 +1,17 @@
-#include "common_local_source_657129996361.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern s32 stepRandomSeed(void);
 
-extern s32 func_80232A44(void);
+/* Resets the effect's state block (pointer at +0x43C): clears the first two and last words, and seeds the random word at index 0x15. */ void func_801AD168(s32 *effect) {
+    s32 *state;
 
-void func_801AD168(s32 *arg0) {
-    s32 *temp_s0;
-
-    temp_s0 = *(s32 **)((s8 *)arg0 + 0x43C);
-    if (temp_s0 != NULL) {
-        temp_s0[0] = 0;
-        temp_s0[1] = 0;
-        temp_s0[0x14] = 0;
-        temp_s0[0x15] = func_80232A44();
-        temp_s0[0x16] = 0;
+    state = *(s32 **)((s8 *)effect + 0x43C);
+    if (state != NULL) {
+        state[0] = 0;
+        state[1] = 0;
+        state[0x14] = 0;
+        state[0x15] = stepRandomSeed();
+        state[0x16] = 0;
     }
 }
+

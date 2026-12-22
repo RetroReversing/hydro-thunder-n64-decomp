@@ -1,12 +1,12 @@
-#include "common_local_source_657129997438.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #define F(p, o) (*(u32 *)((u8 *)(p) + (o)))
 
 void handleVehiclePairContact(void);
 void func_801FA93C(void);
 void handleVehiclePairContactAlt(void);
 void func_801FAFB0(void);
-void func_801FB3DC(void);
+void applyVehiclePairContact(void);
 void func_801FB4D8(void);
 extern void *pairRecA;
 extern void *pairRecB;
@@ -65,7 +65,7 @@ L7BC:
 
 L80C:
     if (!(F(F(pairRecA, 0x10), 0x80) & 0x1000) || (F(F(recB, 0x4), 0x18) & 4)) {
-        func_801FB3DC();
+        applyVehiclePairContact();
         return;
     }
     func_801FB4D8();

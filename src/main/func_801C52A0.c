@@ -1,5 +1,5 @@
-#include "common_local_source_657129996763.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801C5938();                            /* extern */
+M2C_UNK releaseSoundSlotTag();                            /* extern */
 M2C_UNK appendToPool(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_801E9544(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_802779B0;
-extern M2C_UNK gActiveNodeList;
+M2C_UNK unlinkObjectFromList(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK sFreeNodePool;
+extern M2C_UNK sActiveNodeList;
 
-void func_801C52A0(s32 arg0) {
-    if (arg0 != 0) {
-        func_801C5938();
-        func_801E9544(&gActiveNodeList, arg0);
-        appendToPool(&D_802779B0, arg0);
+/* Releases a sound node: stops its slot tag, unlinks it from the active list and returns it to the free pool. Does nothing for handle 0. */ void func_801C52A0(s32 handle) {
+    if (handle != 0) {
+        releaseSoundSlotTag();
+        unlinkObjectFromList(&sActiveNodeList, handle);
+        appendToPool(&sFreeNodePool, handle);
     }
 }
+

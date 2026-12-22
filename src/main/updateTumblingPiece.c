@@ -1,5 +1,5 @@
-#include "common_local_source_657129996609.h"
-
+#include "decompdecomp_sync_249110a87751825d52f0.h"
+#line 1 "func.c"
 void *vec3Add(void *, void *);
 f32 sampleSurfaceHeight(void *, f32, f32);
 s32 setMatrixFromAngles(void *, s16, s16, s16);
@@ -21,3 +21,4 @@ void updateTumblingPiece(GameObject *obj) {
     setMatrixFromAngles(obj->pos, (s16)state->angle[0], (s16)state->angle[1], (s16)state->angle[2]);
     func_802217C0(obj, 0);
 }
+

@@ -1,12 +1,12 @@
-#include "common_local_source_657129998080.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern s32 gMenuResult;
-extern u16 D_8025F554;
+extern u16 gPadButtons;
 extern s32 D_80289CC4;
 
-u16 func_80229120(void) {
+/* Returns the button word for the current menu selection: gPadButtons[gMenuResult - D_80289CC4] when gMenuResult is 2 or more, otherwise gPadButtons. */ u16 func_80229120(void) {
     if (gMenuResult >= 2) {
-        return (&D_8025F554)[gMenuResult - D_80289CC4];
+        return (&gPadButtons)[gMenuResult - D_80289CC4];
     }
-    return D_8025F554;
+    return gPadButtons;
 }

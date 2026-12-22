@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char gHudElements[];
+extern char gHudElementTable[];
 
 /* Stores ten layout fields (0x08-0x2C) in HUD element slot, waits while it is busy, then marks it busy and sets its type to 1. */ void setHudElementLayout(s32 slot, s32 field08, s32 field0C, s32 field10, f32 field14, s32 field18, f32 field1C, s32 field20, s32 field24, s32 field28, s32 field2C) {
     void *elem;
 
-    elem = (slot * 0x60) + gHudElements;
+    elem = (slot * 0x60) + gHudElementTable;
     M2C_FIELD(elem, s32 *, 8) = field08;
     M2C_FIELD(elem, s32 *, 0xC) = field0C;
     M2C_FIELD(elem, s32 *, 0x10) = field10;
@@ -41,3 +41,4 @@ loop_1:
     M2C_FIELD(elem, s32 *, 0) = 1;
     M2C_FIELD(elem, s32 *, 4) = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997084.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022000C(s32);                         /* extern */
+M2C_UNK updateStateFlags(s32);                         /* extern */
 
-void func_801E1AE4(s32 *arg0) {
-    if (arg0 != NULL) {
-        func_8022000C(*arg0);
+/* Applies the state flags of a linked object, if the pointer is set. */ void func_801E1AE4(s32 *flagsPtr) {
+    if (flagsPtr != NULL) {
+        updateStateFlags(*flagsPtr);
     }
 }
+

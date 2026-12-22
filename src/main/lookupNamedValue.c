@@ -1,5 +1,5 @@
-#include "common_local_source_657129997623.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 strcasecmp(u8 *, u8 *); /* matched callee */
-M2C_UNK func_8022FB70(u8 *);                        /* extern */
+M2C_UNK toUpperString(u8 *);                        /* extern */
 M2C_UNK strcpy(u8 *, s32);                          /* extern */
 extern M2C_UNK gNamedValueTable;
 
@@ -30,7 +30,7 @@ extern char D_8026FB34[];
     u8 *entryName;
 
     strcpy(keyBuf, recordName);
-    func_8022FB70(keyBuf);
+    toUpperString(keyBuf);
     entryName = D_8026FB34;
     byteOffset = 0;
 loop_1:
@@ -44,3 +44,4 @@ loop_1:
     }
     return *((M2C_UNK *)((s8 *)&gNamedValueTable + byteOffset));
 }
+

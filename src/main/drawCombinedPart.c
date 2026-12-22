@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 drawPartList(s32, s32, s32);
 extern s32 matrixPushConcat(void *);
 extern s32 matrixPopN(s32);
@@ -30,3 +30,4 @@ extern s32 sCombinedNode;
         }
     }
 }
+

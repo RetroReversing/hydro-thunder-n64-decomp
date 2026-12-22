@@ -1,5 +1,5 @@
-#include "common_local_source_657129997259.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,10 +22,11 @@ M2C_UNK mat3MulVec3(M2C_UNK *, s32);              /* extern */
 M2C_UNK vec3Cross(s32, void *, M2C_UNK *);      /* extern */
 M2C_UNK vec3Add(s32, void *);                 /* extern */
 
-void func_801EDEFC(s32 arg0, const void *arg1) {
-    u8 sp10[0x10];
+/* Computes the velocity of a point on a body into outVel: the body's cross term (angular part, at +0x94) plus its linear velocity (at +0x88). */ void func_801EDEFC(s32 outVel, const void *body) {
+    u8 localOffset[0x10];
 
-    mat3MulVec3(sp10, M2C_FIELD(arg1, const s32 *, 0xE0) + 0xC);
-    do { vec3Cross(arg0, arg1 + 0x94, sp10); } while (0);
-    vec3Add(arg0, arg1 + 0x88);
+    mat3MulVec3(localOffset, M2C_FIELD(body, const s32 *, 0xE0) + 0xC);
+    do { vec3Cross(outVel, body + 0x94, localOffset); } while (0);
+    vec3Add(outVel, body + 0x88);
 }
+

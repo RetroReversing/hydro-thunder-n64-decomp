@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to strcpy in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* identical to func_8007FA30 in SCOOBY-DOO (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in strcpy in Monaco Grand Prix (matched), with its names changed by decompdecomp */

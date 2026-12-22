@@ -1,14 +1,15 @@
-#include "common_local_source_657129997214.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_8027B520;
-extern s32 D_8027B524;
+extern s32 sScaleOverrideEnabled;
+extern s32 sScaleOverrideBits;
 
-s32 func_801EA090(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+/* Sets the scale override flag and its value (float bits), returning the previous flag. */ s32 func_801EA090(s32 enabled, s32 scaleBits) {
+    s32 previousEnabled;
 
-    temp_v0 = D_8027B520;
-    D_8027B520 = arg0;
-    D_8027B524 = arg1;
-    return temp_v0;
+    previousEnabled = sScaleOverrideEnabled;
+    sScaleOverrideEnabled = enabled;
+    sScaleOverrideBits = scaleBits;
+    return previousEnabled;
 }
+

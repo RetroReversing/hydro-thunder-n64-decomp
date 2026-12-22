@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,9 +23,10 @@ extern s32 slotSystemEnabled;
 extern s32 slotUpdateFlagA;
 extern s32 slotUpdateFlagB;
 
-s32 func_801BF15C(void) {
+/* Rebuilds the slot menu items when the slot system is enabled and an update is pending; always returns 1. */ s32 func_801BF15C(void) {
     if ((slotSystemEnabled != 0) && ((slotUpdateFlagA != 0) || (slotUpdateFlagB != 0))) {
         setupMenuItems();
     }
     return 1;
 }
+

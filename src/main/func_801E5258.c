@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8005CAA0 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,9 +16,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawPlayerHud();                            /* extern */
-M2C_UNK func_801B3338();                            /* extern */
+M2C_UNK emptyHudHook();                            /* extern */
 
-void func_801E5258(void) {
+/* Draws the player HUD, then calls the empty HUD hook that a later step can fill in. */ void func_801E5258(void) {
     drawPlayerHud();
-    func_801B3338();
+    emptyHudHook();
 }
+

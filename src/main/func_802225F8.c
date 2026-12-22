@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,18 +19,19 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80221CAC(M2C_UNK);                     /* extern */
-M2C_UNK func_802220F0(M2C_UNK);                     /* extern */
+M2C_UNK selectTrackEvent(M2C_UNK);                     /* extern */
 s32 func_8022E964();                                /* extern */
 
-void func_802225F8(void) {
-    M2C_UNK var_a0;
+/* Picks the startup mode from the flag at D_80264174 (mode 0 when set, otherwise 4), applies it, and records it. */ void func_802225F8(void) {
+    M2C_UNK mode;
 
     if (func_8022E964() != 0) {
         func_80221CAC(0);
-        var_a0 = 0;
+        mode = 0;
     } else {
         func_80221CAC(4);
-        var_a0 = 4;
+        mode = 4;
     }
-    func_802220F0(var_a0);
+    selectTrackEvent(mode);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997404.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E1B0C(s32);                         /* extern */
+M2C_UNK resetEffectFlagsAt(s32);                         /* extern */
 
-void func_801F585C(void *arg0) {
-    void *temp_v0;
+/* Clears the effect flags of an object's attached effect, if it has one. */ void func_801F585C(void *object) {
+    void *effect;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x100), M2C_UNK **, 0x18);
-    if (temp_v0 != NULL) {
-        func_801E1B0C(M2C_FIELD(temp_v0, s32 *, 0xC));
+    effect = M2C_FIELD(M2C_FIELD(object, M2C_UNK **, 0x100), M2C_UNK **, 0x18);
+    if (effect != NULL) {
+        resetEffectFlagsAt(M2C_FIELD(effect, s32 *, 0xC));
     }
 }
+

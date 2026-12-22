@@ -1,5 +1,5 @@
-#include "common_local_source_657129996321.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80232A44();                                /* extern */
+s32 stepRandomSeed();                                /* extern */
 
-void func_801AB3A4(void *arg0) {
-    void *temp_s0;
+/* Clears the timers of the owner's flame glow state at +0x43C and reseeds its random value. */ void func_801AB3A4(void *owner) {
+    void *glowState;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x43C);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s32 *, 0) = 0;
-        M2C_FIELD(temp_s0, s32 *, 4) = 0;
-        M2C_FIELD(temp_s0, s32 *, 0x18) = 0;
-        M2C_FIELD(temp_s0, s32 *, 0x1C) = func_80232A44();
+    glowState = M2C_FIELD(owner, M2C_UNK **, 0x43C);
+    if (glowState != NULL) {
+        M2C_FIELD(glowState, s32 *, 0) = 0;
+        M2C_FIELD(glowState, s32 *, 4) = 0;
+        M2C_FIELD(glowState, s32 *, 0x18) = 0;
+        M2C_FIELD(glowState, s32 *, 0x1C) = stepRandomSeed();
     }
 }
+

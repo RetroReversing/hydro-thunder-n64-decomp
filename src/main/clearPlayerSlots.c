@@ -1,17 +1,17 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern u8 sSlotSnapshots[];
-void func_801DC95C(void *);
+void clearSlotSnapshot(void *);
 
-void clearPlayerSlots(void) {
-    u8 *var_s0;
-    s32 var_s1;
+/* Clears the snapshot of each of the four player slots. */ void clearPlayerSlots(void) {
+    u8 *snapshot;
+    s32 slotIndex;
 
-    var_s1 = 0;
-    var_s0 = sSlotSnapshots;
+    slotIndex = 0;
+    snapshot = sSlotSnapshots;
     do {
-        func_801DC95C(var_s0);
-        var_s1 += 1;
-        var_s0 += 0x24;
-    } while (var_s1 < 4);
+        clearSlotSnapshot(snapshot);
+        slotIndex += 1;
+        snapshot += 0x24;
+    } while (slotIndex < 4);
 }

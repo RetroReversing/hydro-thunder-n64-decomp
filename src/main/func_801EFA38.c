@@ -1,5 +1,5 @@
-#include "common_local_source_657129997302.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadModelByIndex(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022FB70(M2C_UNK *);                   /* extern */
+M2C_UNK toUpperString(M2C_UNK *);                   /* extern */
 M2C_UNK strcpy(M2C_UNK *, s32);              /* extern */
-extern s32 D_8027B540;
+extern s32 gCurrentModelIndex;
 
-void func_801EFA38(s32 arg0) {
-    u8 sp10[0x10];
+/* Copies modelName into a local buffer, uppercases it, and loads the matching model; clears gCurrentModelIndex first. */ void func_801EFA38(s32 modelName) {
+    u8 nameBuf[0x10];
 
-    D_8027B540 = -1;
-    strcpy(sp10, arg0);
-    func_8022FB70(sp10);
-    loadModelByIndex(sp10);
+    gCurrentModelIndex = -1;
+    strcpy(nameBuf, modelName);
+    toUpperString(nameBuf);
+    loadModelByIndex(nameBuf);
 }
+

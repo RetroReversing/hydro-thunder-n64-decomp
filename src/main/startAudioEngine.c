@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002BA68 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800958F8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -20,10 +20,10 @@ s32 initAudioSystem();
 s32 initAudioState();
 s32 initSoundNodePool();
 s32 func_80232E40(void);
-s32 func_8023F4A0();
+s32 clearAudioRingVoices();
 s32 func_802414E0();
 s32 resetAudioResourceTables();
-extern s8 audioSeqEnabled;
+extern s8 gAudioSeqEnabled;
 extern s8 D_802A84BC;
 extern s8 D_802A86AC;
 extern s8 sVoiceAllocLocked;
@@ -33,7 +33,7 @@ extern u8 audioRingVoiceCount;
     s32 __repair_arg0;
     s32 result;
 
-    audioSeqEnabled = 0;
+    gAudioSeqEnabled = 0;
     if ((u32) (voiceCount & 0xFF) < 0x21U) {
         audioRingVoiceCount = voiceCount;
     } else {
@@ -49,9 +49,10 @@ extern u8 audioRingVoiceCount;
         initSoundNodePool();
         sVoiceAllocLocked = 0;
         initAudioState(__repair_arg0);
-        func_8023F4A0();
+        clearAudioRingVoices();
         func_802414E0();
-        audioSeqEnabled = 1;
+        gAudioSeqEnabled = 1;
     }
     return result;
 }
+

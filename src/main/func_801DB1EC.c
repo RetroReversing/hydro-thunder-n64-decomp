@@ -1,5 +1,5 @@
-#include "common_local_source_657129996982.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,17 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801DACC8();                              /* extern */
-void *func_801DAE30(s32);                           /* extern */
-extern s32 D_8027A218;
+void *findTimedEntry();                              /* extern */
+void *createTimedEntry(s32);                           /* extern */
+extern s32 sTimedEntryData;
 
-void func_801DB1EC(s32 arg0) {
-    void *var_v1;
+/* Finds the timed entry for key (creating it if missing), makes its data the current sTimedEntryData, and sets its state to 10. */ void func_801DB1EC(s32 key) {
+    void *entry;
 
-    var_v1 = func_801DACC8();
-    if (var_v1 == NULL) {
-        var_v1 = func_801DAE30(arg0);
+    entry = findTimedEntry();
+    if (entry == NULL) {
+        entry = createTimedEntry(key);
     }
-    D_8027A218 = M2C_FIELD(var_v1, s32 *, 8);
-    M2C_FIELD(var_v1, s32 *, 4) = 0xA;
+    sTimedEntryData = M2C_FIELD(entry, s32 *, 8);
+    M2C_FIELD(entry, s32 *, 4) = 0xA;
 }
+

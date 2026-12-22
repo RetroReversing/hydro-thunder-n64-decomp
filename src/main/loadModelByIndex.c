@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 getPoolMark();
-void func_801EF774(s32);
+void setupPackedEntry(s32);
 s32 func_801EFC88(s32, s32 *);
 s32 func_801EFF50();
-s32 func_801F049C();
-void func_801F06E8();
+s32 allocSaveEntry();
+void resetEntryListToHeapMark();
 void pushEntryRecord(s32);
 s32 func_801F079C(s32);
 s32 findEntryByName();
@@ -18,12 +18,12 @@ s32 findEntryByName();
 
     result = 0;
     if (findEntryByName() != 0) {
-        func_801F06E8();
+        resetEntryListToHeapMark();
         pushEntryRecord(modelIndex);
-        if (func_801F049C() != 0) {
+        if (allocSaveEntry() != 0) {
             savedTiming = getPoolMark();
             if ((func_801EFF50() == 0) || (func_801EFC88(modelIndex, &handle) == 0)) {
-                func_801EF774(savedTiming);
+                setupPackedEntry(savedTiming);
                 return 0;
             }
             if (handle == 0) {

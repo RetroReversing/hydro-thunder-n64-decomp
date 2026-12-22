@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80045918 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80009378 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800427E8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -15,8 +15,8 @@ extern u32 __osGetSR(void);
 extern void __osSetFpcCsr(u32);
 extern void __osSetSR(u32);
 extern void __osSetWatchLo(u32);
-extern s32 func_802500B0(u32, u32 *);
-extern s32 func_80250100(u32, u32);
+extern s32 readPifWordWhenIdle(u32, u32 *);
+extern s32 siRawWriteWord(u32, u32);
 extern void osMapTLBRdb(void);
 extern void osUnmapTLBAll(void);
 extern u64 func_802529F0(u64, u64);
@@ -41,8 +41,8 @@ void osInitialize(void)
     __osSetSR(__osGetSR() | 0x20000000);
     __osSetFpcCsr(0x01000800);
     __osSetWatchLo(0x04900000);
-    while (func_802500B0(0x1FC007FC, &pifStatus) != 0) {}
-    while (func_80250100(0x1FC007FC, pifStatus | 8) != 0) {}
+    while (readPifWordWhenIdle(0x1FC007FC, &pifStatus) != 0) {}
+    while (siRawWriteWord(0x1FC007FC, pifStatus | 8) != 0) {}
 
     *(ExceptionPreamble *)0x80000000 = *(const ExceptionPreamble *)func_8024E1B0;
     *(ExceptionPreamble *)0x80000080 = *(const ExceptionPreamble *)func_8024E1B0;
@@ -90,3 +90,4 @@ void osInitialize(void)
     MMIO32(0xA4500010) = 0x3FFF;
     MMIO32(0xA4500014) = 0xF;
 }
+

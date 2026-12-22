@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 D_80282F54;
 extern void *gMatrixStackSrc;
 extern u8 D_802BA920[];
 void setRenderModeDl(s32);
-void func_80216AF4(s32 *arg0, u32 arg1);
+void renderViewportArray(s32 *arg0, u32 arg1);
 void applyNodeCombineOp(void *, void *, void *, void *);
 
 typedef struct { s32 w[4]; } Quad;
@@ -32,7 +32,7 @@ typedef struct { s32 w[3]; } Tri;
     applyNodeCombineOp(gMatrixStackSrc, &D_802BA920, tmpBlock, src);
     if (D_80282F54 != 0) {
         setRenderModeDl(2);
-        func_80216AF4((s32 *)vertexList, (u32)vertexCount);
+        renderViewportArray((s32 *)vertexList, (u32)vertexCount);
         setRenderModeDl(0);
     }
     src = (Quad *)gMatrixStackSrc;
@@ -45,3 +45,4 @@ typedef struct { s32 w[3]; } Tri;
     } while (dst != end);
     *(Tri *)src = *(Tri *)dst;
 }
+

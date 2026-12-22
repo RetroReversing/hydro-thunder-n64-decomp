@@ -1,5 +1,5 @@
-#include "common_local_source_657129997164.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void clearEmitterGroups(void);
 void loadModelBank(s32);
 void resetRaceState(void);
@@ -17,3 +17,4 @@ extern s32 sRaceModelLoadFailed;
     }
     sRaceModelLoadFailed = 1;
 }
+

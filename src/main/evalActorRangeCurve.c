@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 blendEdgeNormal(s32 *, s32, s32, s32, f32, f32);
 f32 evalRangeCurve(f32 *, float);
 extern u32 hudState;
@@ -28,3 +28,4 @@ extern u32 hudState;
     sp20.f2 = 1.0f;
     return evalRangeCurve((f32 *)&sp20, 350.0f);
 }
+

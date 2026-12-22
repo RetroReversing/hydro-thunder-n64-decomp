@@ -1,15 +1,16 @@
-#include "common_local_source_657129997845.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+/* Stores the midpoint of vectors a and b in out and returns out. */ f32 *func_8021458C(f32 *out, f32 *a, f32 *b) {
+    f32 mx;
+    f32 my;
+    f32 mz;
 
-f32 *func_8021458C(f32 *arg0, f32 *arg1, f32 *arg2) {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    x = (arg1[0] + arg2[0]) * 0.5f;
-    y = (arg1[1] + arg2[1]) * 0.5f;
-    z = (arg1[2] + arg2[2]) * 0.5f;
-    arg0[0] = x;
-    arg0[1] = y;
-    arg0[2] = z;
-    return arg0;
+    mx = (a[0] + b[0]) * 0.5f;
+    my = (a[1] + b[1]) * 0.5f;
+    mz = (a[2] + b[2]) * 0.5f;
+    out[0] = mx;
+    out[1] = my;
+    out[2] = mz;
+    return out;
 }
+

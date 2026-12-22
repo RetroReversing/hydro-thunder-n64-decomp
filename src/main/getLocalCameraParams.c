@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 sLocalVehicle;
 extern f32 gCameraParams;
 extern f32 D_8027B0C0;
@@ -28,3 +28,4 @@ extern f32 D_8027B0C4;
         }
     }
 }
+

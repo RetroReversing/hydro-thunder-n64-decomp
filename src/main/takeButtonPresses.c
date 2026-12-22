@@ -1,15 +1,16 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 gButtonPressBits;
+extern s32 gButtonLatchBits;
 
-extern s32 D_802CB0AC;
-extern s32 D_802CB0B0;
+/* Returns the pressed buttons and clears the given button mask from both the pressed and latched bits. */ s32 takeButtonPresses(s32 buttonMask) {
+    s32 pressed;
+    s32 *latch;
 
-s32 takeButtonPresses(s32 arg0) {
-    s32 temp_v0;
-    s32 *p;
-
-    temp_v0 = D_802CB0AC;
-    p = &D_802CB0B0;
-    *p &= ~(arg0 & temp_v0);
-    D_802CB0AC = temp_v0 & ~arg0;
-    return temp_v0;
+    pressed = gButtonPressBits;
+    latch = &gButtonLatchBits;
+    *latch &= ~(buttonMask & pressed);
+    gButtonPressBits = pressed & ~buttonMask;
+    return pressed;
 }
+

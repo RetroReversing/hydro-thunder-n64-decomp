@@ -1,7 +1,7 @@
-#include "common_local_source_657129997309.h"
-
-s32 func_80201CE0(s32);
-s32 func_80201DFC(s32);
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 getEntryPtr(s32);
+s32 getEntryField10(s32);
 extern u32 gEntryListStart;
 extern u32 gEntryListEnd;
 
@@ -15,7 +15,7 @@ extern u32 gEntryListEnd;
             entryFlags = entry[1];
             if (entryFlags & 2) {
                 if (!(entryFlags & 4)) {
-                    if (func_80201DFC(func_80201CE0(entry[0])) == key) {
+                    if (getEntryField10(getEntryPtr(entry[0])) == key) {
                         return entry;
                     }
                 }
@@ -25,3 +25,4 @@ extern u32 gEntryListEnd;
     }
     return 0;
 }
+

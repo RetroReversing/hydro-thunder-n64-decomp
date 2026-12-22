@@ -1,5 +1,5 @@
-#include "common_local_source_657129997371.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -32,3 +32,4 @@ void *getSegmentEndPoint(void *out, void *segment) {
     *((Block2_s32 *) out) = *((Block2_s32 *) (&end[0]));
     return out;
 }
+

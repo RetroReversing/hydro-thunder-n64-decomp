@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK unlinkEntry(M2C_UNK *, void *);              /* extern */
+M2C_UNK unlinkTimedEntry(M2C_UNK *, void *);              /* extern */
 extern void *sEntryListHead;
 
 /* Counts down the timer at +8 of every entry in sEntryListHead (linked through +0x9C), unlinking and releasing the entries whose timer goes below zero. */
@@ -36,7 +36,7 @@ void tickEntryList(void) {
             timer = M2C_FIELD(entry, s32 *, 8) - 1;
             M2C_FIELD(entry, s32 *, 8) = timer;
             if (timer < 0) {
-                unlinkEntry(entry, prev);
+                unlinkTimedEntry(entry, prev);
                 entry = next;
             } else {
                 prev = entry;
@@ -45,3 +45,4 @@ void tickEntryList(void) {
         } while (entry != NULL);
     }
 }
+

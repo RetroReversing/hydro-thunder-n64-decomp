@@ -1,5 +1,5 @@
-#include "common_local_source_657129997988.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,9 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK appendToPool(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_802217C0(s32, M2C_UNK);                /* extern */
-extern M2C_UNK D_802A8750;
+extern M2C_UNK gAudioObjectList;
 
-void func_80221604(s32 arg0) {
-    appendToPool(&D_802A8750, arg0);
-    func_802217C0(arg0, 1);
+/* Appends an object to the global object list, then runs its per-frame setup with flag 1. */ void func_80221604(s32 objectNode) {
+    appendToPool(&gAudioObjectList, objectNode);
+    func_802217C0(objectNode, 1);
 }
+

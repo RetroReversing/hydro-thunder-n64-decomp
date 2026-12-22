@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osAiSetNextBuffer in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetNextBuffer in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetNextBuffer in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ extern s32 D_A4500000;
     }
     return -1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to matrixPushConcat (matched), with its names changed by decompdecomp */
 s32 func_80231808(s32, s32, s32);
 extern s32 matrixStackTop;
@@ -12,3 +12,4 @@ extern s32 matrixDepth;
     func_80231808(matrixStackTop + 0x6C, matrixStackTop, op);
     matrixStackTop += 0x6C;
 }
+

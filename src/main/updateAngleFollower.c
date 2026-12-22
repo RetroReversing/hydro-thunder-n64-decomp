@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 func_801C6ED0(void *, void *);
 s32 func_801C71B4(void *, void *);
 s32 lerpAngle16(u16, s32, float);

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osSendMesg in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FF830 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -66,3 +66,4 @@ extern void osStartThread(OSThread *);
     __osRestoreInt(saveMask);
     return 0;
 }
+

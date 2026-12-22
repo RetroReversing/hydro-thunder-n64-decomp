@@ -1,5 +1,5 @@
-#include "common_local_source_657129997368.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef struct { s32 w0; s32 w1; } Pair;
 
@@ -15,3 +15,4 @@ M2C_UNK scaleVec2(M2C_UNK *, void *, s32);
     *(Pair *)out = sum;
     return out;
 }
+

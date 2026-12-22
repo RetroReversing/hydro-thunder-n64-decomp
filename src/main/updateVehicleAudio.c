@@ -1,14 +1,14 @@
-#include "common.h"
-
-void func_801AAF7C(void *);
-void func_801AB254(void *);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+void advanceAudioStepCounters(void *);
+void advanceAudioStepCounter(void *);
 s32 startSoundEffect(s32, s32, s32, s32, s32);
 s32 stopSoundSlotsByTag(s32);
 s32 isSoundTagActive(s32);
 s32 func_801C02DC(s32);
 s32 playVehicleCue(s32 *, s32);
 s32 spawnSoundEffect(void *, s32, f32, f32, s32, s32);
-s32 func_801C52A0(s32);
+s32 releaseSoundNode(s32);
 extern s32 D_80256180;
 extern s32 activeMeterSlot;
 extern unsigned char gEffectRecords;
@@ -58,13 +58,13 @@ void updateVehicleAudio(void *arg0)
     s32 timerB;
 
     audio = ((VehicleAudioRec *) arg0)->audioState;
-    func_801AB254(audio + 0x18);
+    advanceAudioStepCounter(audio + 0x18);
     mode = ((VehicleAudioRec *) arg0)->mode;
     if (mode == 1)
     {
         flagsWord = ((VehicleAudioRec *) arg0)->flagsPtr;
         *flagsWord |= 0x4000;
-        func_801AAF7C(audio + 0xC);
+        advanceAudioStepCounters(audio + 0xC);
         if ((((VehicleAudioState *) audio)->effectSoundId == 0) && (((VehicleAudioState *) audio)->engineTimer == 0))
         {
             ((VehicleAudioState *) audio)->effectHandle = spawnSoundEffect(((VehicleAudioRec *) arg0)->flagsPtr + 0x24, 0x36, 1.0f, 1000.0f, 0, 0);
@@ -75,7 +75,7 @@ void updateVehicleAudio(void *arg0)
             ((VehicleAudioState *) audio)->engineTimer = 0x5A;
             if (((VehicleAudioState *) audio)->effectSoundId != 0)
             {
-                func_801C52A0(((VehicleAudioState *) audio)->effectHandle);
+                releaseSoundNode(((VehicleAudioState *) audio)->effectHandle);
                 ((VehicleAudioState *) audio)->effectSoundId = 0;
             }
             stopSoundSlotsByTag(9);
@@ -141,7 +141,7 @@ void updateVehicleAudio(void *arg0)
         ((VehicleAudioState *) audio)->playTimer = 0;
         if (((VehicleAudioState *) audio)->effectSoundId != 0)
         {
-            func_801C52A0(((VehicleAudioState *) audio)->effectHandle);
+            releaseSoundNode(((VehicleAudioState *) audio)->effectHandle);
             ((VehicleAudioState *) audio)->effectSoundId = 0;
         }
         if (((VehicleAudioRec *) arg0)->soundRequests & 2)

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997058.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80213C58(void *);                      /* extern */
+M2C_UNK vec2Copy(void *);                      /* extern */
 
-void func_801E0178(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x28) == 0.0f) {
-        func_80213C58(arg0 + 0x20);
-        M2C_FIELD(arg0, f32 *, 0x28) = 1.0f;
+/* On the first call copies the vec2 at +0x20 into the object and sets the flag at +0x28 to 1.0f, so later calls do nothing. */ void func_801E0178(void *obj) {
+    if (M2C_FIELD(obj, f32 *, 0x28) == 0.0f) {
+        vec2Copy(obj + 0x20);
+        M2C_FIELD(obj, f32 *, 0x28) = 1.0f;
     }
 }
+

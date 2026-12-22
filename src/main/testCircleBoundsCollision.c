@@ -1,5 +1,5 @@
-#include "common_local_source_657129997954.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* Tests a circle (posX, posZ, radius) against the bounding planes stored at obj+0x9C. Returns 0 if the circle is outside, 1 if it touches an inner edge, 2 if it is clear of all edges. */
 s32 testCircleBoundsCollision(void *obj, f32 posX, f32 posZ, f32 radius) {
     f32 edgeDist[2];

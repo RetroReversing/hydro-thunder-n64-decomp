@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern void *allocObject(s32);
 extern s32 loadNamedModel(char *);
-extern void func_801BA1F4(void *);
+extern void updateNeonBlinkState(void *);
 
 typedef struct {
     s16 a;
@@ -37,7 +37,7 @@ typedef struct {
             parentData = *(void **)((s8 *)parent + 0x10);
             *(s32 *)((s8 *)parentData + 8) = lights->slots[0];
             *(void **)((s8 *)obj + 0x10) = lights;
-            *(void **)((s8 *)obj + 0xA8) = func_801BA1F4;
+            *(void **)((s8 *)obj + 0xA8) = updateNeonBlinkState;
         }
     }
     return 0;

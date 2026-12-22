@@ -1,5 +1,5 @@
-#include "common_local_source_657129997744.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,17 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK Amemset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_802AB188;
+extern M2C_UNK sPortRecords;
 
-void func_8020C6B0(void) {
-    M2C_UNK *var_s0;
-    s32 var_s1;
+/* Zeroes the 40-byte record for each of the four controller ports in sPortRecords. */ void func_8020C6B0(void) {
+    M2C_UNK *record;
+    s32 port;
 
-    var_s1 = 0;
-    var_s0 = &D_802AB188;
+    port = 0;
+    record = &sPortRecords;
     do {
-        Amemset(var_s0, 0, 0x28);
-        var_s1 += 1;
-        var_s0 += 10;
-    } while (var_s1 < 4);
+        Amemset(record, 0, 0x28);
+        port += 1;
+        record += 10;
+    } while (port < 4);
 }
+

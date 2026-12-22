@@ -1,5 +1,5 @@
-#include "common_local_source_657129997363.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,9 +20,10 @@ extern f32 m2c_fbits;
 
 extern void *boundsLinkOwner;
 
-f32 func_801F3454(void) {
+/* Returns the limit value from the bounds owner's linked node, or 1e9 (effectively unbounded) when no owner is set. */ f32 func_801F3454(void) {
     if (boundsLinkOwner != NULL) {
         return M2C_FIELD(M2C_FIELD(boundsLinkOwner, M2C_UNK **, 8), f32 *, 0x14);
     }
     return 1e9f;
 }
+

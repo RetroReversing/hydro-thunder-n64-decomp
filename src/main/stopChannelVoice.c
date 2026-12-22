@@ -1,5 +1,5 @@
-#include "common_local_source_657129996716.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 soundVoiceReleaseLocked(s32);
 extern s32 sChannelVoiceIds[];
 extern s32 sChannelVolumes[];
@@ -13,3 +13,4 @@ extern s32 sChannelFlags[];
         sChannelFlags[channel] = 0;
     }
 }
+

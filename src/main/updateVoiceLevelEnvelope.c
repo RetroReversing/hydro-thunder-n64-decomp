@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to updateVoiceLevelEnvelope in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80234F8C();
+s32 lookupSortedValue();
 
 /* Computes the voice's new 16.16 level from the event (scaled base plus offset, clamped to 0x7F0000), optionally remapped through a 128-entry curve table with interpolation. */ /* Computes the voice's new 16.16 level from the event (scaled base plus offset, clamped to 0x7F0000), optionally remapped through a 128-entry curve table with interpolation. */ s32 updateVoiceLevelEnvelope(void *voice, void *event) {
     u16 curveId;
@@ -28,7 +28,7 @@ s32 func_80234F8C();
     curveId = (*(u8 *)event);
     curveId |= (*(u8 *)((char *)event + 7)) << 8;
     if (curveId != 0) {
-        curveTable = func_80234F8C(curveId);
+        curveTable = lookupSortedValue(curveId);
         curveIndex = level >> 16;
         if (curveTable != 0) {
             u32 fraction = (u16)level;
@@ -45,3 +45,5 @@ s32 func_80234F8C();
     (*(u32 *)((char *)(voice) + 0x30)) = level;
     return 0;
 }
+
+

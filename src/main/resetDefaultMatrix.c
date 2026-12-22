@@ -1,28 +1,29 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern f32 identityMatrix3x3;
 
-extern f32 defaultBlockTemplate;
+/* Copies the 3x3 identity matrix (nine floats) into mtx and returns mtx. */ void *resetDefaultMatrix(void *mtx) {
+    f32 *cursor;
+    s32 srcOff;
+    u32 row;
+    f32 e0;
+    f32 e1;
+    f32 e2;
 
-void *resetDefaultMatrix(void *arg0) {
-    f32 *dst;
-    s32 off;
-    u32 i;
-    f32 a;
-    f32 b;
-    f32 c;
-
-    i = 0;
-    dst = arg0;
-    off = 0;
+    row = 0;
+    cursor = mtx;
+    srcOff = 0;
     do {
-        a = *(f32 *) ((u8 *) &defaultBlockTemplate + off);
-        b = *(f32 *) ((u8 *) &defaultBlockTemplate + off + 4);
-        c = *(f32 *) ((u8 *) &defaultBlockTemplate + off + 8);
-        off += 0xC;
-        i += 1;
-        dst[0] = a;
-        dst[1] = b;
-        dst[2] = c;
-        dst += 3;
-    } while (i < 3);
-    return arg0;
+        e0 = *(f32 *) ((u8 *) &identityMatrix3x3 + srcOff);
+        e1 = *(f32 *) ((u8 *) &identityMatrix3x3 + srcOff + 4);
+        e2 = *(f32 *) ((u8 *) &identityMatrix3x3 + srcOff + 8);
+        srcOff += 0xC;
+        row += 1;
+        cursor[0] = e0;
+        cursor[1] = e1;
+        cursor[2] = e2;
+        cursor += 3;
+    } while (row < 3);
+    return mtx;
 }
+

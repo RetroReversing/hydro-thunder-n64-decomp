@@ -1,5 +1,5 @@
-#include "common_local_source_657129997981.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,18 +21,19 @@ extern f32 m2c_fbits;
 s32 firstListNode(void *); /* matched callee */
 s32 nextListNode(M2C_UNK *, s32);                  /* extern */
 M2C_UNK releaseObjectResources(s32);                         /* extern */
-extern M2C_UNK D_802A8750;
+extern M2C_UNK gAudioObjectList;
 
-void func_80221064(void) {
-    s32 temp_a0;
-    s32 var_s0;
+/* Releases every object on the global object list at gAudioObjectList, fetching the next node before each release. */ void func_80221064(void) {
+    s32 object;
+    s32 node;
 
-    var_s0 = firstListNode(&D_802A8750);
-    if (var_s0 != 0) {
+    node = firstListNode(&gAudioObjectList);
+    if (node != 0) {
         do {
-            temp_a0 = var_s0;
-            var_s0 = nextListNode(&D_802A8750, var_s0);
-            releaseObjectResources(temp_a0);
-        } while (var_s0 != 0);
+            object = node;
+            node = nextListNode(&gAudioObjectList, node);
+            releaseObjectResources(object);
+        } while (node != 0);
     }
 }
+

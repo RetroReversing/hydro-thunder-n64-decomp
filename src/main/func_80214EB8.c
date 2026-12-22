@@ -1,5 +1,5 @@
-#include "common_local_source_657129997867.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,20 +19,21 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80215020();                            /* extern */
-extern s32 D_80282F5C;
+extern s32 gCellForceRefresh;
 extern M2C_UNK D_8028317C;
 
-void func_80214EB8(s32 arg0) {
-    s32 var_v0;
-    s32 var_v1;
+/* Sets the force-refresh flag, clears the first 0x18-byte entry of the table at D_8028317C, then runs the cell update pass. */ void func_80214EB8(s32 forceRefresh) {
+    s32 entryOffset;
+    s32 entryIndex;
 
-    var_v1 = 0;
-    var_v0 = 0;
-    D_80282F5C = arg0;
+    entryIndex = 0;
+    entryOffset = 0;
+    gCellForceRefresh = forceRefresh;
     do {
-        *((M2C_UNK *)((s8 *)&D_8028317C + var_v0)) = 0;
-        var_v1 += 1;
-        var_v0 += 0x18;
-    } while (var_v1 == 0);
+        *((M2C_UNK *)((s8 *)&D_8028317C + entryOffset)) = 0;
+        entryIndex += 1;
+        entryOffset += 0x18;
+    } while (entryIndex == 0);
     func_80215020();
 }
+

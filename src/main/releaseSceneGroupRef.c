@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { s32 data; u16 id; u16 pad; u16 ref; u16 pad2; } Entry;
 typedef struct { u16 id; u16 a; u16 b; u16 c; u16 d; u16 e; } Entry2;
 extern s32 sortedKeyCount;
@@ -32,3 +32,4 @@ s32 releaseSceneGroupRef(u16 groupId) {
     workerLockRelease();
     return 0;
 }
+

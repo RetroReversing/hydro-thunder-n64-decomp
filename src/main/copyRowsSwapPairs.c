@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* Copies rowCount rows of rowBytes each; on odd rows, every pair of 32-bit words is swapped on the way. */ void copyRowsSwapPairs(s8 *srcBase, s8 *dstBase, s32 rowBytes, s32 rowCount) {
     s32 rowIndex;
     s32 byteOffset;

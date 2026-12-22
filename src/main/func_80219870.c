@@ -1,31 +1,32 @@
-#include "common.h"
-
-void func_80219870(void *arg0, s32 *arg1, s32 arg2)
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Clears the word at +0x148 of obj, then, if copy is set, stores *src there. */ void func_80219870(void *obj, s32 *src, s32 copy)
 {
-  s32 temp_v0;
-  s32 var_v1;
-  void *var_v0;
-  var_v0 = arg0;
-  if (arg0 != NULL)
+  s32 value;
+  s32 i;
+  void *slot;
+  slot = obj;
+  if (obj != NULL)
   {
-    var_v1 = 0;
+    i = 0;
     do
     {
- do { *((s32 *) (((char *) var_v0) + 0x148)) = 0; } while (0);
-      var_v1 += 1;
-      var_v0 += 4;
+ do { *((s32 *) (((char *) slot) + 0x148)) = 0; } while (0);
+      i += 1;
+      slot += 4;
     }
-    while (var_v1 == 0);
-    if (arg2 != 0)
+    while (i == 0);
+    if (copy != 0)
     {
-      temp_v0 = *arg1;
-      *((s32 *) (((char *) arg0) + 0x148)) = temp_v0;
-      if (temp_v0 != 0)
+      value = *src;
+      *((s32 *) (((char *) obj) + 0x148)) = value;
+      if (value != 0)
       {
-        *((s32 *) (((char *) arg0) + 0x148)) = (s32) (*arg1);
-        *((s32 *) (((char *) arg0) + 0x148)) = (s32) (*arg1);
-        *((s32 *) (((char *) arg0) + 0x148)) = (s32) (*arg1);
+        *((s32 *) (((char *) obj) + 0x148)) = (s32) (*src);
+        *((s32 *) (((char *) obj) + 0x148)) = (s32) (*src);
+        *((s32 *) (((char *) obj) + 0x148)) = (s32) (*src);
       }
     }
   }
 }
+

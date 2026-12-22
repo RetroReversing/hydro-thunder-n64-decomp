@@ -1,5 +1,5 @@
-#include "common_local_source_657129996556.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern s32 gSineIndex;
 extern f32 gSineTable;
 void setRotationMatrix2DAlt(void *, s32, void *);
@@ -17,3 +17,4 @@ void func_802217C0(void *, s32);
     setRotationMatrix2DAlt((u8 *)modulator + 0x24, sineValue, sineParams);
     func_802217C0(modulator, 0);
 }
+

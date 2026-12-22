@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void initEffectObject(void *); /* matched callee */
 void loadEffectTrack(void *, s32, s32); /* matched callee */
 void copyEffectVec4(void *, void *); /* matched callee */
-void func_80221604(s32, s32); /* matched callee */
+void addObjectToList(s32, s32); /* matched callee */
 s32 setMatrixFromAngles(void *, s32, s32, s32); /* extern */
 s32 initEffectInstance(int, s32, void *, void *, void *, s32, s32, s32); /* extern */
 s32 setEffectActive(void *, s32);             /* extern */
@@ -87,7 +87,7 @@ typedef struct {
     (((Rec_func_8022A710_arg2 *) effect)->m8) = (void *) (emitter + 0x48);
     ((void (*)()) *(&D_80256CF4 + typeIndex))(param, 0, effect, 0);
     copyEffectVec4(emitter, (((Rec_func_8022A710_arg2 *) effect)->m54));
-    func_80221604((s32) emitter, 0);
+    addObjectToList((s32) emitter, 0);
     (((Rec_func_8022A710_arg3 *) emitter)->m14) = level;
     initEffectInstance(effectType, *(&D_80256CC0 + typeIndex), effect + 0xE4, (((Rec_func_8022A710_arg2 *) effect)->m54) + 0x2C, emitter, 1, 1, 3);
     settings = (((Rec_func_8022A710_arg2 *) effect)->m188);
@@ -101,3 +101,4 @@ typedef struct {
     setEffectActive(effect, 1);
     return prevValue;
 }
+

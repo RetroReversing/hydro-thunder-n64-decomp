@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003050C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioApplyVoiceConfig in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef union {
@@ -25,7 +25,7 @@ typedef struct {
 } TwineAudioControlState;
 
 void func_80241A28(u32 *);
-void func_80241A38(u32 *, s32);
+void scaleDurationByTimeScale(u32 *, s32);
 
 /* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state. */
 /* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state. A zero sample length clears the playing flag. */ s32 audioApplyVoiceConfig(TwineAudioControlState *state, TwineAudioControl *config) {
@@ -42,7 +42,7 @@ void func_80241A38(u32 *, s32);
     if ((config->resource.word >> 8) & 1) {
         func_80241A28(&sampleLength);
     } else {
-        func_80241A38(&sampleLength, (s32)state);
+        scaleDurationByTimeScale(&sampleLength, (s32)state);
     }
     if (sampleLength != 0) {
         state->length = sampleLength;

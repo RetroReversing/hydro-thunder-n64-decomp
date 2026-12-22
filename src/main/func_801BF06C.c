@@ -1,14 +1,15 @@
-#include "common_local_source_657129996665.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 releaseVoiceSlot(s32);
-s32 func_801C0E78(void);
-void func_801BF06C(void) {
-    s32 var_s0;
+s32 playbackNoopHook(void);
+/* Releases voice slots 0 to 3, then runs the playback no-op hook. */ void func_801BF06C(void) {
+    s32 voiceSlot;
 
-    var_s0 = 0;
+    voiceSlot = 0;
     do {
-        releaseVoiceSlot(var_s0);
-        var_s0 += 1;
-    } while (var_s0 < 4);
-    func_801C0E78();
+        releaseVoiceSlot(voiceSlot);
+        voiceSlot += 1;
+    } while (voiceSlot < 4);
+    playbackNoopHook();
 }
+

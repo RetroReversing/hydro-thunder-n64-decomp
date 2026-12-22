@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { s32 rom; u32 pad4; u16 size; u16 padA; } Bank9835C;
 typedef struct { u8 pad0[8]; s32 b; s32 a; u32 c; s32 d; s32 e; } Hdr9835C;
 typedef struct { s32 a; s32 b; s32 zero; s32 c; s32 d; s32 e; u8 f; } Out9835C;
@@ -34,3 +34,4 @@ s32 findKeyRecord(s16 key, Out9835C *out) {
     }
     return -1;
 }
+

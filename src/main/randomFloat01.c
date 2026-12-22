@@ -1,16 +1,17 @@
-#include "common_local_source_657129998233.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+u32 stepRandomSeed();
+extern f64 sTwoPow32;
 
-u32 func_80232A44();
-extern f64 D_80273158;
+/* Returns a float in [0, 1) from the top 20 bits of stepRandomSeed(); values with the sign bit set are corrected by 2^32 as unsigned. */ f32 randomFloat01(void) {
+    f64 value;
+    s32 bits;
 
-f32 randomFloat01(void) {
-    f64 var_ft0;
-    s32 temp_v0;
-
-    temp_v0 = (u32) func_80232A44() >> 0xC;
-    var_ft0 = (f64) temp_v0;
-    if (temp_v0 < 0) {
-        var_ft0 += D_80273158;
+    bits = (u32) stepRandomSeed() >> 0xC;
+    value = (f64) bits;
+    if (bits < 0) {
+        value += sTwoPow32;
     }
-    return (f32) var_ft0 * 0.0000009536743f;
+    return (f32) value * 0.0000009536743f;
 }
+

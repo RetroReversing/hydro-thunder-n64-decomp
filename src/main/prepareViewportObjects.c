@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK prepareObjectForViewport(s32 *, M2C_UNK, M2C_UNK);     /* extern */
-extern s32 *gViewportObjects;
+extern s32 *viewportObjects;
 
-/* Runs prepareObjectForViewport on each non-null entry of gViewportObjects (10 slots), with flag 0x2 cleared around the call and set again after. */ void prepareViewportObjects(void) {
+/* Runs prepareObjectForViewport on each non-null entry of viewportObjects (10 slots), with flag 0x2 cleared around the call and set again after. */ void prepareViewportObjects(void) {
     s32 *obj;
     u32 i;
 
     for (i = 0; i < 0xAU; i++)
     {
-        obj = *(&gViewportObjects + i);
+        obj = *(&viewportObjects + i);
         if (obj != NULL) {
             *obj &= ~2;
             prepareObjectForViewport(obj, 1, 1);
@@ -35,3 +35,4 @@ extern s32 *gViewportObjects;
         }
     }
 }
+

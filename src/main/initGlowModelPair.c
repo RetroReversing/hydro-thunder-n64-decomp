@@ -1,16 +1,16 @@
-#include "common.h"
-
-extern char D_8026824C[];
-extern char D_80268258[];
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern char gGlowModelNameRd[];
+extern char gGlowModelNameBl[];
 s32 loadNamedModel(void *);
 
-void initGlowModelPair(void *arg0, s32 arg1) {
-    u8 *obj;
-    s32 v;
+/* Loads the red and blue glow models into the effect and stores the glow type at +8. */ void initGlowModelPair(void *glowEffect, s32 glowType) {
+    u8 *effect;
+    s32 type;
 
-    obj = (u8 *)arg0;
-    v = arg1;
-    *(s32 *)(obj + 0) = loadNamedModel(D_8026824C);
-    *(s32 *)(obj + 4) = loadNamedModel(D_80268258);
-    *(s8 *)(obj + 8) = v;
+    effect = (u8 *)glowEffect;
+    type = glowType;
+    *(s32 *)(effect + 0) = loadNamedModel(gGlowModelNameRd);
+    *(s32 *)(effect + 4) = loadNamedModel(gGlowModelNameBl);
+    *(s8 *)(effect + 8) = type;
 }

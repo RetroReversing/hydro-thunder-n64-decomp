@@ -1,5 +1,5 @@
-#include "common_local_source_657129997513.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,9 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK playPrioritySound(M2C_UNK);                     /* extern */
 
-void func_802009F0(s32 *arg0, s32 arg1) {
-    *arg0 |= 1;
-    if (arg1 != 0) {
+/* Sets bit 0 in the caller's flags word and plays priority sound 0x12 when playSound is nonzero. */ void func_802009F0(s32 *flags, s32 playSound) {
+    *flags |= 1;
+    if (playSound != 0) {
         playPrioritySound(0x12);
     }
 }
+

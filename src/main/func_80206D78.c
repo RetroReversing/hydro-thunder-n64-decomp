@@ -1,14 +1,14 @@
-#include "common_local_source_657129997634.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void drawHudText(s32, s32, s8 *);
-extern s8 D_8027E420;
+extern s8 gHudTextBuffer;
 extern s8 D_8027E421;
 
-void func_80206D78(s32 arg0, s32 arg1, s8 arg2) {
-    s8 *p;
+/* Draws one character at (x, y) by storing it in the shared HUD text buffer as a one-character string and drawing that string. */ void func_80206D78(s32 x, s32 y, s8 ch) {
+    s8 *textBuf;
 
-    p = &D_8027E420;
-    *p = arg2;
+    textBuf = &gHudTextBuffer;
+    *textBuf = ch;
     D_8027E421 = 0;
-    drawHudText(arg0, arg1, p);
+    drawHudText(x, y, textBuf);
 }

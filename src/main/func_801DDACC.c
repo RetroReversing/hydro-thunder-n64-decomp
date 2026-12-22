@@ -1,18 +1,19 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern f32 spawnVehicleContactEffect(void *, s32, f32, s32, s32);
 extern s32 gContactEffectsEnabled;
 
-f32 func_801DDACC(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    f32 var_fv0;
-    s32 *temp_v0;
+/* Spawns a contact effect for the vehicle when contact effects are enabled and its effect block has flag 2 set; otherwise returns defaultValue. */ f32 func_801DDACC(void *vehicle, s32 unusedArg, f32 defaultValue, s32 paramA, s32 paramB, s32 effectKind) {
+    f32 result;
+    s32 *effectBlock;
 
-    var_fv0 = arg2;
+    result = defaultValue;
     if (gContactEffectsEnabled != 0) {
-        temp_v0 = *(s32 **) ((u8 *) arg0 + 0x34);
-        if ((temp_v0 != NULL) && (*temp_v0 & 2)) {
-            var_fv0 = spawnVehicleContactEffect(arg0, arg5, arg2, arg3, arg4);
+        effectBlock = *(s32 **) ((u8 *) vehicle + 0x34);
+        if ((effectBlock != NULL) && (*effectBlock & 2)) {
+            result = spawnVehicleContactEffect(vehicle, effectKind, defaultValue, paramA, paramB);
         }
     }
-    return var_fv0;
+    return result;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996897.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,7 +25,7 @@ extern f32 D_802795B4;
 extern s32 D_802795B8;
 extern s32 D_802795BC;
 extern s32 D_802795C8;
-extern s32 D_802795CC;
+extern s32 gEffectStateB;
 extern M2C_UNK *D_802795D4;
 extern M2C_UNK *D_802795D8;
 extern M2C_UNK alwaysActiveTrailB;
@@ -38,8 +38,9 @@ extern M2C_UNK drawVehicleTrail;
     D_802795B8 = 0;
     D_802795BC = 0;
     D_802795C8 = 0;
-    D_802795CC = 0;
+    gEffectStateB = 0;
     D_802795D8 = &drawVehicleTrail;
     D_802795B0 = 1.0f;
     D_802795B4 = 1.0f;
 }
+

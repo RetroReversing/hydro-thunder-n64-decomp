@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801F2F24(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, f32 *, 0xC) = arg4;
-    M2C_FIELD(arg0, f32 *, 0x10) = arg5;
+/* Fills a 0x14-byte record: three words at offsets 0, 4, 8, then two floats at 0xC and 0x10. */ void func_801F2F24(void *record, s32 word0, s32 word1, s32 word2, f32 float0, f32 float1) {
+    M2C_FIELD(record, s32 *, 0) = word0;
+    M2C_FIELD(record, s32 *, 4) = word1;
+    M2C_FIELD(record, s32 *, 8) = word2;
+    M2C_FIELD(record, f32 *, 0xC) = float0;
+    M2C_FIELD(record, f32 *, 0x10) = float1;
 }
+

@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 boundsLinkFlag;
 extern s32 boundsLinkOwner;
 extern s32 boundsLinkNode;
 extern s32 boundsLinkingEnabled;
 void *func_801F4DAC(void);
-void func_801F4D64(void *);
+void layoutBoundsNode(void *);
 
 typedef struct Obj {
     s32 w0;
@@ -35,7 +35,7 @@ typedef struct Obj {
                     owner->m8[4] = bounds[4];
                 }
             }
-            func_801F4D64(node);
+            layoutBoundsNode(node);
             if (boundsLinkingEnabled != 0) {
                 node->m10 = owner;
                 owner->m0C = node;
@@ -46,3 +46,4 @@ typedef struct Obj {
         }
     }
 }
+

@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 startSoundEffect(s32, s32, s32, s32, s32);
 s32 stopSoundSlotsByTag(s32);
 s32 isSoundTagActive(s32);
 s32 func_801C02DC(s32);
 s32 playVehicleCue(s32 *, s32);
 s32 spawnSoundEffect(void *, s32, f32, f32, s32, s32);
-s32 func_801C52A0(s32);
+s32 releaseSoundNode(s32);
 void advanceEngineStepCountersAlt(void *);
 extern s32 D_80256280;
 extern s32 activeMeterSlot;
@@ -73,7 +73,7 @@ void updateVehicleAudioAlt3(void *arg0)
             ((VehicleAudioState *) audio)->engineTimer = 0x5A;
             if (((VehicleAudioState *) audio)->effectSoundId != 0)
             {
-                func_801C52A0(((VehicleAudioState *) audio)->effectHandle);
+                releaseSoundNode(((VehicleAudioState *) audio)->effectHandle);
                 ((VehicleAudioState *) audio)->effectSoundId = 0;
             }
             stopSoundSlotsByTag(9);
@@ -139,7 +139,7 @@ void updateVehicleAudioAlt3(void *arg0)
         ((VehicleAudioState *) audio)->playTimer = 0;
         if (((VehicleAudioState *) audio)->effectSoundId != 0)
         {
-            func_801C52A0(((VehicleAudioState *) audio)->effectHandle);
+            releaseSoundNode(((VehicleAudioState *) audio)->effectHandle);
             ((VehicleAudioState *) audio)->effectSoundId = 0;
         }
         if (((VehicleAudioRec *) arg0)->soundRequests & 2)
@@ -164,3 +164,4 @@ void updateVehicleAudioAlt3(void *arg0)
         }
     }
 }
+

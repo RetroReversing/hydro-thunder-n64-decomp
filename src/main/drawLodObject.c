@@ -1,5 +1,5 @@
-#include "common_local_source_657129996312.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,3 +33,4 @@ M2C_UNK findLodByDistance(s32, s32 *);                  /* extern */
     findLodByDistance(M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0), s32 *, 0xC), &lodLevel);
     drawLodBaseParts(lodState + 0x18, lodLevel);
 }
+

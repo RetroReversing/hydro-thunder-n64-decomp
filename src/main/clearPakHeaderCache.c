@@ -1,5 +1,5 @@
-#include "common_local_source_657129997794.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,8 @@ M2C_UNK Amemset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 gPakHeaderValid;
 extern M2C_UNK gPakHeaderCache;
 
-void clearPakHeaderCache(void) {
+/* Zeroes the controller pak header cache and marks it valid. */ void clearPakHeaderCache(void) {
     Amemset(&gPakHeaderCache, 0, 0x20);
     gPakHeaderValid = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996696.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,23 +20,24 @@ extern f32 m2c_fbits;
 
 void slotTableLockBegin(void); /* matched callee */
 void slotTableLockEnd(void); /* matched callee */
-M2C_UNK func_801C1204();                            /* extern */
+M2C_UNK stopEveryChannelVoice();                            /* extern */
 extern s32 activeSlotCount;
 extern M2C_UNK slotTable;
 
-void resetSlotTable(void) {
-    s32 var_v1;
-    u32 var_a0;
+/* Under the slot table lock, stops every channel voice, clears the first word of all 11 slots (0x48 bytes each), and zeroes the active slot count. */ void resetSlotTable(void) {
+    s32 slotOffset;
+    u32 slotIndex;
 
     slotTableLockBegin();
-    func_801C1204();
-    var_a0 = 0;
-    var_v1 = 0;
+    stopEveryChannelVoice();
+    slotIndex = 0;
+    slotOffset = 0;
     do {
-        *((M2C_UNK *)((s8 *)&slotTable + var_v1)) = 0;
-        var_a0 += 1;
-        var_v1 += 0x48;
-    } while (var_a0 < 0xBU);
+        *((M2C_UNK *)((s8 *)&slotTable + slotOffset)) = 0;
+        slotIndex += 1;
+        slotOffset += 0x48;
+    } while (slotIndex < 0xBU);
     activeSlotCount = 0;
     slotTableLockEnd();
 }
+

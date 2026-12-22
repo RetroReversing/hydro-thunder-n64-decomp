@@ -1,7 +1,7 @@
-#include "common_local_source_657129996730.h"
-
-s32 func_801BF15C();
-s32 func_801BF1A8(s32);
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+s32 updateSlotMenuItems();
+s32 queueSlotCommand(s32);
 u32 func_801BF1E8(u32);
 s32 func_801BF1F0(s32);
 
@@ -24,10 +24,11 @@ extern s32 D_8027714C;
         func_801BF1E8((u32) slotValue);
     }
     func_801BF1E8(D_80256940[tableIndex * 4]);
-    func_801BF15C(gMenuRowFieldA[tableIndex * 4], gMenuRowFieldB[tableIndex * 4], gMenuRowFieldC[tableIndex * 4]);
-    func_801BF1A8(0x27);
+    updateSlotMenuItems(gMenuRowFieldA[tableIndex * 4], gMenuRowFieldB[tableIndex * 4], gMenuRowFieldC[tableIndex * 4]);
+    queueSlotCommand(0x27);
     gLineRecordIndex = slotId;
     gLineRecordFrames = 0;
     gLineRecordValue = 0;
     D_8027714C = -1;
 }
+

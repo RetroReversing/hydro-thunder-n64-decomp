@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in libmSplitExponent in DR.MARIO 64 (matched), with its names changed by decompdecomp */
 /* identical to libmSplitHighBits in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef union { f64 d; u32 w[2]; u8 b[8]; } U;
@@ -28,3 +28,4 @@ typedef union { f64 d; u32 w[2]; u8 b[8]; } U;
     }
     return x - split->d;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129998111.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void drawHudSprite(s32, f32, f32, f32, s32, f32);
 extern s32 hudCornerIconLeft;
 extern s32 hudCornerIconRight;

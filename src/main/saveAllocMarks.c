@@ -1,5 +1,5 @@
-#include "common_local_source_657129998060.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 getHeapMark(void);
 s32 func_801BF1F0(s32);
 s32 getPoolMark(void);

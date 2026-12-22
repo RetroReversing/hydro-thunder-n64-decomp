@@ -1,5 +1,5 @@
-#include "common_local_source_657129997224.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 emitPartEntryDl(void *, s32, s32, s32);
 
 /* Emits display list commands for every 0x20-byte entry in a part list (count at +4, entries from +0xC). */ void drawAllPartEntries(void *partList) {
@@ -20,3 +20,4 @@ s32 emitPartEntryDl(void *, s32, s32, s32);
 if (index < entryCount) goto __repair_rows;
     }
 }
+

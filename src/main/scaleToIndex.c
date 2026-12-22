@@ -1,6 +1,6 @@
-#include "common.h"
-
-f32 func_80202E5C(s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+f32 advanceRandomFloat(s32);
 extern f64 gTwoPow32;
 
 /* Scales a count by a float factor and returns it as an unsigned index, clamped to count - 1 when it reaches count. */ u32 scaleToIndex(s32 count) {
@@ -11,7 +11,7 @@ extern f64 gTwoPow32;
     s32 inRange;
     u32 index;
 
-    factor = func_80202E5C(7);
+    factor = advanceRandomFloat(7);
     value = (f64) count;
     if (count < 0) {
         value += gTwoPow32;
@@ -29,3 +29,4 @@ extern f64 gTwoPow32;
     }
     return index;
 }
+

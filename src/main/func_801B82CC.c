@@ -1,13 +1,14 @@
-#include "common_local_source_657129996545.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* Partial candidate from function #176093660356 in project #41; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-extern s32 D_8025687C;
-extern s32 D_80275348;
-extern s32 D_8027534C;
+extern s32 gSharedFlagsPtr;
+extern s32 sWheelSpinActive;
+extern s32 sWheelSpinStartIndex;
 
-void func_801B82CC(void) {
-    D_8025687C = 0;
-    D_80275348 = 0;
-    D_8027534C = 0;
+/* Clears the wheel spin flags so the next spin starts from idle. */ void func_801B82CC(void) {
+    gSharedFlagsPtr = 0;
+    sWheelSpinActive = 0;
+    sWheelSpinStartIndex = 0;
 }
+

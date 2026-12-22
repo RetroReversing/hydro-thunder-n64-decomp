@@ -1,5 +1,5 @@
-#include "common_local_source_657129997355.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -39,3 +39,4 @@ void loadRingPoint(void *out, s32 *outIndex, s32 index, RingPointParams *params)
     vec->y = vec->y + params->oy;
     *outIndex = index;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996512.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,13 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateEffectEmitter(void *, void *);              /* extern */
 
-void func_801B6048(void *arg0) {
-    void *temp_s0;
+/* Updates the emitter at obj+0x10: runs updateEffectEmitter when its flag at 0x58 is set, then advances its two u16 scroll offsets at 0x54 and 0x56 by 0x444. */ void func_801B6048(void *obj) {
+    void *emitter;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    if (M2C_FIELD(temp_s0, s32 *, 0x58) != 0) {
-        updateEffectEmitter(temp_s0, arg0);
+    emitter = M2C_FIELD(obj, M2C_UNK **, 0x10);
+    if (M2C_FIELD(emitter, s32 *, 0x58) != 0) {
+        updateEffectEmitter(emitter, obj);
     }
-    M2C_FIELD(temp_s0, u16 *, 0x54) = (u16) (M2C_FIELD(temp_s0, u16 *, 0x54) + 0x444);
-    M2C_FIELD(temp_s0, u16 *, 0x56) = (u16) (M2C_FIELD(temp_s0, u16 *, 0x56) + 0x444);
+    M2C_FIELD(emitter, u16 *, 0x54) = (u16) (M2C_FIELD(emitter, u16 *, 0x54) + 0x444);
+    M2C_FIELD(emitter, u16 *, 0x56) = (u16) (M2C_FIELD(emitter, u16 *, 0x56) + 0x444);
 }
+

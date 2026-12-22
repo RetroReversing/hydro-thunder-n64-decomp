@@ -1,5 +1,5 @@
-#include "common_local_source_657129996790.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #define FLD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 void matrixPushConcat(s32);
@@ -110,3 +110,4 @@ block_18:
     }
     matrixPop();
 }
+

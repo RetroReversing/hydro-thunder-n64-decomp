@@ -1,5 +1,5 @@
-#include "common_local_source_657129996655.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801B24A0(s32, void *, s32);            /* extern */
+M2C_UNK drawFrameParts(s32, void *, s32);            /* extern */
 
-void func_801BEC4C(void *arg0) {
-    void *temp_a1;
+/* Draw callback stored in a wave entry (at +0xAC): draws the entry's frame parts using the record at +0x10. */ void func_801BEC4C(void *entry) {
+    void *frameRecord;
 
-    temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    func_801B24A0(M2C_FIELD(arg0, s32 *, 0xC), temp_a1, M2C_FIELD(temp_a1, s32 *, 0x10));
+    frameRecord = M2C_FIELD(entry, M2C_UNK **, 0x10);
+    drawFrameParts(M2C_FIELD(entry, s32 *, 0xC), frameRecord, M2C_FIELD(frameRecord, s32 *, 0x10));
 }
+

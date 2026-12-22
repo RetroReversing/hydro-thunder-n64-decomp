@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80030B00 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009A990 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 randomU16Next();
-void func_802428C4();
+void setBankedTableByte();
 s32 audioUpdateClipSelection();
 extern u8 gClipLookupTable[];
 extern u8 gClipFallbackTable[];
@@ -115,9 +115,11 @@ inline static s32 inline_fn(u32 arg0)
   obj[0xC0] = *((u16 *) p);
   if (chk(obj, cur))
   {
-    func_802428C4(obj[0x4A], obj[0x4B], obj[0x51]);
+    setBankedTableByte(obj[0x4A], obj[0x4B], obj[0x51]);
   }
   *((s32 *) p) = 4;
   audioUpdateClipSelection(obj, p);
   return 0;
 }
+
+

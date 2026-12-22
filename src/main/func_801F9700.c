@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008B7C0 in Clayfighter SC (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,11 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801F9700(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x208) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x208) = 0;
-        M2C_FIELD(arg0, s32 *, 0x214) = 0;
-        M2C_FIELD(arg0, s32 *, 0x218) = 0;
-        M2C_FIELD(arg0, s32 *, 0x210) = 0;
+/* When the word at +0x208 is set, clears it along with the words at +0x210, +0x214 and +0x218. */ void func_801F9700(void *node) {
+    if (M2C_FIELD(node, s32 *, 0x208) != 0) {
+        M2C_FIELD(node, s32 *, 0x208) = 0;
+        M2C_FIELD(node, s32 *, 0x214) = 0;
+        M2C_FIELD(node, s32 *, 0x218) = 0;
+        M2C_FIELD(node, s32 *, 0x210) = 0;
     }
 }
+

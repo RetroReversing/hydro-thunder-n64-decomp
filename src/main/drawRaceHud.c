@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void drawHudSprite(s32 *, f32, f32, f32, s32, f32);
 void drawHudMarkers(s32, s32);
 s32 drawRacerHudEntry(void *, s32);
@@ -44,3 +44,4 @@ extern s32 *D_80289B44;
     }
     drawHudSprite(D_80289B44, *(f32 *)&D_80271C88[0], *(f32 *)&D_80271C8C, 500.0f, 0, 1.0f);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996933.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,7 +25,7 @@ extern f32 D_80279E4C;
 extern s32 D_80279E50;
 extern s32 D_80279E54;
 extern s32 D_80279E60;
-extern s32 D_80279E64;
+extern s32 gEffectStateC;
 extern M2C_UNK *D_80279E6C;
 extern M2C_UNK *D_80279E70;
 extern M2C_UNK alwaysActiveEffectNode;
@@ -38,8 +38,9 @@ extern M2C_UNK drawVehicleEffectNode;
     D_80279E50 = 0;
     D_80279E54 = 0;
     D_80279E60 = 0;
-    D_80279E64 = 0;
+    gEffectStateC = 0;
     D_80279E70 = &drawVehicleEffectNode;
     D_80279E48 = 1.0f;
     D_80279E4C = 1.0f;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80033ED0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioInitSlotPool in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct AudioSlot { struct AudioSlot *next; struct AudioSlot *prev; u8 *buf; s32 a, b; } AudioSlot;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { s32 w[11]; } Blob;
 
 extern void *findSoundEntry(s32);
@@ -64,3 +64,4 @@ extern s32 playSoundEntry(void *, s32, s32, s32, s32);
     }
     return playSoundEntry(&rec, mode, 0, 0, play);
 }
+

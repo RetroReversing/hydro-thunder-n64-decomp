@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 firstListNode(void *arg0) {
-    s32 temp_v1;
+/* Returns the first node of an intrusive list, or NULL if the list is empty. */ s32 firstListNode(void *list) {
+    s32 head;
     s32 var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+    head = M2C_FIELD(list, s32 *, 0);
     var_v0 = 0;
-    if (temp_v1 != 0) {
-        var_v0 = temp_v1 - M2C_FIELD(arg0, s32 *, 8);
+    if (head != 0) {
+        var_v0 = head - M2C_FIELD(list, s32 *, 8);
     }
     return var_v0;
 }
+

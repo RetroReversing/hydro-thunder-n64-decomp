@@ -1,5 +1,5 @@
-#include "common_local_source_657129997768.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8001F754 in TARZAN (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,8 +19,9 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK osYieldThread();                            /* extern */
 extern M2C_UNK frameDoneQueue;
 
-void func_80211E8C(void) {
+/* Waits for one frame-done message, drains any extra ones without blocking, then yields the thread. */ void func_80211E8C(void) {
     osRecvMesg(&frameDoneQueue, 0, 0);
     osRecvMesg(&frameDoneQueue, 0, 1);
     osYieldThread();
 }
+

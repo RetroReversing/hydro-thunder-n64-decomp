@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002CBE0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096A70 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -123,3 +123,4 @@ s32 computeVoiceModulation(void *voice, void *modList) {
     }
     return accum & 0xFFFF;
 }
+

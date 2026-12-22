@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseTimedEntry(void *);                      /* extern */
-extern void *sTimedEntryList;
+extern void *gTimedEntryList;
 
-/* Ticks every entry in sTimedEntryList down by one (countdown at offset 4), unlinks and releases entries whose countdown has run out. */ void updateTimedEntryList(void) {
+/* Ticks every entry in gTimedEntryList down by one (countdown at offset 4), unlinks and releases entries whose countdown has run out. */ void updateTimedEntryList(void) {
     s32 ticksLeft;
     void *entry;
     void *prevEntry;
 
 loop_1:
-    entry = sTimedEntryList;
+    entry = gTimedEntryList;
     prevEntry = NULL;
     if (entry != NULL) {
 loop_2:
@@ -37,7 +37,7 @@ loop_2:
             if (prevEntry != NULL) {
                 M2C_FIELD(prevEntry, M2C_UNK **, 0xC) = (void *) M2C_FIELD(entry, M2C_UNK **, 0xC);
             } else {
-                sTimedEntryList = M2C_FIELD(entry, M2C_UNK **, 0xC);
+                gTimedEntryList = M2C_FIELD(entry, M2C_UNK **, 0xC);
             }
             releaseTimedEntry(entry);
             goto loop_1;
@@ -49,3 +49,4 @@ loop_2:
         }
     }
 }
+

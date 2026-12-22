@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,24 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801AA748(void *arg0) {
-    u8 temp_v0;
-    u8 temp_v0_2;
-    u8 temp_v0_3;
+/* Advances three byte counters at offsets 8-0xA, each wrapping back to 0 after 24 steps. */ void func_801AA748(void *counters) {
+    u8 step0;
+    u8 step1;
+    u8 step2;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 8) + 1;
-    M2C_FIELD(arg0, u8 *, 8) = temp_v0;
-    if ((u32) (temp_v0 & 0xFF) >= 0x18U) {
-        M2C_FIELD(arg0, u8 *, 8) = 0U;
+    step0 = M2C_FIELD(counters, u8 *, 8) + 1;
+    M2C_FIELD(counters, u8 *, 8) = step0;
+    if ((u32) (step0 & 0xFF) >= 0x18U) {
+        M2C_FIELD(counters, u8 *, 8) = 0U;
     }
-    temp_v0_2 = M2C_FIELD(arg0, u8 *, 9) + 1;
-    M2C_FIELD(arg0, u8 *, 9) = temp_v0_2;
-    if ((u32) (temp_v0_2 & 0xFF) >= 0x18U) {
-        M2C_FIELD(arg0, u8 *, 9) = 0U;
+    step1 = M2C_FIELD(counters, u8 *, 9) + 1;
+    M2C_FIELD(counters, u8 *, 9) = step1;
+    if ((u32) (step1 & 0xFF) >= 0x18U) {
+        M2C_FIELD(counters, u8 *, 9) = 0U;
     }
-    temp_v0_3 = M2C_FIELD(arg0, u8 *, 0xA) + 1;
-    M2C_FIELD(arg0, u8 *, 0xA) = temp_v0_3;
-    if ((u32) (temp_v0_3 & 0xFF) >= 0x18U) {
-        M2C_FIELD(arg0, u8 *, 0xA) = 0U;
+    step2 = M2C_FIELD(counters, u8 *, 0xA) + 1;
+    M2C_FIELD(counters, u8 *, 0xA) = step2;
+    if ((u32) (step2 & 0xFF) >= 0x18U) {
+        M2C_FIELD(counters, u8 *, 0xA) = 0U;
     }
 }
+

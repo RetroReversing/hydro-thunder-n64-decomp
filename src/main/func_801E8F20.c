@@ -1,8 +1,9 @@
-#include "common_local_source_657129997172.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_8027B460;
+extern s32 sHudBlinkOverride;
 
 void func_801E8F20(void) {
-    D_8027B460 = 1;
+    sHudBlinkOverride = 1;
 }
+

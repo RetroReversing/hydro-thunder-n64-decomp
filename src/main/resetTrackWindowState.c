@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,25 +19,26 @@ extern f32 m2c_fbits;
 #endif
 
 void unloadModelBank(u32); /* matched callee */
-void func_80214CBC(s32); /* matched callee */
+void setHeapMarkValue(s32); /* matched callee */
 M2C_UNK func_801D7760();                            /* extern */
-M2C_UNK func_801DD930();                            /* extern */
+M2C_UNK clearContactEffects();                            /* extern */
 M2C_UNK func_801F0F70();                            /* extern */
-M2C_UNK func_801F3414();                            /* extern */
-M2C_UNK func_801F57E8();                            /* extern */
-M2C_UNK func_80214C8C(M2C_UNK);                     /* extern */
+M2C_UNK clearBoundsLink();                            /* extern */
+M2C_UNK releaseAllGameObjects();                            /* extern */
+M2C_UNK setHeapMarkEnabled(M2C_UNK);                     /* extern */
 M2C_UNK func_80224334(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 sTrackWindowActive;
 
 /* Resets the track-window state: calls the reset routines for the subsystems it depends on, then clears sTrackWindowActive. */ void resetTrackWindowState(void) {
-    func_801F57E8();
+    releaseAllGameObjects();
     func_801F0F70();
-    func_801DD930();
-    func_80214C8C(0);
-    func_80214CBC(0);
-    func_801F3414();
+    clearContactEffects();
+    setHeapMarkEnabled(0);
+    setHeapMarkValue(0);
+    clearBoundsLink();
     func_801D7760();
     func_80224334(0, 0, 0, 0, 0);
     unloadModelBank(4U);
     sTrackWindowActive = 0;
 }
+

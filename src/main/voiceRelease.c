@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to voiceRelease in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 audioVoiceIsActive();
-s32 func_802392B0();
+s32 deactivateAudioVoice();
 s32 releaseVoiceHandle();
 extern u8 sFreeVoiceHead;
 extern u8 D_802BADB4;
@@ -38,7 +38,7 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
 
     if (arg0 != -1) {
         if (audioVoiceIsActive() & 0xFF) {
-            func_802392B0(arg0);
+            deactivateAudioVoice(arg0);
         }
         doubled = arg0 * 2;
         voiceOffset = (((doubled + arg0) * 4) + arg0) << 5;
@@ -71,3 +71,4 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
         *(D_802C1931 + (arg0 * 0x1A0)) = 0;
     }
 }
+

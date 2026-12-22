@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,20 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80201BA0(s32);                             /* extern */
-s32 func_8022FC10(s32, M2C_UNK, s32, s32);          /* extern */
+s32 setRomReadOffset(s32);                             /* extern */
+s32 loadRomArray(s32, M2C_UNK, s32, s32);          /* extern */
 extern s32 gRomHandle;
 
-/* Copies size bytes from the ROM into dst (a zero size succeeds at once); when index is non-negative the entry is first selected through func_80201BA0. Returns 1 on success. */ s32 loadRomBlock(s32 dst, s32 size, s32 index) {
+/* Copies size bytes from the ROM into dst (a zero size succeeds at once); when index is non-negative the entry is first selected through setRomReadOffset. Returns 1 on success. */ s32 loadRomBlock(s32 dst, s32 size, s32 index) {
     if (size == 0) {
         return 1;
     }
     if (index < 0) {
         goto block_7;
     }
-    if (func_80201BA0(index) == 0) {
+    if (setRomReadOffset(index) == 0) {
         return 0;
     }
 block_7:
-    return func_8022FC10(dst, 1, size, gRomHandle) == size;
+    return loadRomArray(dst, 1, size, gRomHandle) == size;
 }
+

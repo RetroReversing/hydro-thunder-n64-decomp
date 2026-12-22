@@ -1,5 +1,5 @@
-#include "common_local_source_657129997947.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,18 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80208BEC();                            /* extern */
-M2C_UNK func_80214C4C();                            /* extern */
-M2C_UNK func_802198F4();                            /* extern */
+M2C_UNK resetCellLinkPool();                            /* extern */
+M2C_UNK releaseCellTableAndHeap();                            /* extern */
+M2C_UNK releaseAllCells();                            /* extern */
 M2C_UNK resetAuxState();                            /* extern */
-M2C_UNK func_80221064();                            /* extern */
-extern s32 D_802BA530;
+M2C_UNK releaseObjectList();                            /* extern */
+extern s32 sAudioConfig;
 
-void func_8021E4E4(void) {
-    func_80214C4C();
-    func_802198F4();
-    func_80221064();
-    func_80208BEC();
+/* Tears down audio state in order (cells, object list, link pool, aux state), then clears sAudioConfig. */ void func_8021E4E4(void) {
+    releaseCellTableAndHeap();
+    releaseAllCells();
+    releaseObjectList();
+    resetCellLinkPool();
     resetAuxState();
-    D_802BA530 = 0;
+    sAudioConfig = 0;
 }
+

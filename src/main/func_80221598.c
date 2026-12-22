@@ -1,5 +1,5 @@
-#include "common_local_source_657129997986.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,9 +21,10 @@ extern f32 m2c_fbits;
 void copyEffectVec4(void *, void *); /* matched callee */
 M2C_UNK initEffectEmitter();                            /* extern */
 
-void *func_80221598(void *arg0, void *arg1) {
+/* Resets the effect emitter, stores the source pointer at offset 0xC, copies the source vec4 into the emitter, and returns the emitter. */ void *func_80221598(void *emitter, void *source) {
     initEffectEmitter();
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = arg1;
-    copyEffectVec4(arg0, arg1);
-    return arg0;
+    M2C_FIELD(emitter, M2C_UNK **, 0xC) = source;
+    copyEffectVec4(emitter, source);
+    return emitter;
 }
+

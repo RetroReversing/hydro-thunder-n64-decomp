@@ -1,21 +1,21 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern f32 gEffectSlotDefault;
+extern u8 effectSlotTable[];
+extern u8 gEffectSlotIndex[];
+extern f32 gEffectRecordValue[];
 
-extern f32 D_802B084C;
-extern u8 D_802BA5B8[];
-extern u8 D_802C4CE3[];
-extern f32 D_802C4D78[];
+/* Fills in an effect slot's base values from the effect record at effectIndex and the default value. */ void func_801B083C(s32 effectIndex) {
+    s32 recordOffset;
+    f32 recordValue;
+    f32 defaultValue;
+    u8 *slot;
 
-void func_801B083C(s32 arg0) {
-    s32 temp_v0;
-    f32 temp_fv0;
-    f32 temp_f2;
-    u8 *temp_v1;
-
-    temp_v0 = arg0 * 0x330;
-    temp_fv0 = *(f32 *)((u8 *)D_802C4D78 + temp_v0);
-    temp_f2 = D_802B084C;
-    temp_v1 = D_802BA5B8 + D_802C4CE3[temp_v0] * 0x1C;
-    *(f32 *)(temp_v1 + 0x0) = temp_fv0;
-    *(f32 *)(temp_v1 + 0x18) = temp_fv0;
-    *(f32 *)(temp_v1 + 0x10) = temp_f2;
+    recordOffset = effectIndex * 0x330;
+    recordValue = *(f32 *)((u8 *)gEffectRecordValue + recordOffset);
+    defaultValue = gEffectSlotDefault;
+    slot = effectSlotTable + gEffectSlotIndex[recordOffset] * 0x1C;
+    *(f32 *)(slot + 0x0) = recordValue;
+    *(f32 *)(slot + 0x18) = recordValue;
+    *(f32 *)(slot + 0x10) = defaultValue;
 }

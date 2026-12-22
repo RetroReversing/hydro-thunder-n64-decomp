@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { u32 time; s32 value; } Ev;
 typedef struct {
     u8 pad[0x118];

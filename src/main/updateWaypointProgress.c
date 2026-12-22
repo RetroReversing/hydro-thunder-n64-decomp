@@ -1,5 +1,5 @@
-#include "common_local_source_657129996499.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void *vec3Add(void *, void *);
 f32 *vec3ScaleAxes(f32 *, f32, f32, f32);
 

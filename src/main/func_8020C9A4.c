@@ -1,18 +1,19 @@
-#include "common_local_source_657129997748.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern void stopPakMotor(s32);
-extern u8 D_802AB188[];
+extern u8 sPortRecords[];
 extern s32 D_802AB190;
 
-void func_8020C9A4(s32 arg0) {
-    s32 t;
-    void *p;
+/* Stops the motor on a rumble pak slot and clears that slot's 40-byte state record. */ void func_8020C9A4(s32 slot) {
+    s32 slotOffset;
+    void *slotState;
 
-    stopPakMotor(arg0 & 0xFF);
-    t = arg0 * 0x28;
-    p = (u8 *)D_802AB188 + t;
-    ((s32 *)p)[9] = 0;
-    ((s32 *)p)[1] = 0;
-    ((s32 *)p)[0] = 0;
-    *(s32 *)((u8 *)&D_802AB190 + t) = 0;
+    stopPakMotor(slot & 0xFF);
+    slotOffset = slot * 0x28;
+    slotState = (u8 *)sPortRecords + slotOffset;
+    ((s32 *)slotState)[9] = 0;
+    ((s32 *)slotState)[1] = 0;
+    ((s32 *)slotState)[0] = 0;
+    *(s32 *)((u8 *)&D_802AB190 + slotOffset) = 0;
 }
+

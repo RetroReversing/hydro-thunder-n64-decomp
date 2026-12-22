@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK func_801B8E70;
+extern M2C_UNK drawObjectPartList;
 
 s32 func_801B8254(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0xAC) = &func_801B8E70;
+    M2C_FIELD(arg0, M2C_UNK **, 0xAC) = &drawObjectPartList;
     return 0;
 }
+

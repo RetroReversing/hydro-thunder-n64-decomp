@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 soundResolveHandle(u32);
 extern s32 voiceStoreParam(s32, s32, u8, s32);
 extern s32 gVoicePrevTable, gVoicePoolFlags, gVoicePoolHandles;

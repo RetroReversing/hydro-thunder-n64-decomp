@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80214320();
+s32 zeroVec3();
 s32 initIdentityTransform();
 extern s32 sLocalVehicle;
 extern s32 D_8027AFE4;
@@ -31,10 +31,11 @@ extern s32 effectTrackMode;
     trailTail = 0;
     trailHead = 0;
     initIdentityTransform(gCamera);
-    func_80214320(gCamera + 0x6C);
+    zeroVec3(gCamera + 0x6C);
     D_8027B080 = 0;
     D_8027B084 = 0;
     D_8027B088 = 0;
     D_8027B08C = 1;
     return 1;
 }
+

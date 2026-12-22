@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801DFE8C(M2C_UNK);                     /* extern */
-M2C_UNK func_801DFEC0(M2C_UNK);                     /* extern */
+M2C_UNK loadViewportSaveSlot(M2C_UNK);                     /* extern */
+M2C_UNK saveViewportSlot(M2C_UNK);                     /* extern */
 M2C_UNK func_801E0920();                            /* extern */
 M2C_UNK func_80203A10(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK applyViewportTrackMode(M2C_UNK);                     /* extern */
@@ -27,12 +27,13 @@ extern s32 gCycleDisabled;
 extern s32 gViewportCount;
 
 /* Runs one viewport frame: wraps the draw pass for slot 0, updates the camera first unless cycling is disabled, and counts the frame. */ void runViewportFrame(void) {
-    func_801DFE8C(0);
+    loadViewportSaveSlot(0);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(0);
         func_801E0920();
     }
     func_80203A10(0, 0, 0, 0);
     gViewportCount += 1;
-    func_801DFEC0(0);
+    saveViewportSlot(0);
 }
+

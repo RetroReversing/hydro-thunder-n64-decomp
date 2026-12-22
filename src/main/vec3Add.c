@@ -1,13 +1,13 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } Vec3f;
 
-Vec3f *vec3Add(Vec3f *arg0, Vec3f *arg1) {
-    f32 x = arg0->x + arg1->x;
-    f32 y = arg0->y + arg1->y;
-    f32 z = arg0->z + arg1->z;
-    arg0->x = x;
-    arg0->y = y;
-    arg0->z = z;
-    return arg0;
+/* Adds src to dst in place and returns dst. */ Vec3f *vec3Add(Vec3f *dst, Vec3f *src) {
+    f32 x = dst->x + src->x;
+    f32 y = dst->y + src->y;
+    f32 z = dst->z + src->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+    return dst;
 }

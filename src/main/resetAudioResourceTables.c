@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002E7B4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098644 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
@@ -43,3 +43,4 @@ extern s32 workerEntryCount;
     } while (bucketOffset < 0x800);
     func_802394D0();
 }
+

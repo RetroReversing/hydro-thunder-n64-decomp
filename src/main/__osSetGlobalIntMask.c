@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osSetGlobalIntMask in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010C5F0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005E4F0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -31,12 +31,13 @@ typedef s32 M2C_UNK32;
 
 s32 disableInterrupts();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern s32 D_80267000;
+extern s32 __osGlobalIntMask;
 
-void __osSetGlobalIntMask(s32 arg0) {
-    s32 temp_v0;
+/* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void __osSetGlobalIntMask(s32 mask) {
+    s32 prevIntState;
 
-    temp_v0 = disableInterrupts();
-    D_80267000 |= arg0;
-    __osRestoreInt(temp_v0);
+    prevIntState = disableInterrupts();
+    __osGlobalIntMask |= mask;
+    __osRestoreInt(prevIntState);
 }
+

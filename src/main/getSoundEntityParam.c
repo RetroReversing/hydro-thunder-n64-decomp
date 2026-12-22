@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002909C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009092C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80090FB8 in TWINE (matched), with its names changed by decompdecomp */
@@ -33,10 +33,10 @@ static inline s32 find_snd(s32 id) {
     return -1;
 }
 
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
 /* Returns the 16-bit param at offset 0xFC6 of the first non-busy sound entity whose id matches soundId, or 0 when audio sequencing is off or no entity matches. */ /* Returns the 16-bit param at offset 0xFC6 of the active sound entity matching soundId, or 0 when audio sequencing is off or no entity matches. */ s32 getSoundEntityParam(s32 soundId) {
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         soundId = find_snd(soundId);
         if (soundId != -1) {
             if (soundId >= 0) {
@@ -46,3 +46,4 @@ extern u8 audioSeqEnabled;
     }
     return 0;
 }
+

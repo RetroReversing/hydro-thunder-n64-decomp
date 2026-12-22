@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 osPiStartDma(u8 *, s32, s32, s32, s32, s32, s32);
 s32 osRecvMesg(void *, void *, s32);
 void osYieldThread(void);
@@ -81,3 +81,4 @@ extern char D_802CA818[];
         osYieldThread();
     } while (remaining != 0);
 }
+

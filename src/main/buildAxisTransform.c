@@ -1,17 +1,17 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003AB84 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to buildAxisTransform in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 workerLockAcquire(void);
 s32 workerLockRelease(void);
 void vec3CrossProduct(void *, void *, void *);
 s32 invertAffineTransform(void *, f32 *);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 typedef struct { s32 x,y,z; } Vec3s;
 /* Stores three points and a negated offset into transform, derives the inverse 3x4 affine matrix and scale; returns 0 if the worker is inactive. */ /* Stores three points and a negated offset into transform, derives the inverse 3x4 affine matrix and scale; returns 0 if the worker is inactive. */ s32 buildAxisTransform(void *transform, Vec3s *pointA, Vec3s *pointB, Vec3s *pointC, f32 *negOffset, u8 scaleByte) {
     s32 built;
     f32 basis[12];
-    if (!audioSeqEnabled) {
+    if (!gAudioSeqEnabled) {
         built = 0;
     } else {
         workerLockAcquire();

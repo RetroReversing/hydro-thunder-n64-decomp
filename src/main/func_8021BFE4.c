@@ -1,25 +1,26 @@
-#include "common_local_source_657129997925.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern u8 *gNodeList;
 extern u32 gNodeCount;
 
-s32 func_8021BFE4(s32 arg0) {
+/* Counts the gNodeList entries (0x58 bytes each) whose group field at +0x44 equals group. */ s32 func_8021BFE4(s32 group) {
     volatile s32 pad[2];
-    u8 *p;
-    u32 n;
-    u32 i;
-    s32 count;
+    u8 *node;
+    u32 nodeCount;
+    u32 index;
+    s32 matches;
 
-    p = gNodeList;
-    n = gNodeCount;
-    i = 0;
-    count = 0;
-    if (n != 0) {
+    node = gNodeList;
+    nodeCount = gNodeCount;
+    index = 0;
+    matches = 0;
+    if (nodeCount != 0) {
         do {
-            count += (arg0 == *(s32 *)(p + 0x44));
-            p += 0x58;
-            i++;
-        } while (i < n);
+            matches += (group == *(s32 *)(node + 0x44));
+            node += 0x58;
+            index++;
+        } while (index < nodeCount);
     }
-    return count;
+    return matches;
 }
+

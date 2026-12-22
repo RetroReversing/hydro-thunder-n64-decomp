@@ -1,5 +1,5 @@
-#include "common_local_source_657129997180.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 firstListNode(void *); /* matched callee */
-s32 func_801E94F0(void *, s32); /* matched callee */
-void nextListNode(void *arg0, s32 arg1) {
-    if (arg1 == 0) {
-        firstListNode(arg0);
+s32 linkToListNode(void *, s32); /* matched callee */
+/* Returns the node after node in an intrusive list, or the first node when node is NULL. Returns NULL at the end. */ void nextListNode(void *list, s32 node) {
+    if (node == 0) {
+        firstListNode(list);
         return;
     }
-    func_801E94F0(arg0, *(s32 *)(arg1 + M2C_FIELD(arg0, s32 *, 8)));
+    linkToListNode(list, *(s32 *)(node + M2C_FIELD(list, s32 *, 8)));
 }
+

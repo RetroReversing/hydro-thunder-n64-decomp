@@ -1,5 +1,5 @@
-#include "common_local_source_657129996886.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,9 +29,9 @@ extern s32 D_8027945C;
 extern M2C_UNK *gPointOverlayReadyFn;
 extern M2C_UNK *gPointOverlayDrawFn;
 extern M2C_UNK pointOverlayAlwaysReady;
-extern M2C_UNK func_801D24E0;
+extern M2C_UNK drawPointOverlay;
 
-/* Resets the point overlay state: sets the two counters and scales to their defaults and installs the ready check (pointOverlayAlwaysReady) and the draw callback (func_801D24E0). */ void initPointOverlayState(void) {
+/* Resets the point overlay state: sets the two counters and scales to their defaults and installs the ready check (pointOverlayAlwaysReady) and the draw callback (drawPointOverlay). */ void initPointOverlayState(void) {
     D_80279420 = 1;
     D_80279424 = 3;
     gPointOverlayReadyFn = &pointOverlayAlwaysReady;
@@ -39,7 +39,8 @@ extern M2C_UNK func_801D24E0;
     D_8027944C = 0;
     D_80279458 = 0;
     D_8027945C = 0;
-    gPointOverlayDrawFn = &func_801D24E0;
+    gPointOverlayDrawFn = &drawPointOverlay;
     D_80279440 = 1.0f;
     D_80279444 = 1.0f;
 }
+

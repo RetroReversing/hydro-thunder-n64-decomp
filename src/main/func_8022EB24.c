@@ -1,5 +1,5 @@
-#include "common_local_source_657129998153.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,8 @@ extern f32 m2c_fbits;
 M2C_UNK setGameMode(M2C_UNK);                     /* extern */
 M2C_UNK resetLoadState();                            /* extern */
 
-void func_8022EB24(void) {
+/* Resets load state, then switches the game to mode 4 (intro sequence). */ void func_8022EB24(void) {
     resetLoadState();
     setGameMode(4);
 }
+

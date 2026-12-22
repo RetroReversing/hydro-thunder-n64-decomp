@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800252FC in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801B1B78(s32);                         /* extern */
+M2C_UNK drawObjectParts(s32);                         /* extern */
 
-void func_801B207C(void *arg0) {
-    func_801B1B78(M2C_FIELD(arg0, s32 *, 16));
+/* Draws the parts list stored at offset 0x10 of object. */ void func_801B207C(void *object) {
+    drawObjectParts(M2C_FIELD(object, s32 *, 16));
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997452.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -55,3 +55,4 @@ typedef struct {
     vec3Add((((Rec_func_801FC3CC_D_8027E1E0 *) pairRecA)->m1C), (((Rec_func_801FC3CC_D_8027E1E0 *) pairRecA)->m2C));
     vec3Add((((Rec_func_801FC3CC_D_8027E1E4 *) pairRecB)->m1C), (((Rec_func_801FC3CC_D_8027E1E4 *) pairRecB)->m2C));
 }
+

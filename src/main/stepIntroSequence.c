@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 sNextModeIndex;
 extern s32 sNextModeSlot;
 extern s32 gIntroPhase;
@@ -14,7 +14,7 @@ extern s32 sActiveSlotId;
 extern s32 D_8027E3A8;
 extern s32 D_802AB024;
 extern s32 D_802BA2D4;
-void func_80207518(s32, s32);
+void updateSlotElapsed(s32, s32);
 void startSoundEffect(s32, s32, s32, s32, s32);
 void func_802021C0(s32);
 void func_80202C0C(void);
@@ -34,7 +34,7 @@ void func_80205A24(void);
         D_802BA2D4 = sNextModeIndex;
         D_802AB024 = sNextModeSlot;
         startSoundEffect(0x17E, 0xFF, 0, 5, 0x6E);
-        func_80207518(sActiveSlotId, 0);
+        updateSlotElapsed(sActiveSlotId, 0);
         gIntroPhase += 1;
         resetRoundSystems();
         gIntroSubstate = 0;
@@ -50,3 +50,4 @@ void func_80205A24(void);
         D_8025F5B0 = 1;
     }
 }
+

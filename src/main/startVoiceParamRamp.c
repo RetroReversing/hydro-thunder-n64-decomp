@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to startVoiceParamRamp in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct 
 {
@@ -21,9 +21,9 @@ typedef struct
   u8 b7;
 } NoteA804;
 void func_80241A28(s32 *, NoteA804 *);
-void func_80241A38(s32 *, VoiceA804 *);
+void scaleDurationByTimeScale(s32 *, VoiceA804 *);
 s32 func_80241A98(s32);
-u8 *func_80234F8C(s32);
+u8 *lookupSortedValue(s32);
 /* Starts a linear ramp of a voice parameter from startValue to a target computed from the note (optionally mapped through a 127-entry curve), with a per-tick step over the note's duration. */ /* Starts a linear ramp of a voice parameter from startValue to a target computed from the note (optionally mapped through a 127-entry curve), with a per-tick step over the note's duration. */ s32 startVoiceParamRamp(VoiceA804 *voice, NoteA804 *note, s32 startValue)
 {
   s32 ticks;
@@ -43,7 +43,7 @@ u8 *func_80234F8C(s32);
   }
   else
   {
-    func_80241A38(&voice->fB4, voice);
+    scaleDurationByTimeScale(&voice->fB4, voice);
   }
   ticks = func_80241A98(voice->fB4);
   if (ticks == 0)
@@ -73,7 +73,7 @@ u8 *func_80234F8C(s32);
   }
   if (curveId != 0)
   {
-    curve = func_80234F8C(curveId);
+    curve = lookupSortedValue(curveId);
     if (curve != NULL)
     {
       index = scaledTarget >> 16;
@@ -99,3 +99,6 @@ u8 *func_80234F8C(s32);
   voice->f84 = ((s32) (scaledTarget - startValue)) / ticks;
   return 0;
 }
+
+
+

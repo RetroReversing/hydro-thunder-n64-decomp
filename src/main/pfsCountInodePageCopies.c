@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to pfsCountInodePageCopies in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodePageCopies in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodePageCopies in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -104,3 +104,4 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return copies;
 }
+

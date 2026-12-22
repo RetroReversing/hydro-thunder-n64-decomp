@@ -1,5 +1,5 @@
-#include "common_local_source_657129997249.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80214320(s32);                         /* extern */
+M2C_UNK zeroVec3(s32);                         /* extern */
 
-void func_801ED408(s32 arg0) {
-    func_80214320(arg0 + 0x88);
-    func_80214320(arg0 + 0x94);
-    func_80214320(arg0 + 0xA0);
+/* Zeroes the three vec3 fields at obj+0x88, +0x94 and +0xA0. */ void func_801ED408(s32 obj) {
+    zeroVec3(obj + 0x88);
+    zeroVec3(obj + 0x94);
+    zeroVec3(obj + 0xA0);
 }
+

@@ -1,25 +1,25 @@
-#include "common_local_source_657129996467.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern s32 D_80275018;
 extern s32 D_8027501C;
 extern s32 D_80275024;
 extern s32 gObjectFlagPtrs;
 extern s32 D_802752F0;
 
+/* Clears the global object state words and the 64-entry object flag table, then clears D_802752F0. */
 void func_801B2F00(void) {
-    char *var_v1;
-    u32 var_a0;
+    char *flagSlot;
+    u32 index;
 
-    var_a0 = 0;
-    var_v1 = &gObjectFlagPtrs;
+    index = 0;
+    flagSlot = (char *) &gObjectFlagPtrs;
     D_80275018 = 0;
     D_8027501C = 0;
     D_80275024 = 0;
     do {
-        *(s32 *)var_v1 = 0;
-        var_a0 += 1;
-        var_v1 += 4;
-    } while (var_a0 < 0x40U);
+        *(s32 *)flagSlot = 0;
+        index += 1;
+        flagSlot += 4;
+    } while (index < 0x40U);
     D_802752F0 = 0;
 }

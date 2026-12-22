@@ -1,5 +1,5 @@
-#include "common_local_source_657129996460.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern f32 safeSqrt(f32);
 extern f32 D_80274F40;
 extern f32 D_80274F44;

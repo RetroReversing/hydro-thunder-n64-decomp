@@ -1,5 +1,5 @@
-#include "common_local_source_657129997657.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 strcasecmp(u32, s32);
 extern u8 sNamedEntryTable[];
 extern u32 sNamedEntryTableEnd;

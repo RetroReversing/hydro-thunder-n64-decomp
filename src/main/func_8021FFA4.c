@@ -1,5 +1,5 @@
-#include "common_local_source_657129997968.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK appendToPool(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_80288660;
+extern M2C_UNK gHullObjectList;
 
-void func_8021FFA4(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), M2C_UNK **, 0x18) = arg0;
-        appendToPool(&D_80288660, arg0);
+/* Adds a hull object to gHullObjectList and stores it in its owner's back pointer (field 0x18 of the owner at +8); does nothing for NULL. */ void func_8021FFA4(void *obj) {
+    if (obj != NULL) {
+        M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 8), M2C_UNK **, 0x18) = obj;
+        appendToPool(&gHullObjectList, obj);
     }
 }
+

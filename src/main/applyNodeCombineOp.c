@@ -1,15 +1,16 @@
-#include "common_local_source_657129998207.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern u8 sNodeCombineTable[];
 
-extern u8 D_80264E00[];
-
-s32 applyNodeCombineOp(s32 arg0, void *arg1, void *arg2) {
+/* Looks up the combine handler for the pair of node types (offset 0x68 of each node) in sNodeCombineTable, calls it on value, and returns value. */ s32 applyNodeCombineOp(s32 value, void *nodeA, void *nodeB) {
     s32 (*fn)(s32);
-    u8 *base;
+    u8 *table;
     u8 *row;
 
-    base = D_80264E00;
-    row = base + *(s32 *)((u8 *)arg1 + 0x68) * 0x10;
-    fn = *(s32 (**)(s32))(row + *(s32 *)((u8 *)arg2 + 0x68) * 4);
-    fn(arg0);
-    return arg0;
+    table = sNodeCombineTable;
+    row = table + *(s32 *)((u8 *)nodeA + 0x68) * 0x10;
+    fn = *(s32 (**)(s32))(row + *(s32 *)((u8 *)nodeB + 0x68) * 4);
+    fn(value);
+    return value;
 }
+

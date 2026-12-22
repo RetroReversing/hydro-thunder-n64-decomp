@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct {
     s32 id;            /* 0x000 */
     u8 pad4[0x10C];
@@ -37,7 +37,7 @@ static inline s32 findEntitySoundSlot(s32 id) {
 
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 
 static inline void stopEntitySoundSlot(s32 soundRef) {
     soundRef = findEntitySoundSlot(soundRef);
@@ -52,7 +52,7 @@ static inline void stopEntitySoundSlot(s32 soundRef) {
 
 /* Stops the entity sound with this id, under the worker lock, when audio sequencing is enabled. */
 void stopEntitySound(s32 soundId) {
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         workerLockAcquire();
         stopEntitySoundSlot(soundId);
         workerLockRelease();

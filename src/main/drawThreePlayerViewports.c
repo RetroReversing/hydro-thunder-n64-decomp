@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801DFE8C();     /* extern */
-M2C_UNK func_801DFEC0(M2C_UNK);                     /* extern */
+M2C_UNK loadViewportSaveSlot();     /* extern */
+M2C_UNK saveViewportSlot(M2C_UNK);                     /* extern */
 M2C_UNK func_801E0920();                            /* extern */
 M2C_UNK func_80203A10(M2C_UNK, M2C_UNK, s32, s32);  /* extern */
 M2C_UNK applyViewportTrackMode(M2C_UNK);                     /* extern */
@@ -58,7 +58,7 @@ void drawThreePlayerViewports(void) {
     void *gfxCmd2;
     void *gfxCmd3;
 
-    func_801DFE8C(0);
+    loadViewportSaveSlot(0);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(0);
         func_801E0920();
@@ -70,7 +70,7 @@ void drawThreePlayerViewports(void) {
     emitSetScissor(&gGfxCursor, 0xC, 0xC, (s32) gScreenWidth / 2, (s32) gScreenHeight / 2);
     func_80203A10(0, 1, 0, 0);
     gViewportCount += 1;
-    func_801DFEC0(0);
+    saveViewportSlot(0);
     gfxCmd = gGfxCursor;
     dlPrevHead = gSubDlHead;
     dlNext = gSubDlCursor + 8;
@@ -81,7 +81,7 @@ void drawThreePlayerViewports(void) {
     (((GfxCmd *) gfxCmd)->w0) = 0xDE000000;
     (((GfxCmd *) gfxCmd)->w1) = dlPrevHead;
     gSubDlHead = dlNext;
-    func_801DFE8C(1, dlNext);
+    loadViewportSaveSlot(1, dlNext);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(1);
         func_801E0920();
@@ -93,7 +93,7 @@ void drawThreePlayerViewports(void) {
     emitSetScissor(&gGfxCursor, (s32) gScreenWidth / 2, 0xC, gScreenWidth - 0xC, (s32) gScreenHeight / 2);
     func_80203A10(1, 1, (s32) (gScreenWidth + ((u32) gScreenWidth >> 0x1F)) >> 1, 0);
     gViewportCount += 1;
-    func_801DFEC0(1);
+    saveViewportSlot(1);
     gfxCmd2 = gGfxCursor;
     dlPrevHead2 = gSubDlHead;
     dlNext2 = gSubDlCursor + 8;
@@ -104,7 +104,7 @@ void drawThreePlayerViewports(void) {
     (((GfxCmd *) gfxCmd2)->w0) = 0xDE000000;
     (((GfxCmd *) gfxCmd2)->w1) = dlPrevHead2;
     gSubDlHead = dlNext2;
-    func_801DFE8C(2, dlNext2);
+    loadViewportSaveSlot(2, dlNext2);
     if (gCycleDisabled == 0) {
         applyViewportTrackMode(2);
         func_801E0920();
@@ -116,5 +116,5 @@ void drawThreePlayerViewports(void) {
     emitSetScissor(&gGfxCursor, 0xC, (s32) gScreenHeight / 2, (s32) gScreenWidth / 2, gScreenHeight - 0xC);
     func_80203A10(2, 0, 0, (s32) (gScreenHeight + ((u32) gScreenHeight >> 0x1F)) >> 1);
     gViewportCount += 1;
-    func_801DFEC0(2);
+    saveViewportSlot(2);
 }

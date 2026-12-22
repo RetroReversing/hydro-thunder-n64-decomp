@@ -1,6 +1,6 @@
-#include "common.h"
-
-extern u32 activeEffectSlotCount;
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern u32 gActiveEffectSlotCount;
 extern void *activeEffectSlots[];
 extern char effectSlots[];
 extern char D_802C4CE0[];
@@ -17,7 +17,7 @@ s32 func_801AFE48();
     u32 i;
 
     
-    for (i = 0; i < activeEffectSlotCount; i += 1) {
+    for (i = 0; i < gActiveEffectSlotCount; i += 1) {
 
             slotIndex = *(u16 *)((u8 *)activeEffectSlots[i] + 4);
             slotOffset = slotIndex * 0x330;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800DF120 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801095B0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062C60 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -36,8 +36,9 @@ extern s32 __osPiAccessQueueEnabled;
 extern M2C_UNK D_802A4C60;
 extern M2C_UNK __osPiAccessQueue;
 
-void func_80247760(void) {
+/* Enables PI access queueing and sets up the __osPiAccessQueue message queue with a one-slot buffer, seeding it with one message. */ void func_80247760(void) {
     __osPiAccessQueueEnabled = 1;
     osCreateMesgQueue(&__osPiAccessQueue, &D_802A4C60, 1);
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }
+

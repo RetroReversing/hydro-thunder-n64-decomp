@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801E01D0(void *arg0) {
+/* Returns 1 when the latch flag at +0x28 is set (latchVec2Once has run), otherwise 0. */ s32 func_801E01D0(void *obj) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (M2C_FIELD(arg0, f32 *, 0x28) != 0.0f) {
+    if (M2C_FIELD(obj, f32 *, 0x28) != 0.0f) {
         var_v0 = 1;
     }
     return var_v0;
 }
+

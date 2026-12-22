@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in libmExp in TWINE (matched), with its names changed by decompdecomp */
 extern f64 D_80273968, D_80273970, D_80273978;
 extern f64 D_80273980, D_80273988, D_80273990;
@@ -39,3 +39,4 @@ zero:
     *highWord = (*highWord & 0x800FFFFF) | (exponent << 20);
     return result.d;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129996900.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 void matrixPushConcat(s32);
 void setNodeRotationFromMatrix(void *);
 s32 drawPartList(void *, s32, s32);
@@ -13,7 +13,7 @@ extern void *D_802794CC;
 extern void *D_802794D0;
 extern void *D_802794D4;
 extern s32 D_802794D8;
-extern s32 D_80279520;
+extern s32 sStartNode;
 /* Draws a vehicle's trail layers: pushes the body transform on the matrix stack, queues each
  * active layer's batch, then pops the matrices again. */
 void drawVehicleTrail(void *obj) {
@@ -46,14 +46,14 @@ void drawVehicleTrail(void *obj) {
         }
         if (*(u8 *)((u8 *)effect + 0xA2) < 7U) {
             matrixPushConcat((s32) ((u8 *)effect + 0xAC));
-            matrixPushConcat((s32) &D_80279520);
+            matrixPushConcat((s32) &sStartNode);
             setNodeRotationFromMatrix(rotMtx);
             matrixPushConcat((s32) rotMtx);
             drawPartList(D_802794C8, 0xF, 1);
             popCount = 3;
         } else {
             matrixPushConcat((s32) ((u8 *)effect + 0xAC));
-            matrixPushConcat((s32) &D_80279520);
+            matrixPushConcat((s32) &sStartNode);
             func_80232A68();
             drawPartList(D_802794D0, 0xF, 1);
             if (*(s16 *)((u8 *)body + 0x58) == 0) {

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 storeMidiControllerValue(s32, u8, u8, s32);
 inline static int inline_fn(s32 arg0, int arg1)
 {

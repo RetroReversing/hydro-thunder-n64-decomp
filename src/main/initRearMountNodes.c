@@ -1,5 +1,5 @@
-#include "common_local_source_657129996779.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -46,3 +46,4 @@ extern M2C_UNK gRearMountOuterR;
     applyNodeCombineOp(&gRearMountOuterR, combinedNode, posNode);
     return 1;
 }
+

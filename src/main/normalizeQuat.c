@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 f32 safeSqrt(f32);
 
 /* Normalizes a 4-float quaternion in place; falls back to identity (0,0,0,1) when the length is near zero. */ void *normalizeQuat(void *quat) {

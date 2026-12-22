@@ -1,17 +1,17 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern u32 viewportObjectCount;
+extern s32 *viewportObjects[];
 
-extern u32 D_80275670;
-extern s32 *gViewportObjects[];
+/* Adds an object to viewportObjects (up to 10 entries) and sets bit 2 in its first word. */ void func_801BA12C(s32 *object) {
+    u32 index;
+    s32 flags;
 
-void func_801BA12C(s32 *arg0) {
-    u32 i;
-    s32 v;
-
-    i = D_80275670;
-    if (i < 0xAU) {
-        gViewportObjects[i] = arg0;
-        v = *arg0;
-        D_80275670 = i + 1;
-        *arg0 = v | 2;
+    index = viewportObjectCount;
+    if (index < 0xAU) {
+        viewportObjects[index] = object;
+        flags = *object;
+        viewportObjectCount = index + 1;
+        *object = flags | 2;
     }
 }

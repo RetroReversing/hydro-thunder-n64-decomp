@@ -1,17 +1,14 @@
-#include "common.h"
-
-/* identical to func_800E7480 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007A130 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to ctype_toupper in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to ctypeToUpper in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern char gCtypeTable[];
 
+/* Returns the uppercase form of a character: subtracts 0x20 when the ctype table flags it as lowercase (bit 2). */
 s32 ctypeToUpper(s32 c) {
-    s32 ch;
+    s32 result;
 
-    ch = c;
-    if (*(gCtypeTable + (ch & 0xFF)) & 4) {
-        ch -= 0x20;
+    result = c;
+    if (*(gCtypeTable + (result & 0xFF)) & 4) {
+        result -= 0x20;
     }
-    return ch;
+    return result;
 }

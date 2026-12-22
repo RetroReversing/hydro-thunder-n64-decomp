@@ -1,19 +1,20 @@
-#include "common.h"
-
-void func_801E0B5C(void *arg0, s32 arg1, s32 arg2) {
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Works on the object's linked record at +0x10: when enable is nonzero, stores value at +0x1B8 and sets bit 0 of the flags at +0x1A4; otherwise clears that bit. */ void func_801E0B5C(void *obj, s32 value, s32 enable) {
     s32 var_v0;
 
-    arg0 = *(void **)((s8 *)arg0 + 0x10);
+    obj = *(void **)((s8 *)obj + 0x10);
     
-    if (arg2 != 0) {
-      s32 var_v0_1;
-        var_v0_1 = *(s32 *)((s8 *)arg0 + 0x1A4);
-        *(s32 *)((s8 *)arg0 + 0x1B8) = arg1;
-        var_v0_1 |= 1;
-      *(s32 *)((s8 *)arg0 + 0x1A4) = var_v0_1;
+    if (enable != 0) {
+      s32 setFlags;
+        setFlags = *(s32 *)((s8 *)obj + 0x1A4);
+        *(s32 *)((s8 *)obj + 0x1B8) = value;
+        setFlags |= 1;
+      *(s32 *)((s8 *)obj + 0x1A4) = setFlags;
     } else {
-      s32 var_v0_2;
-        var_v0_2 = *(s32 *)((s8 *)arg0 + 0x1A4) & (-2);
-      *(s32 *)((s8 *)arg0 + 0x1A4) = var_v0_2;
+      s32 clearFlags;
+        clearFlags = *(s32 *)((s8 *)obj + 0x1A4) & (-2);
+      *(s32 *)((s8 *)obj + 0x1A4) = clearFlags;
     }
 }
+

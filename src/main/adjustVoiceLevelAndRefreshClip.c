@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to adjustVoiceLevelAndRefreshClip in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_802428C4();
+s32 setBankedTableByte();
 s32 audioUpdateClipSelection();
 extern char gClipLookupTable[];
 extern u8 gClipFallbackTable[];
@@ -94,8 +94,11 @@ extern u8 gClipFallbackTable[];
   }
   if (temp_v0 & 0xFF)
   {
-    func_802428C4(*((u8 *) (((char *) voice) + 0x4A)), *((u8 *) (((char *) voice) + 0x4B)), *((u8 *) (((char *) voice) + 0x51)));
+    setBankedTableByte(*((u8 *) (((char *) voice) + 0x4A)), *((u8 *) (((char *) voice) + 0x4B)), *((u8 *) (((char *) voice) + 0x51)));
   }
   *event = 4;
   return audioUpdateClipSelection(voice, event) & 0xFF;
 }
+
+
+

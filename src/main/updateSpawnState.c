@@ -1,11 +1,11 @@
-#include "common_local_source_657129996903.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern void func_801D461C(void *, void *);
 extern void updateEffectLevel(void *, void *);
 extern void func_801D4970(void *, void *);
-extern void func_801D5140(void *);
+extern void cacheObjectPositionAlt5(void *);
 extern f32 randomFloat01(void);
-extern f32 func_80232C30(void);
+extern f32 getSineIndexSample(void);
 
 /* Updates a spawn entry's state machine: in state 0 it randomizes the spawn values from the owner's speed, then runs the three update helpers and may call the finish helper. */ void updateSpawnState(void *entry) {
     u8 *owner;
@@ -35,7 +35,7 @@ extern f32 func_80232C30(void);
     } else {
         spread = -speed + 0.25f;
     }
-    spread = spread * func_80232C30();
+    spread = spread * getSineIndexSample();
     *(f32 *)(sub + 0x28) = randomFloat01() * 0.05f * spread;
     *(s32 *)(sub + 0x24) = (s32)(randomFloat01() * 100.0f * spread);
 block:
@@ -43,6 +43,7 @@ block:
     func_801D4970(sub, owner);
     updateEffectLevel(sub, owner);
     if (*(u16 *)(owner + 0x5A) == 3 && !(*(s32 *)owner & 4) && (*(s32 *)(sub + 0x34) & ~0xFF)) {
-        func_801D5140(owner);
+        cacheObjectPositionAlt5(owner);
     }
 }
+

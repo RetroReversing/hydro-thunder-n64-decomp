@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { s32 data; u16 id; u16 ref; } CountedEntry;
 extern s32 gCountedEntryCount;
 extern CountedEntry gCountedEntries[];
@@ -29,3 +29,4 @@ s32 releaseCountedEntry(u16 id) {
     workerLockRelease();
     return 0;
 }
+

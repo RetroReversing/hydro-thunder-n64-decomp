@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK *findPrevListNode(M2C_UNK **arg0, s32 arg1) {
-    M2C_UNK *var_a0;
-    M2C_UNK *var_v0;
+/* Walks the singly linked list (next pointer at offset 0) from *listHead and returns the node before target, or NULL if target is the head or absent. */ M2C_UNK *findPrevListNode(M2C_UNK **listHead, s32 target) {
+    M2C_UNK *node;
+    M2C_UNK *prev;
 
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
+    node = *listHead;
+    prev = NULL;
+    if (node != NULL) {
 loop_1:
-        if (var_a0 != arg1) {
-            var_v0 = var_a0;
-            var_a0 = *var_v0;
-            if (var_a0 != NULL) {
+        if (node != target) {
+            prev = node;
+            node = *prev;
+            if (node != NULL) {
                 goto loop_1;
             }
         }
     }
-    return var_v0;
+    return prev;
 }
+

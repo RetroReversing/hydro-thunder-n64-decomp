@@ -1,5 +1,5 @@
-#include "common_local_source_657129997042.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 firstListNode(void *);
 s32 nextListNode(void *, s32);
 void func_801F1F58(s32, void *);

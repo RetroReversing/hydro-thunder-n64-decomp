@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003BCA0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to binarySearchRecords in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Binary search over count records (1-based, stride bytes apart, starting at base) using compare; returns the record that compares equal to key, or 0 if none does. */

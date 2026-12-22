@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void drawPartByIndex(s32, s32, s32);
 extern s32 activeMeterSlot;
 extern s8 D_802C4DA0[];
@@ -23,3 +23,4 @@ extern s32 D_802C7F80;
     }
     drawPartByIndex(*(s32 *)((u8 *)node + 0xC), 0xF, 1);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997888.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,8 @@ M2C_UNK Amemset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK gIdListCounts;
 extern M2C_UNK gIdLists;
 
-void func_8021783C(void) {
+/* Zeroes the ID list storage (0x1900 bytes) and its per-list counts (0x40 bytes). */ void func_8021783C(void) {
     Amemset(&gIdLists, 0, 0x1900);
     Amemset(&gIdListCounts, 0, 0x40);
 }
+

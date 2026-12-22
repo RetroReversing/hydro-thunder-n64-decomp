@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 func_801B1D48(s32, void *, s32, s32);
 
 /* Maps the entry's type code to a category (0x41, 0x42 or 0x44) and a level 1-4, then calls func_801B1D48 with them. Types with no mapping keep defaultLevel and an undefined category. */ s32 dispatchTypedEntry(void *entry, s32 param, s32 defaultLevel) {
@@ -62,3 +62,4 @@ extern s32 func_801B1D48(s32, void *, s32, s32);
     func_801B1D48(category, entry, level, param);
     return 0;
 }
+

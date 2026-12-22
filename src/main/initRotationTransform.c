@@ -1,5 +1,5 @@
-#include "common_local_source_657129998185.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern void *initIdentityTransform(void *xform);
 extern char gSineTable[];
 
@@ -29,3 +29,4 @@ void *initRotationTransform(void *xform, s32 angle) {
     *(f32 *)((u8 *)xform + 0x1C) = negSinValue;
     return xform;
 }
+

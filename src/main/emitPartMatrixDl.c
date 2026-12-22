@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern s32 D_8025F5D0;
 extern u16 *D_802B4874;
@@ -28,3 +28,4 @@ extern s32 gMatrixPool;
     dl[3].words.w0 = 0xE3001001;
     dl[3].words.w1 = 0x8000;
 }
+

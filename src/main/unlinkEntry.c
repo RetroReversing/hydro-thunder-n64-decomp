@@ -1,5 +1,5 @@
-#include "common_local_source_657129997242.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,11 +21,12 @@ extern f32 m2c_fbits;
 M2C_UNK releaseTimedEntry();                            /* extern */
 extern s32 sEntryListHead;
 
-void unlinkEntry(void *arg0, void *arg1) {
-    if (arg1 != NULL) {
-        M2C_FIELD(arg1, s32 *, 0x9C) = (s32) M2C_FIELD(arg0, s32 *, 0x9C);
+/* Removes an entry from the timed entry list by pointing its predecessor (or the list head) past it, then releases it. */ void unlinkEntry(void *entry, void *prevEntry) {
+    if (prevEntry != NULL) {
+        M2C_FIELD(prevEntry, s32 *, 0x9C) = (s32) M2C_FIELD(entry, s32 *, 0x9C);
     } else {
-        sEntryListHead = M2C_FIELD(arg0, s32 *, 0x9C);
+        sEntryListHead = M2C_FIELD(entry, s32 *, 0x9C);
     }
     releaseTimedEntry();
 }
+

@@ -1,11 +1,15 @@
-#include "common_local_source_657129997684.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+extern void initObjectList(void *, s32);
+extern void zeroVec2(void *);
 
-void func_80208C38(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + 0x10) = arg2;
-    initObjectList(arg0, 4);
-    *(s32 *)((u8 *)arg0 + 0x28) = 0;
-    *(s32 *)((u8 *)arg0 + 0x14) = 0;
-    *(s32 *)((u8 *)arg0 + 0x18) = arg1;
-    func_80213C40((u8 *)arg0 + 0x2C);
-    *(f32 *)((u8 *)arg0 + 0x34) = -1.0f;
+/* Shared setup for an effect emitter: stores kind at +0x10 and param at +0x18, inits its object list, clears the counters and the vec2 at +0x2C, and sets +0x34 to -1. */
+void func_80208C38(void *emitter, s32 param, s32 kind) {
+    *(s32 *)((u8 *)emitter + 0x10) = kind;
+    initObjectList(emitter, 4);
+    *(s32 *)((u8 *)emitter + 0x28) = 0;
+    *(s32 *)((u8 *)emitter + 0x14) = 0;
+    *(s32 *)((u8 *)emitter + 0x18) = param;
+    zeroVec2((u8 *)emitter + 0x2C);
+    *(f32 *)((u8 *)emitter + 0x34) = -1.0f;
 }

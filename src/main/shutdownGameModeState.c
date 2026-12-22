@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 D_80260D90;
 extern s32 D_80263768;
 extern s32 gHudMode;
@@ -14,11 +14,11 @@ void releaseObjectResources(s32);
 void resetObjectPool(void);
 void resetObjectPoolState(void);
 void restoreHeapMark(s32);
-void func_80205F88(void);
-void func_801EF774(u32);
-void func_801DC8F0(f32);
-void func_80214C8C(s32);
-void func_80214CBC(s32);
+void shutdownAudioIfConfigured(void);
+void setupPackedEntry(u32);
+void setFadeLevel(f32);
+void setHeapMarkEnabled(s32);
+void setHeapMarkValue(s32);
 void stopSoundEffect(s32);
 void func_801BF4D4(s32, float);
 
@@ -47,20 +47,21 @@ void func_801BF4D4(s32, float);
             D_80288E84 = 0;
         }
     }
-    func_80214C8C(0);
-    func_80214CBC(0);
+    setHeapMarkEnabled(0);
+    setHeapMarkValue(0);
     gHudMode = 0;
     D_80288E78 = 0;
     stopSoundEffect(0x174);
     func_801BF4D4(0x17B, 1.0f);
     stopSoundEffect(0x175);
     stopSoundEffect(0x40000176);
-    func_801DC8F0(0.0f);
+    setFadeLevel(0.0f);
     if (D_80263768 != 0) {
         restoreHeapMark(D_80263768);
-        func_801EF774(D_802B4760);
+        setupPackedEntry(D_802B4760);
         D_80263768 = 0;
     }
-    func_80205F88();
+    shutdownAudioIfConfigured();
     resetObjectPoolState();
 }
+

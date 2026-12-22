@@ -1,25 +1,25 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 boundsLinkingEnabled;
 extern s32 D_802B2824;
 extern s32 D_802B4668;
 extern s32 D_802C7F80;
 extern s32 gCourseIndex;
 
+/* Resets the course index, the five-entry course table at D_802B4668, and the bounds-linking and related flags. Returns 1. */
 s32 func_80208540(void) {
-    char *var_v1;
-    u32 var_a0;
+    char *slot;
+    u32 i;
 
-    var_a0 = 0;
-    var_v1 = &D_802B4668;
+    i = 0;
+    slot = (char *) &D_802B4668;
     gCourseIndex = 0;
     D_802B2824 = 0;
     do {
-        *(s32 *)var_v1 = 0;
-        var_a0 += 1;
-        var_v1 += 4;
-    } while (var_a0 < 5U);
+        *(s32 *)slot = 0;
+        i += 1;
+        slot += 4;
+    } while (i < 5U);
     boundsLinkingEnabled = 0;
     D_802C7F80 = 0;
     return 1;

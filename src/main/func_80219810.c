@@ -1,28 +1,29 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 gSavedValue;
 
-extern s32 D_80283190;
+/* Clears gSavedValue, then if doLoad is set copies the word at src into it. */ void func_80219810(s32 *src, s32 doLoad) {
+    u32 count;
+    s32 *cur;
+    s32 *dst;
+    s32 value;
 
-void func_80219810(s32 *arg0, s32 arg1) {
-    u32 i;
-    s32 *p;
-    s32 *p_2;
-    s32 v;
-
-    i = 0;
-    p = &D_80283190;
+    count = 0;
+    cur = &gSavedValue;
     do {
-        *p = 0;
-        p++;
-        i++;
-    } while (i == 0);
-    if (arg1 != 0) {
-        v = *arg0;
-        if (v != 0) {
-            p_2 = &D_80283190;
-            *p_2 = v;
-            *p_2 = *arg0;
-            *p_2 = *arg0;
+        *cur = 0;
+        cur++;
+        count++;
+    } while (count == 0);
+    if (doLoad != 0) {
+        value = *src;
+        if (value != 0) {
+            dst = &gSavedValue;
+            *dst = value;
+            *dst = *src;
+            *dst = *src;
         }
-        D_80283190 = *arg0;
+        gSavedValue = *src;
     }
 }
+

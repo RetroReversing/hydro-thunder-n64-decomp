@@ -1,5 +1,5 @@
-#include "common_local_source_657129996631.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 f32 sampleSurfaceHeight(s32, s32, s32);                   /* extern */
 
-void func_801BDBD4(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x28) = sampleSurfaceHeight(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x2C));
+/* Stores the surface height under the object's position (cell at +0x7C, x at +0x24, z at +0x2C) in its y field at +0x28. */ void func_801BDBD4(void *obj) {
+    M2C_FIELD(obj, f32 *, 0x28) = sampleSurfaceHeight(M2C_FIELD(obj, s32 *, 0x7C), M2C_FIELD(obj, s32 *, 0x24), M2C_FIELD(obj, s32 *, 0x2C));
 }
+

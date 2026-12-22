@@ -1,6 +1,6 @@
-#include "common.h"
-
-/* draft from the matched look-alike func_801B3304 (100% similar), tried by autopilot */
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* draft from the matched look-alike markObjectDoneHandler (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,10 +19,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801B52A4(M2C_UNK, void *);             /* extern */
+M2C_UNK noopObjectHook(M2C_UNK, void *);             /* extern */
 
-s32 func_801B32D0(s32 *arg0) {
-    *arg0 |= 1;
-    func_801B52A4(0, (s8 *) arg0 + 0x24);
+/* Marks an effect dirty by setting bit 0 of its flag word, then resets its sub-block at +0x24. */ s32 func_801B32D0(s32 *effectFlags) {
+    *effectFlags |= 1;
+    noopObjectHook(0, (s8 *) effectFlags + 0x24);
     return 0;
 }
+

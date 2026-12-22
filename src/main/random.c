@@ -1,8 +1,8 @@
-#include "common_local_source_657129997567.h"
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
+u32 updateRngSeed();                                /* extern */
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-u32 _updateRngSeed();                                /* extern */
-
-u32 random(s16 arg0) {
-    return (u32) ((_updateRngSeed() >> 0x10) * arg0) >> 0x10;
+/* Returns a pseudo-random value in [0, range) taken from the high 16 bits of the next RNG seed. */
+u32 random(s16 range) {
+    return (u32) ((updateRngSeed() >> 0x10) * range) >> 0x10;
 }

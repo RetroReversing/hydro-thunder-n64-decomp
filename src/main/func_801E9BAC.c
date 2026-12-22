@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,26 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *freeBlockList;
+extern void *sFreeBlockList;
 
-s32 func_801E9BAC(void) {
-    s32 temp_v0;
-    s32 var_a0;
-    s32 var_v0;
-    void *var_v1;
+/* Returns the total size of the free block list, then spins a short delay loop. */ s32 func_801E9BAC(void) {
+    s32 blockSize;
+    s32 total;
+    s32 delay;
+    void *block;
 
-    var_v1 = freeBlockList;
-    var_a0 = 0;
-    if (var_v1 != NULL) {
+    block = sFreeBlockList;
+    total = 0;
+    if (block != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_v1, s32 *, 4);
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0xC);
-            var_a0 += temp_v0;
-        } while (var_v1 != NULL);
+            blockSize = M2C_FIELD(block, s32 *, 4);
+            block = M2C_FIELD(block, M2C_UNK **, 0xC);
+            total += blockSize;
+        } while (block != NULL);
     }
-    var_v0 = 0xFF;
+    delay = 0xFF;
     do {
-        var_v0 -= 1;
-    } while (var_v0 >= 0);
-    return var_a0;
+        delay -= 1;
+    } while (delay >= 0);
+    return total;
 }
+

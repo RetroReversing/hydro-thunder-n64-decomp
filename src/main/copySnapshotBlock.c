@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80028564 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,30 +15,31 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void copySnapshotBlock(s32 *arg0, s32 *arg1) {
+/* Copies a 36-byte snapshot block: two 16-byte rows, then one trailing word. */ void copySnapshotBlock(s32 *dst, s32 *src) {
     s32 __repair_store_0;
     s32 __repair_store_1;
     s32 __repair_store_2;
     s32 __repair_store_3;
-    char *var_a2;
-    char *var_a3;
-    s32 temp_t0;
+    char *srcPtr;
+    char *dstPtr;
+    s32 srcRowsEnd;
 
-    var_a3 = arg0;
-    var_a2 = arg1;
-    temp_t0 = var_a2 + 0x20;
+    dstPtr = dst;
+    srcPtr = src;
+    srcRowsEnd = srcPtr + 0x20;
     __repair_rows: {
-        __repair_store_0 = M2C_FIELD(var_a2, s32 *, 0);
-        __repair_store_1 = (s32) M2C_FIELD(var_a2, s32 *, 4);
-        __repair_store_2 = (s32) M2C_FIELD(var_a2, s32 *, 8);
-        __repair_store_3 = (s32) M2C_FIELD(var_a2, s32 *, 0xC);
-        M2C_FIELD(var_a3, s32 *, 0) = __repair_store_0;
-        M2C_FIELD(var_a3, s32 *, 4) = __repair_store_1;
-        M2C_FIELD(var_a3, s32 *, 8) = __repair_store_2;
-        M2C_FIELD(var_a3, s32 *, 0xC) = __repair_store_3;
-        var_a2 += 0x10;
-        var_a3 += 0x10;
+        __repair_store_0 = M2C_FIELD(srcPtr, s32 *, 0);
+        __repair_store_1 = (s32) M2C_FIELD(srcPtr, s32 *, 4);
+        __repair_store_2 = (s32) M2C_FIELD(srcPtr, s32 *, 8);
+        __repair_store_3 = (s32) M2C_FIELD(srcPtr, s32 *, 0xC);
+        M2C_FIELD(dstPtr, s32 *, 0) = __repair_store_0;
+        M2C_FIELD(dstPtr, s32 *, 4) = __repair_store_1;
+        M2C_FIELD(dstPtr, s32 *, 8) = __repair_store_2;
+        M2C_FIELD(dstPtr, s32 *, 0xC) = __repair_store_3;
+        srcPtr += 0x10;
+        dstPtr += 0x10;
     }
-if (var_a2 != temp_t0) goto __repair_rows;
-    *(s32 *)var_a3 = *(s32 *)var_a2;
+if (srcPtr != srcRowsEnd) goto __repair_rows;
+    *(s32 *)dstPtr = *(s32 *)srcPtr;
 }
+

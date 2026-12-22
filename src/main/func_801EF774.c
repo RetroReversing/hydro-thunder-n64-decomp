@@ -1,5 +1,5 @@
-#include "common_local_source_657129997292.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801E2098(s32, s32); /* matched callee */
+void storeWorkHeapWord(s32, s32); /* matched callee */
 M2C_UNK setEntryCursor(u32, s32);                    /* extern */
-extern s32 D_8027B530;
+extern s32 gPoolMarkBase;
 
-void func_801EF774(u32 arg0) {
-    s32 temp_s0;
+/* Decodes a packed handle (top 10 bits: index for setEntryCursor; low 22 bits: word offset into gPoolMarkBase) and sets up that entry. */ void func_801EF774(u32 packed) {
+    s32 entry;
 
-    temp_s0 = D_8027B530 + ((arg0 & 0x3FFFFF) * 4);
-    setEntryCursor(arg0 >> 0x16, temp_s0);
-    func_801E2098(temp_s0, 0);
+    entry = gPoolMarkBase + ((packed & 0x3FFFFF) * 4);
+    setEntryCursor(packed >> 0x16, entry);
+    storeWorkHeapWord(entry, 0);
 }
+

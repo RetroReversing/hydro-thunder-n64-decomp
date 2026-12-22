@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern volatile u16 D_802943D0;
 extern u32 D_802943D4;
 extern char audioTaskDoneQueue[], D_802943F0[];

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997801.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 computeSaveChecksum(u8 *, s32);
 s32 osMotorInit(void *, void *, int);
 s32 initControllerPak();
@@ -54,3 +54,4 @@ block_4:
     startControllerRead();
     return saveStatus;
 }
+

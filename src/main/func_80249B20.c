@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800DF120 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801095B0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062C60 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -32,12 +32,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 contAccessQueueInit;
-extern M2C_UNK D_802A4CB0;
-extern M2C_UNK contAccessQueue;
+extern s32 sContAccessQueueReady;
+extern M2C_UNK sContAccessMsgBuf;
+extern M2C_UNK sContAccessQueue;
 
-void func_80249B20(void) {
-    contAccessQueueInit = 1;
-    osCreateMesgQueue(&contAccessQueue, &D_802A4CB0, 1);
-    osSendMesg(&contAccessQueue, 0, 0);
+/* Creates the controller-access message queue (one slot), marks it ready, and posts one initial message. */ void func_80249B20(void) {
+    sContAccessQueueReady = 1;
+    osCreateMesgQueue(&sContAccessQueue, &sContAccessMsgBuf, 1);
+    osSendMesg(&sContAccessQueue, 0, 0);
 }
+

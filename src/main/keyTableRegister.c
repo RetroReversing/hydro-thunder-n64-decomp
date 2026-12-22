@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct { u16 key; s16 state; u8 pad[0x18]; } KeyEntry;
 typedef struct { KeyEntry *list; s32 arg; u16 count; } KeyTableSlot;
 extern s32 sResourceTableCount;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 func_801E00FC(void);
 void setEffectTrackMode(s32);
 f32 func_801E0BB4(s32, void *, s32);

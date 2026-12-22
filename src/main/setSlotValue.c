@@ -1,5 +1,5 @@
-#include "common_local_source_657129996693.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,11 +20,12 @@ extern f32 m2c_fbits;
 
 void slotTableLockBegin(void); /* matched callee */
 void slotTableLockEnd(void); /* matched callee */
-M2C_UNK func_801C1168(s32, s32);                    /* extern */
+M2C_UNK setChannelVolume(s32, s32);                    /* extern */
 
-void setSlotValue(void *arg0, s32 arg1) {
+/* Under the slot table lock, stores volume at +0x18 of slot and applies it to the slot's channel (+0x4). */ void setSlotValue(void *slot, s32 volume) {
     slotTableLockBegin();
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    func_801C1168(M2C_FIELD(arg0, s32 *, 4), arg1);
+    M2C_FIELD(slot, s32 *, 0x18) = volume;
+    setChannelVolume(M2C_FIELD(slot, s32 *, 4), volume);
     slotTableLockEnd();
 }
+

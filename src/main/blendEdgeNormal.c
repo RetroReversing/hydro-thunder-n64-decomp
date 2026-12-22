@@ -1,5 +1,5 @@
-#include "common_local_source_657129997394.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 vec2Lerp(s32 *, f32 *, f32 *, f32);
 s32 vec2Normalize(s32 *);
 typedef struct { s32 v[2]; } Block2_s32;
@@ -18,3 +18,4 @@ typedef struct { s32 v[2]; } Block2_s32;
     *((Block2_s32 *)outNormal) = *((Block2_s32 *)normal);
     return outNormal;
 }
+

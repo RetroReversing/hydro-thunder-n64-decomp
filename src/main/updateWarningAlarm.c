@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 spawnSoundEffect(s32, s32, f32, f32, f32, s32);
-extern f32 func_80202E5C(s32, s32);
+extern f32 advanceRandomFloat(s32, s32);
 extern s32 sAlarmEmitter;
 extern f32 D_802768D8;
 extern f32 D_802768E4;
@@ -13,7 +13,7 @@ extern s32 gSineIndex;
 /* While the owner's flag bit 0 is set and no alarm is running, starts a 60-frame alarm and plays sound 0x1EE from sAlarmEmitter. */ void updateWarningAlarm(void *owner) {
     s32 alarmEnd;
 
-    if ((**(s32 **)((u8 *)owner + 0x10) & 1) && (sAlarmEndFrame == 0) && (func_80202E5C(8, 1) <= 0.5f)) {
+    if ((**(s32 **)((u8 *)owner + 0x10) & 1) && (sAlarmEndFrame == 0) && (advanceRandomFloat(8, 1) <= 0.5f)) {
         D_802768EC = 0;
         D_802768D8 = -2000.0f;
         D_802768E4 = 150.0f;
@@ -25,3 +25,4 @@ extern s32 gSineIndex;
         }
     }
 }
+

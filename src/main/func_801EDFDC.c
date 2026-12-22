@@ -1,5 +1,5 @@
-#include "common_local_source_657129997261.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,10 +22,11 @@ M2C_UNK vec3Sub(M2C_UNK *, M2C_UNK, s32);     /* extern */
 M2C_UNK vec3Cross(s32, void *, M2C_UNK *);      /* extern */
 M2C_UNK vec3Add(s32, void *);                 /* extern */
 
-void func_801EDFDC(s32 arg0, const void *arg1, M2C_UNK arg2) {
-    u8 sp10[0x10];
+/* Writes into out the cross product of the hull's 0x94 vector with (point minus the hull value at 0xE0), then adds the hull's 0x88 vector. */ void func_801EDFDC(s32 out, const void *hull, M2C_UNK point) {
+    u8 delta[0x10];
 
-    vec3Sub(sp10, arg2, M2C_FIELD(arg1, const s32 *, 0xE0));
-    vec3Cross(arg0, arg1 + 0x94, sp10);
-    vec3Add(arg0, arg1 + 0x88);
+    vec3Sub(delta, point, M2C_FIELD(hull, const s32 *, 0xE0));
+    vec3Cross(out, hull + 0x94, delta);
+    vec3Add(out, hull + 0x88);
 }
+

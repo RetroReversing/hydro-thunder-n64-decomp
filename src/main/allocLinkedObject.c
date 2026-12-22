@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80205DA0();                                /* extern */
+u32 queryWorkHeapFreeAlt();                                /* extern */
 s32 getHeapMark();                                /* extern */
 M2C_UNK restoreHeapMark(s32);                         /* extern */
 void **allocZeroed(M2C_UNK);                      /* extern */
-void *func_8021FEC0();                              /* extern */
+void *allocSmallObject();                              /* extern */
 
 /* Allocates a 0x50-byte object and a 0x64-byte pointer table that links back to it; restores the heap mark if the table does not fit. */ void **allocLinkedObject(void) {
     s32 heapMark;
@@ -30,9 +30,9 @@ void *func_8021FEC0();                              /* extern */
     void *object;
 
     heapMark = getHeapMark();
-    object = func_8021FEC0();
+    object = allocSmallObject();
     if (object != NULL) {
-        if (func_80205DA0() >= 0x64U) {
+        if (queryWorkHeapFreeAlt() >= 0x64U) {
             table = allocZeroed(0x64);
             *table = object;
             M2C_FIELD(object, void ***, 0xC) = table;
@@ -44,3 +44,4 @@ void *func_8021FEC0();                              /* extern */
     }
     return NULL;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997295.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,18 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80201CE0(s32); /* matched callee */
-u32 func_80201BCC();                                /* extern */
-M2C_UNK func_80201DB8(s8 *, s32);                   /* extern */
+s32 getEntryPtr(s32); /* matched callee */
+u32 getEntryCount();                                /* extern */
+M2C_UNK copyEntryRecord(s8 *, s32);                   /* extern */
 
-s32 func_801EF820(void *arg0, s8 *arg1) {
-    u16 temp_s0;
+/* Copies entry number state->index (u16 at -0x1E) from gEntryTable into record and returns 1; if the index is past gEntryCount, zeroes record's first byte and returns 0. */ s32 func_801EF820(void *state, s8 *record) {
+    u16 index;
 
-    temp_s0 = M2C_FIELD(arg0, u16 *, -0x1E);
-    if (temp_s0 >= func_80201BCC()) {
-        *arg1 = 0;
+    index = M2C_FIELD(state, u16 *, -0x1E);
+    if (index >= getEntryCount()) {
+        *record = 0;
         return 0;
     }
-    func_80201DB8(arg1, func_80201CE0((s32) temp_s0));
+    copyEntryRecord(record, getEntryPtr((s32) index));
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getEffectTrackParams(void *arg0) {
-    s32 temp_a1;
-    s32 var_v0;
+/* Returns the track entry for an effect (trackTable + 12 * index at effect+2), or NULL when the effect has no track table. */ s32 getEffectTrackParams(void *effect) {
+    s32 trackTable;
+    s32 params;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 8);
-    var_v0 = 0;
-    if (temp_a1 != 0) {
-        var_v0 = temp_a1 + (M2C_FIELD(arg0, u16 *, 2) * 0xC);
+    trackTable = M2C_FIELD(effect, s32 *, 8);
+    params = 0;
+    if (trackTable != 0) {
+        params = trackTable + (M2C_FIELD(effect, u16 *, 2) * 0xC);
     }
-    return var_v0;
+    return params;
 }
+

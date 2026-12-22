@@ -1,5 +1,5 @@
-#include "common_local_source_657129998061.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,16 +20,17 @@ extern f32 m2c_fbits;
 
 void restoreHeapMark(s32); /* matched callee */
 M2C_UNK func_801BF1F0(M2C_UNK);                     /* extern */
-M2C_UNK func_801EF774(s32);                         /* extern */
-M2C_UNK func_802280F4();                            /* extern */
+M2C_UNK setupPackedEntry(s32);                         /* extern */
+M2C_UNK restoreMemoryMarks();                            /* extern */
 extern s32 gAllocMarksValid;
 extern s32 gHeapMarkA;
 extern s32 gPoolMarkA;
 
-void func_802280A4(void) {
-    func_802280F4();
+/* Restores the saved heap and pool marks, then marks the saved allocation state as invalid. */ void func_802280A4(void) {
+    restoreMemoryMarks();
     restoreHeapMark(gHeapMarkA);
-    func_801EF774(gPoolMarkA);
+    setupPackedEntry(gPoolMarkA);
     gAllocMarksValid = 0;
     func_801BF1F0(0x1B);
 }
+

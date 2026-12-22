@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801AD5D8(void *arg0) {
-    u32 temp_v0;
+/* Advances the 0-15 step counter at offset 0x40 of state, wrapping back to 0 after 15. */ void func_801AD5D8(void *state) {
+    u32 step;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x40) + 1;
-    M2C_FIELD(arg0, u32 *, 0x40) = temp_v0;
-    if (temp_v0 >= 0x10U) {
-        M2C_FIELD(arg0, u32 *, 0x40) = 0U;
+    step = M2C_FIELD(state, u32 *, 0x40) + 1;
+    M2C_FIELD(state, u32 *, 0x40) = step;
+    if (step >= 0x10U) {
+        M2C_FIELD(state, u32 *, 0x40) = 0U;
     }
 }
+

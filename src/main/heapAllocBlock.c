@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* adapted from similar verified C in heapAllocBlock in TARZAN (matched), with its names changed by decompdecomp */
 /* identical to heapAllocBlock in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_802124A8();
-s32 signalRumbleThread(u16 *, u16 *);
+s32 acquireHeapLock();
+s32 releaseHeapLock(u16 *, u16 *);
 extern u16 *gHeapFreeList;
 
 /* Allocates a 16-byte aligned payload of size bytes from the heap block list, tagging the block
@@ -21,7 +21,7 @@ extern u16 *gHeapFreeList;
     result = NULL;
     tag = type;
     if (size) {
-        func_802124A8();
+        acquireHeapLock();
         block = gHeapFreeList;
         firstFlags = *block;
         paddedSize = size + 0xF;
@@ -49,7 +49,7 @@ extern u16 *gHeapFreeList;
                 }
             }
         }
-        signalRumbleThread(fitBlock, block);
+        releaseHeapLock(fitBlock, block);
     }
     return result;
 }

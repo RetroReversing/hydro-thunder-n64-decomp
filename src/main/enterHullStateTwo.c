@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_801F9700(void *); /* matched callee */
+void clearContactPendingState(void *); /* matched callee */
 extern s32 gSineIndex;
 
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct {
         (((Rec_func_801FC0E4_arg0 *) hull)->m138) = value;
         (((Rec_func_801FC0E4_arg0 *) hull)->mC0) = (s32) ((((Rec_func_801FC0E4_arg0 *) hull)->mC0) | 2);
         (((Rec_func_801FC0E4_arg0 *) hull)->m13C) = (s32) (gSineIndex + 0xF);
-        func_801F9700(hull);
+        clearContactPendingState(hull);
         hullFlags = (((Rec_func_801FC0E4_arg0 *) hull)->m9C);
         *hullFlags |= 8;
         return;
@@ -35,3 +35,4 @@ typedef struct {
         (((Rec_func_801FC0E4_arg0 *) hull)->m80) = (s32) ((((Rec_func_801FC0E4_arg0 *) hull)->m80) | 0x2000);
     }
 }
+

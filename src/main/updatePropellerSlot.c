@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to updatePhasePair (matched), with its names changed by decompdecomp */
 void func_801D5C88(s32, void *);
 void func_801D6008(s32, void *);
@@ -21,3 +21,4 @@ void func_801D6008(s32, void *);
         }
     }
 }
+

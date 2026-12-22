@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct
 {
     u16 id;
@@ -11,8 +11,8 @@ typedef struct
 
 extern s32 retargetMatchingVoices(s32, s32, s32);
 extern s32 startSoundRegionVoices(u32, u32, s32, u8, s32, s32, s32, u16, u16, u8);
-extern s32 func_80242990(s32, s32);
-extern const SoundMapping *func_80234FEC(u32);
+extern s32 lookupClipByte(s32, s32);
+extern const SoundMapping *lookupCountedValue(u32);
 extern s32 allocAndStartVoice(u32, u32, s32, u8, s32, s32, s32, u16, u16, s32, u8);
 
 /* Tries to play a note on a bank voice that is already playing this key/channel; returns -1 when there is none. */
@@ -25,7 +25,7 @@ inline static s32 tryMappedBank(u8 key, u8 bank, u8 channel)
     if (bankIndex != 255)
     {
         channelIndex = channel & 0xff;
-        if (func_80242990(bankIndex, channelIndex) & 0xff)
+        if (lookupClipByte(bankIndex, channelIndex) & 0xff)
         {
             result = retargetMatchingVoices(key & 0x7f, bankIndex, channelIndex);
             if (result != (-1))
@@ -80,7 +80,7 @@ s32 startSoundNote(u32 soundRef, u8 noteKey, u8 playMode, s32 velocity, u8 bank,
         return allocAndStartVoice(soundRef, soundRef >> 16, noteKey, playMode, velocity & 0xff, bank, channel, arg6, arg7, 1, arg8);
 
     case 0x4000:
-        mappingTable = func_80234FEC(soundId);
+        mappingTable = lookupCountedValue(soundId);
         keyIndex = noteKey & 0x7f;
         if (!mappingTable)
         {
@@ -157,3 +157,4 @@ s32 startSoundNote(u32 soundRef, u8 noteKey, u8 playMode, s32 velocity, u8 bank,
 done:
     return result;
 }
+

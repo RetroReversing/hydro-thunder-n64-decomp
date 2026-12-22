@@ -1,5 +1,5 @@
-#include "common_local_source_657129997402.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,13 +22,14 @@ s32 func_801E94D4(void *); /* matched callee */
 M2C_UNK releaseGameObject(s32);                         /* extern */
 extern M2C_UNK gObjectList;
 
-void func_801F57E8(void) {
-    s32 temp_v0;
+/* Repeatedly takes the next object from gObjectList and releases it until none is left. */ void func_801F57E8(void) {
+    s32 object;
 
 loop_1:
-    temp_v0 = func_801E94D4(&gObjectList);
-    if (temp_v0 != 0) {
-        releaseGameObject(temp_v0);
+    object = func_801E94D4(&gObjectList);
+    if (object != 0) {
+        releaseGameObject(object);
         goto loop_1;
     }
 }
+

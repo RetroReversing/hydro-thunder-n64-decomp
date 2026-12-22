@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800299C4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091254 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -37,3 +37,4 @@ static inline s32 find_91254(s32 id) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 void func_80235CAC(void);
 void func_8024DDF0(void);
 void osCreateMesgQueue(void *, void *, s32);
@@ -8,7 +8,7 @@ s32 osSetEventMesg(s32, void *, s32);
 void osViBlack(s32);
 void osViSetMode(s32);
 s32 clearFrameBuffers(void);
-void func_80213BE0(void);
+void initRumblePaks(void);
 extern s32 osTvType;
 extern char gViModeTable[];
 extern char gViEventQueue[];
@@ -51,7 +51,7 @@ block_6c:
     osViSetMode(modeOffset + (s32)gViModeTable);
     osViBlack(1);
     func_80235CAC();
-    func_80213BE0();
+    initRumblePaks();
     func_8024DDF0();
     for (;;) {
     }

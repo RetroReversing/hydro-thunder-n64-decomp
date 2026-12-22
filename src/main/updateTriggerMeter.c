@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* Advances a trigger's meter for one object (ownerObj may be NULL) until it reaches 18.0, once per
  * bit: the first hit sets the owner's bit, plays the feedback sound, and marks the owner with
  * 0x10 for this index. Case 0 advances by 4.5 and case 1 by 9.0. */

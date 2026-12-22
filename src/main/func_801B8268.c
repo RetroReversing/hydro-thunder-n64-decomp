@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80256878;
-extern void *D_8025687C;
-extern M2C_UNK func_801B8E98;
+extern s32 gPartCycleCounter;
+extern void *gSharedFlagsPtr;
+extern M2C_UNK drawCyclingPartList;
 
-s32 func_801B8268(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0xAC) = &func_801B8E98;
-    D_80256878 = 0;
-    D_8025687C = arg0;
+/* Makes owner the cycling-part owner: installs drawCyclingPartList at its +0xAC slot, resets the part cycle counter and records owner in gSharedFlagsPtr. */ s32 func_801B8268(void *owner) {
+    M2C_FIELD(owner, M2C_UNK **, 0xAC) = &drawCyclingPartList;
+    gPartCycleCounter = 0;
+    gSharedFlagsPtr = owner;
     return 0;
 }
+

@@ -1,11 +1,11 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_80282F50;
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+/* Stores value in the heap mark slot, unless marks are already set and value is nonzero. */
+extern s32 gHeapMarkSet;
 extern s32 D_80282F54;
 
-void func_80214CBC(s32 arg0) {
-    if (((D_80282F50 != 0) | (arg0 == 0)) != 0) {
-        D_80282F54 = arg0;
+void func_80214CBC(s32 value) {
+    if (((gHeapMarkSet != 0) | (value == 0)) != 0) {
+        D_80282F54 = value;
     }
 }

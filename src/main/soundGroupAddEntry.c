@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8003AF74 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to soundGroupAddEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -86,3 +86,4 @@ loop_7:
     soundNodeUsed += 1;
     *((f32 *)((s8 *)soundNodeTimes + nodeOffset)) = time;
 }
+

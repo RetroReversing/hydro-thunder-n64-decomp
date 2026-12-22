@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 s32 localToWorldPoint();
 s32 transformScaledPoint(void *, void *, f32, void *);
 extern s32 gSineIndex;
@@ -43,3 +43,4 @@ extern s32 gSineIndex;
         }
     }
 }
+

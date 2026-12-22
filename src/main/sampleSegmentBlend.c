@@ -1,5 +1,5 @@
-#include "common_local_source_657129997873.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #define FLD(p, off) (*(s32 *)((u8 *)(p) + (off)))
 #define FLDF(p, off) (*(f32 *)((u8 *)(p) + (off)))
 

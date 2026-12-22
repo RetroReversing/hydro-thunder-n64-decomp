@@ -1,5 +1,5 @@
-#include "common_local_source_657129997092.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E2044(M2C_UNK);                     /* extern */
+M2C_UNK copyHeapStartByte(M2C_UNK);                     /* extern */
 
-void func_801E201C(void) {
-    func_801E2044(0);
-    func_801E2044(1);
+/* Copies heap start entries 0 and 1 from gHeapStartSrc to gWorkHeapStart; called when the heap range is set. */ void func_801E201C(void) {
+    copyHeapStartByte(0);
+    copyHeapStartByte(1);
 }
+

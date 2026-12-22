@@ -1,5 +1,5 @@
-#include "common_local_source_657129996346.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,8 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern s32 gSineIndex;
 
-void drawBlinkingLamp(s32 *arg0) {
+/* Draws a lamp's part list on the first half of every four-frame blink cycle, keyed off gSineIndex. */ void drawBlinkingLamp(s32 *partListRef) {
     if ((u32) (gSineIndex & 3) < 2U) {
-        drawPartList(*arg0, 0xF, 1);
+        drawPartList(*partListRef, 0xF, 1);
     }
 }
+

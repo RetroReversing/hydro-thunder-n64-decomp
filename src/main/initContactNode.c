@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801ED408(s32); /* matched callee */
-void func_801F9700(void *); /* matched callee */
-M2C_UNK func_801F0890(s32, M2C_UNK);                /* extern */
-M2C_UNK func_801F5DE0(void *);                      /* extern */
+void initContactVectors(s32); /* matched callee */
+void clearContactPendingState(void *); /* matched callee */
+M2C_UNK copyMatrix3x4(s32, M2C_UNK);                /* extern */
+M2C_UNK updateObjectCell(void *);                      /* extern */
 M2C_UNK func_801FC16C(void *, M2C_UNK);             /* extern */
 extern s32 D_802CA810;
 
@@ -42,15 +42,16 @@ typedef struct {
 } Rec_func_801F5C4C_arg0;
 
 /* Resets a contact node: refreshes its cell and transform, clears the 0x158 field and the contact flags, and stores the scaled frame counter. */ void initContactNode(void *node, M2C_UNK transform) {
-    func_801F9700(node);
+    clearContactPendingState(node);
     (((Rec_func_801F5C4C_arg0 *) node)->m158) = 0;
     (((Rec_func_801F5C4C_arg0 *) node)->m80) = (s32) ((((Rec_func_801F5C4C_arg0 *) node)->m80) & ~0xA0);
     (((Rec_func_801F5C4C_arg0 *) node)->mF8) = (s32) (D_802CA810 * 2);
-    func_801ED408((((Rec_func_801F5C4C_arg0 *) node)->m9C));
-    func_801F0890(M2C_FIELD((((Rec_func_801F5C4C_arg0 *) node)->m9C), s32 *, 0xE0), transform);
+    initContactVectors((((Rec_func_801F5C4C_arg0 *) node)->m9C));
+    copyMatrix3x4(M2C_FIELD((((Rec_func_801F5C4C_arg0 *) node)->m9C), s32 *, 0xE0), transform);
     func_801FC16C(node, 0);
-    func_801F5DE0(node);
+    updateObjectCell(node);
     (((Rec_func_801F5C4C_arg0 *) node)->mCC) = 0;
     (((Rec_func_801F5C4C_arg0 *) node)->mD0) = 0;
     (((Rec_func_801F5C4C_arg0 *) node)->mC0) = (s32) ((((Rec_func_801F5C4C_arg0 *) node)->mC0) & ~2);
 }
+

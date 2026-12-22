@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,19 +20,20 @@ extern f32 m2c_fbits;
 
 extern void *blockListHead;
 
-s32 func_801E9BE4(void) {
-    s32 temp_v0;
-    s32 var_a0;
-    void *var_v1;
+/* Walks blockListHead and returns the sum of each block's field at offset 4. */ s32 func_801E9BE4(void) {
+    s32 blockSize;
+    s32 total;
+    void *block;
 
-    var_v1 = blockListHead;
-    var_a0 = 0;
-    if (var_v1 != NULL) {
+    block = blockListHead;
+    total = 0;
+    if (block != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_v1, s32 *, 4);
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0xC);
-            var_a0 += temp_v0;
-        } while (var_v1 != NULL);
+            blockSize = M2C_FIELD(block, s32 *, 4);
+            block = M2C_FIELD(block, M2C_UNK **, 0xC);
+            total += blockSize;
+        } while (block != NULL);
     }
-    return var_a0;
+    return total;
 }
+

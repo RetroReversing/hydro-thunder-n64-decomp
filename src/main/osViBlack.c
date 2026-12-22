@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to osViBlack in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801003E0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062B40 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -23,7 +23,7 @@ extern u16 *__osViNext;
 
 /* Turns the VI blank bit (0x20 in the VI control word at __osViNext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void osViBlack(s32 active)
+/* Turns the VI blank bit on or off in the VI control word, with interrupts disabled around the update. */ void osViBlack(s32 active)
 {
     s32 saved_int;
     u16 *ctrl;
@@ -38,3 +38,4 @@ void osViBlack(s32 active)
     }
     __osRestoreInt(saved_int);
 }
+

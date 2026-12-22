@@ -1,19 +1,20 @@
-#include "common_local_source_657129997543.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-s32 func_80201E28(void *);
-M2C_UNK func_80201DB8(void *, void *);
-s32 func_80201DFC(void *);
-s32 func_80201E08(void *);
+s32 getEntryField14(void *);
+M2C_UNK copyEntryRecord(void *, void *);
+s32 getEntryField10(void *);
+s32 getEntryField24(void *);
 
-void func_80201D58(void *arg0, void *arg1) {
-    func_80201DB8(arg1, arg0);
-    M2C_FIELD(arg1, s32 *, 0xC) = func_80201DFC(arg0);
-    M2C_FIELD(arg1, s32 *, 0x10) = func_80201E08(arg0);
-    M2C_FIELD(arg1, s32 *, 0x14) = func_80201E28(arg0);
+/* Copies the entry record at src into dst, then stores the three derived fields (+0xC, +0x10, +0x14) in dst. */
+void func_80201D58(void *src, void *dst) {
+    copyEntryRecord(dst, src);
+    M2C_FIELD(dst, s32 *, 0xC) = getEntryField10(src);
+    M2C_FIELD(dst, s32 *, 0x10) = getEntryField24(src);
+    M2C_FIELD(dst, s32 *, 0x14) = getEntryField14(src);
 }

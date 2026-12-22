@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 typedef struct AudioBufferNode { struct AudioBufferNode *next, *prev; s32 a, b, c; u8 *buf; } AudioBufferNode;
 extern u8 *sSampleBuffers; extern AudioBufferNode *sBufferNodes, *sCacheFreeList; extern s32 sCacheLruTail, sCacheLruHead; extern void *(*audioAllocFn)(s32, s32); void osInvalDCache(void *, s32);
 /* Allocates the sample buffer and one list node per buffer slot, then links the nodes into a list. */

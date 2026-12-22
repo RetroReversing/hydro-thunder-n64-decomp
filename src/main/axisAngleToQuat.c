@@ -1,5 +1,5 @@
-#include "common_local_source_657129997529.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern f32 gSineTable[];
 
 /* Converts an axis (xyz) and angle (w, in 1/65536 turns) into a quaternion using the sine table. */ /* Converts an axis-angle vector (xyz axis scaled by angle, angle in 1/65536 turns) into a quaternion using the sine table. */ f32 *axisAngleToQuat(f32 *quat, f32 *axisAngle) {
@@ -21,3 +21,4 @@ extern f32 gSineTable[];
     quat[3] = *(f32 *)((s8 *) gSineTable + ((((angleIdx >> 1) + 0x4000) >> 2) & 0x3FFC));
     return quat;
 }
+

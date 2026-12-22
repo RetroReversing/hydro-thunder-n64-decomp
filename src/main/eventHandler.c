@@ -1,11 +1,12 @@
-#include "common_local_source_657129997012.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80224A48();
+void noopEventCallback();
 s32 remapSlotFlagBits();
 
-void eventHandler(s32 arg0) {
-    if (remapSlotFlagBits(arg0, 0) & 2) {
-        func_80224A48();
+/* Event handler installed by setEventEnabled: runs the no-op callback when the remapped flags include 0x2. */ void eventHandler(s32 rawFlags) {
+    if (remapSlotFlagBits(rawFlags, 0) & 2) {
+        noopEventCallback();
     }
 }
+

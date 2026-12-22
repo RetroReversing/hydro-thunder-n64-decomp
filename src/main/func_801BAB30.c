@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,24 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_802760EC;
+extern void *sEntryOwner;
 
-void func_801BAB30(void) {
-    void *temp_v1;
+/* Flips the active flag of the entry owned by sEntryOwner (+0x10) and clears its counters; when the entry is already active, its extra fields are cleared too. */ void func_801BAB30(void) {
+    void *entry;
 
-    if (D_802760EC != NULL) {
-        temp_v1 = M2C_FIELD(D_802760EC, M2C_UNK **, 0x10);
-        M2C_FIELD(temp_v1, s32 *, 4) = 0;
-        if (M2C_FIELD(temp_v1, s32 *, 0) == 0) {
-            M2C_FIELD(temp_v1, s32 *, 0) = 1;
+    if (sEntryOwner != NULL) {
+        entry = M2C_FIELD(sEntryOwner, M2C_UNK **, 0x10);
+        M2C_FIELD(entry, s32 *, 4) = 0;
+        if (M2C_FIELD(entry, s32 *, 0) == 0) {
+            M2C_FIELD(entry, s32 *, 0) = 1;
         } else {
-            M2C_FIELD(temp_v1, s32 *, 0) = 0;
-            M2C_FIELD(temp_v1, s32 *, 0x2C) = 0;
-            M2C_FIELD(temp_v1, s32 *, 0x28) = 0;
-            M2C_FIELD(temp_v1, s32 *, 0x24) = 0;
+            M2C_FIELD(entry, s32 *, 0) = 0;
+            M2C_FIELD(entry, s32 *, 0x2C) = 0;
+            M2C_FIELD(entry, s32 *, 0x28) = 0;
+            M2C_FIELD(entry, s32 *, 0x24) = 0;
         }
-        M2C_FIELD(temp_v1, s32 *, 0x38) = 0;
-        M2C_FIELD(temp_v1, s32 *, 0x34) = 0;
-        M2C_FIELD(temp_v1, s32 *, 0x30) = 0;
+        M2C_FIELD(entry, s32 *, 0x38) = 0;
+        M2C_FIELD(entry, s32 *, 0x34) = 0;
+        M2C_FIELD(entry, s32 *, 0x30) = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_657129997291.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80207760(void); /* matched callee */
+s32 getNamedEntryCount(void); /* matched callee */
 s32 func_801E2080(M2C_UNK);                         /* extern */
-extern s32 D_8027B530;
+extern s32 gPoolMarkBase;
 
-s32 getPoolMark(void) {
-    u32 temp_s0;
+/* Returns a pool mark: the work heap offset in words, plus the named-entry count shifted into the high bits. */ s32 getPoolMark(void) {
+    u32 heapWords;
 
-    temp_s0 = (u32) (func_801E2080(0) - D_8027B530) >> 2;
-    return temp_s0 + (func_80207760() << 0x16);
+    heapWords = (u32) (func_801E2080(0) - gPoolMarkBase) >> 2;
+    return heapWords + (getNamedEntryCount() << 0x16);
 }
+

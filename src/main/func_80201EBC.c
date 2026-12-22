@@ -1,5 +1,5 @@
-#include "common_local_source_657129997551.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80201D58(M2C_UNK, M2C_UNK *);          /* extern */
-M2C_UNK func_80201EF8(s32, M2C_UNK *);              /* extern */
+M2C_UNK copyEntryWithFields(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK loadEntryBlock(s32, M2C_UNK *);              /* extern */
 
-void func_80201EBC(s32 arg0, M2C_UNK arg1) {
-    u8 sp10[0x18];
+/* Copies the entry's record into a local buffer, then loads the entry's data block into dest from the record's offsets and size. */ void func_80201EBC(s32 dest, M2C_UNK entry) {
+    u8 record[0x18];
 
-    func_80201D58(arg1, sp10);
-    func_80201EF8(arg0, sp10);
+    copyEntryWithFields(entry, record);
+    loadEntryBlock(dest, record);
 }
+

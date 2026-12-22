@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 D_80258310;
 extern s32 D_8027E3B4;
 extern s32 activeMeterSlot;
@@ -9,7 +9,7 @@ extern u8 D_802C4CA4[];
 
 void resetSlotTableIfFlagged(void);
 void func_801E3308(f32, s32);
-void func_801E24C8(s32, s32);
+void setFrameCallback(s32, s32);
 void func_801E24EC(s32, s32);
 void func_801B06D8(s32, s32);
 void clearPlayerSlots(void);
@@ -48,6 +48,7 @@ extern char updateGameMode[];
         *sGameModePtr = 0;
         setGameMode(2);
     }
-    func_801E24C8((s32) func_8020486C, 0);
+    setFrameCallback((s32) func_8020486C, 0);
     func_801E24EC((s32) updateGameMode, 0);
 }
+

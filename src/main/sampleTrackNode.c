@@ -1,6 +1,6 @@
-#include "common.h"
-
-void func_801F3638(s32 **, s32 *, s32);
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+void resolveNodeValue(s32 **, s32 *, s32);
 void func_801F3C64(s32 *, s32 *, f32, s32);
 void func_801F3D14(s32 *, s32 *, f32, s32);
 
@@ -13,7 +13,7 @@ void func_801F3D14(s32 *, s32 *, f32, s32);
     node = startNode;
     if (linkFlag) {
         do {
-            func_801F3638(&node, node, *(s32 *)(owner + 0x64));
+            resolveNodeValue(&node, node, *(s32 *)(owner + 0x64));
             if (node == NULL) {
                 return 0;
             }

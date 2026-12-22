@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_80039D18 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093758 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,13 +19,13 @@ typedef s32 M2C_UNK32;
 s32 workerLockAcquire();
 s32 workerLockRelease();
 s32 voiceRelease();
-extern u8 audioSeqEnabled;
+extern u8 gAudioSeqEnabled;
 extern u8 audioRingVoices[];
 
 /* When audio sequencing is enabled, under the worker lock, marks the ring voice at voiceIndex as free and releases it if it was in use. */ void releaseRingVoice(s32 voiceIndex) {
     s32 recordOffset;
 
-    if (audioSeqEnabled != 0) {
+    if (gAudioSeqEnabled != 0) {
         workerLockAcquire();
         recordOffset = voiceIndex * 0x18;
         if (*(audioRingVoices + recordOffset) == 1) {
@@ -35,3 +35,4 @@ extern u8 audioRingVoices[];
         workerLockRelease();
     }
 }
+

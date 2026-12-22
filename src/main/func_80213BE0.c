@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,22 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802139C0(void); /* matched callee */
-M2C_UNK func_802139EC();                            /* extern */
+void waitPakMessage(void); /* matched callee */
+M2C_UNK startPakRead();                            /* extern */
 M2C_UNK initRumblePak(s32);                         /* extern */
 extern s32 gMemoryTier;
 
-void func_80213BE0(void) {
+/* Waits for the pak message, initialises the rumble pak on each port up to gMemoryTier, then starts the pak read. */ void func_80213BE0(void) {
     volatile u64 scratch;
-    s32 var_s0;
+    s32 port;
 
-    func_802139C0();
-    var_s0 = 0;
+    waitPakMessage();
+    port = 0;
     if (gMemoryTier > 0) {
         do {
-            initRumblePak(var_s0 & 0xFF);
-            var_s0 += 1;
-        } while (var_s0 < gMemoryTier);
+            initRumblePak(port & 0xFF);
+            port += 1;
+        } while (port < gMemoryTier);
     }
-    func_802139EC();
+    startPakRead();
 }
+

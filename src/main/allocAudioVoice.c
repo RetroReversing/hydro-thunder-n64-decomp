@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_8002F624 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800994B4 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 audioVoiceIsActive();
-s32 func_802392B0();
+s32 deactivateAudioVoice();
 s32 voiceListRemove();
 s32 linkVoiceIntoGroup();
 s32 allocVoiceSlot();
@@ -41,10 +41,11 @@ extern char D_802C1931[];
         voiceListRemove(voiceEntry);
         *(s32 *)(gVoicePoolHandles + voiceOffset) = voiceIndex | ~0xFF;
         if (audioVoiceIsActive(voiceIndex) & 0xFF) {
-            func_802392B0(voiceIndex);
+            deactivateAudioVoice(voiceIndex);
         }
         *(s32 *)(sVoiceTable + voiceOffset) = 0;
         linkVoiceIntoGroup(voiceEntry, groupId);
     }
     return voiceIndex;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to distanceSquared3D in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005D208 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047AB0 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 distanceSquared3D(void *arg0, void *arg1) {
-    f32 temp_ft0;
-    f32 temp_fv0;
-    f32 temp_fv1;
+/* Returns the squared distance between two vec3 points (x, y, z floats at offsets 0, 4, 8). */ f32 distanceSquared3D(void *from, void *to) {
+    f32 diffY;
+    f32 diffZ;
+    f32 diffX;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
-    return (temp_fv1 * temp_fv1) + (temp_ft0 * temp_ft0) + (temp_fv0 * temp_fv0);
+    diffX = M2C_FIELD(from, f32 *, 0) - M2C_FIELD(to, f32 *, 0);
+    diffY = M2C_FIELD(from, f32 *, 4) - M2C_FIELD(to, f32 *, 4);
+    diffZ = M2C_FIELD(from, f32 *, 8) - M2C_FIELD(to, f32 *, 8);
+    return (diffX * diffX) + (diffY * diffY) + (diffZ * diffZ);
 }

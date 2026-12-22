@@ -1,21 +1,22 @@
-#include "common.h"
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
+extern s32 sSlotRecordTable;
+extern s32 gButtonPressBits;
 
-extern s32 D_802CB090;
-extern s32 D_802CB0AC;
+/* Clears two fields (+0x1C and +0x20) in each of the four 0x24-byte slot records in sSlotRecordTable. */ void func_801DC728(void) {
+    s32 *record;
+    s32 i;
+    s32 offset;
 
-void func_801DC728(void) {
-    s32 *var_a0;
-    s32 var_a1;
-    s32 var_v1;
-
-    var_a1 = 0;
-    var_a0 = &D_802CB090;
-    var_v1 = 0;
+    i = 0;
+    record = &sSlotRecordTable;
+    offset = 0;
     do {
-        var_a0[8] = 0;
-        var_a0 += 9;
-        *((s32 *)((u8 *)&D_802CB0AC + var_v1)) = 0;
-        var_v1 += 0x24;
-        var_a1 += 1;
-    } while (var_a1 < 4);
+        record[8] = 0;
+        record += 9;
+        *((s32 *)((u8 *)&gButtonPressBits + offset)) = 0;
+        offset += 0x24;
+        i += 1;
+    } while (i < 4);
 }
+

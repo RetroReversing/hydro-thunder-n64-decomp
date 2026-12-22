@@ -1,5 +1,5 @@
-#include "common_local_source_657129996562.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawPartList(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void func_801B8E70(void *arg0) {
-    drawPartList(M2C_FIELD(arg0, s32 *, 0xC), 0xF, 1);
+/* Draws the part list stored at offset 0xC of an object, using the standard draw parameters. */ void func_801B8E70(void *obj) {
+    drawPartList(M2C_FIELD(obj, s32 *, 0xC), 0xF, 1);
 }
+

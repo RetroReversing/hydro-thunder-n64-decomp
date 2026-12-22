@@ -1,17 +1,18 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern u32 gEntryListStart;
 extern u32 gEntryListEnd;
 
-u16 *func_801F06A4(s32 arg0) {
-    u16 *var_v1;
+/* Scans the entry list between gEntryListStart and gEntryListEnd for an entry with the given id; returns NULL if none matches. */ u16 *func_801F06A4(s32 entryId) {
+    u16 *entry;
 
-    var_v1 = (u16 *) gEntryListStart;
-    while (var_v1 < (u16 *) gEntryListEnd) {
-        if (*var_v1 == arg0) {
-            return var_v1;
+    entry = (u16 *) gEntryListStart;
+    while (entry < (u16 *) gEntryListEnd) {
+        if (*entry == entryId) {
+            return entry;
         }
-        var_v1 += 4;
+        entry += 4;
     }
     return NULL;
 }
+

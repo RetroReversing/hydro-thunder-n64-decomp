@@ -1,5 +1,5 @@
-#include "common_local_source_657129998053.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 typedef struct { char c[15]; } Str15;
 extern char strDidNotFinish[];
 void splitRaceTime(f32, u32 *, u32 *, u32 *);
@@ -40,3 +40,4 @@ void splitRaceTime(f32, u32 *, u32 *, u32 *);
     }
     *(Str15 *)outStr = *(Str15 *)strDidNotFinish;
 }
+

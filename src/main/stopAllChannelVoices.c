@@ -1,7 +1,7 @@
-#include "common_local_source_657129996714.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 s32 setVoiceVolumeLocked();
-extern s32 sVoiceGroupIds;
+extern s32 sVoiceGroupTable;
 extern s32 sChannelVoiceIds[];
 
 /* Stops every voice in the channel slots and in the voice-group table, skipping empty (-1) entries. */ void stopAllChannelVoices(void) {
@@ -21,7 +21,7 @@ extern s32 sChannelVoiceIds[];
     } while (idx < 0x10);
     group = 0;
     noVoice = -1;
-    groupVoices = &sVoiceGroupIds;
+    groupVoices = &sVoiceGroupTable;
     do {
         idx = 0;
         do {
@@ -35,3 +35,4 @@ extern s32 sChannelVoiceIds[];
         groupVoices += 3;
     } while (group < 4);
 }
+

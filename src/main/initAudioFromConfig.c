@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocObject(s32, s32, s32, s32);
-M2C_UNK func_80208B90();
-M2C_UNK func_80214EB8(M2C_UNK);
+M2C_UNK initCellLinkPool();
+M2C_UNK beginCellUpdate(M2C_UNK);
 M2C_UNK func_8021F984();
-M2C_UNK func_8021FE48();
-M2C_UNK func_8022103C();
+M2C_UNK initHullObjectList();
+M2C_UNK initAudioObjectList();
 extern s32 D_802A8464;
 extern s32 D_802A8730;
 extern s32 *gTrackPoints;
@@ -35,7 +35,7 @@ extern s32 D_802B5AC0;
 extern s32 D_802B5C7C;
 extern s32 D_802B5C80;
 extern s32 cellCount;
-extern s32 *D_802BA530;
+extern s32 *sAudioConfig;
 extern s32 D_802BADC4;
 extern s32 cellTable;
 extern s32 D_802C9430;
@@ -71,7 +71,7 @@ typedef struct {
     cfgWord14C = (((Rec_func_8021E3C0_arg0 *) config)->m14C);
     cfgWord150 = (((Rec_func_8021E3C0_arg0 *) config)->m150);
     cfgWord154 = (((Rec_func_8021E3C0_arg0 *) config)->m154);
-    D_802BA530 = config;
+    sAudioConfig = config;
     D_802A8464 = 0;
     cellCount = voiceCount;
     D_802B5C80 = cfgWord148;
@@ -86,11 +86,12 @@ typedef struct {
     gLoadRecords = (((Rec_func_8021E3C0_arg0 *) config)->m184);
     D_802A8740 = allocObject(voiceCount * 0xF8, cfgWord14C, cfgWord150, cfgWord154);
     func_8021F984();
-    configPtr = D_802BA530;
+    configPtr = sAudioConfig;
     gTrackPointCount = *configPtr;
     gTrackPoints = (s32 *) ((u8 *) configPtr + 4);
-    func_80208B90();
-    func_8022103C();
-    func_80214EB8(initArg);
-    func_8021FE48();
+    initCellLinkPool();
+    initAudioObjectList();
+    beginCellUpdate(initArg);
+    initHullObjectList();
 }
+

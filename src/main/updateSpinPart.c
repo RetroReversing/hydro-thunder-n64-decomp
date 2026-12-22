@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -87,3 +87,4 @@ typedef struct {
     M2C_FIELD((((Rec_func_801FB9D0_arg0 *) part)->m4), f32 *, 0x50) = (f32) (spinFactor * 12.566371f * gHullScale);
     matrixToQuat((((Rec_func_801FB9D0_arg0 *) part)->m4) + 0x54, (((Rec_func_801FB9D0_arg0 *) part)->m1C) + 0xC);
 }
+

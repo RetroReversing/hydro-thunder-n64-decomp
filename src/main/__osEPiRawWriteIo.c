@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to __osEPiRawWriteIo in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osEPiRawWriteIo in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010BA50 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */

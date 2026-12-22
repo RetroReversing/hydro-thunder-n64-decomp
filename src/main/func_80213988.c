@@ -1,15 +1,15 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 extern s32 osTvType;
 
-s32 func_80213988(void) {
-    s32 var_v1;
+/* Returns 0 only for PAL TV systems (osTvType 0); NTSC and MPAL return 1. */ s32 func_80213988(void) {
+    s32 result;
 
-    var_v1 = 1;
+    result = 1;
     if (osTvType != 1) {
         if (osTvType < 2) {
-            var_v1 = osTvType != 0;
+            result = osTvType != 0;
         }
     }
-    return var_v1;
+    return result;
 }

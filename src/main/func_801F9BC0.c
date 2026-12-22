@@ -1,5 +1,5 @@
-#include "common_local_source_657129997430.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 loadNamedModel(M2C_UNK *);                       /* extern */
-extern s32 D_8027E268;
+extern s32 collisionModelHandle;
 
-void func_801F9BC0(void) {
-    D_8027E268 = loadNamedModel("GBFCOLLFLH0\0\0\0\0\0?\x80");
+/* Loads the course floor collision model (GBFCOLLFLH0) and stores its handle in collisionModelHandle. */ void func_801F9BC0(void) {
+    collisionModelHandle = loadNamedModel("GBFCOLLFLH0\0\0\0\0\0?\x80");
 }
+

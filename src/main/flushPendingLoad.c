@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,15 +20,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_801E2C74();                            /* extern */
 M2C_UNK func_80224A24(M2C_UNK);                     /* extern */
-extern s32 D_8028877C;
-extern s32 D_802887B4;
+extern s32 gPendingLoadActive;
+extern s32 gPendingLoadFlags;
 
-void flushPendingLoad(void) {
-    if (D_802887B4 & 2) {
-        if (D_8028877C != 0) {
+/* If the pending-load flag (bit 2) is set, runs the load hooks when one is active, then clears the flag. */ void flushPendingLoad(void) {
+    if (gPendingLoadFlags & 2) {
+        if (gPendingLoadActive != 0) {
             func_80224A24(0);
             func_801E2C74();
         }
-        D_802887B4 &= ~2;
+        gPendingLoadFlags &= ~2;
     }
 }
+

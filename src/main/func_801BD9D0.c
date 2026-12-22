@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80276458;
-extern M2C_UNK D_80276494;
+extern M2C_UNK sSlotActive;
+extern M2C_UNK sSlotValue;
 
-s32 func_801BD9D0(void) {
-    s32 var_v1;
-    u32 var_a0;
+/* For each of the five slots, clears sSlotValue when the slot is inactive; always returns 0. */ s32 func_801BD9D0(void) {
+    s32 slotOffset;
+    u32 slotCount;
 
-    var_a0 = 0;
-    var_v1 = 0;
+    slotCount = 0;
+    slotOffset = 0;
     do {
-        var_a0 += 1;
-        if (*((M2C_UNK *)((s8 *)&D_80276458 + var_v1)) == 0) {
-            *((M2C_UNK *)((s8 *)&D_80276494 + var_v1)) = 0;
+        slotCount += 1;
+        if (*((M2C_UNK *)((s8 *)&sSlotActive + slotOffset)) == 0) {
+            *((M2C_UNK *)((s8 *)&sSlotValue + slotOffset)) = 0;
         }
-        var_v1 += 0xC;
-    } while (var_a0 < 5U);
+        slotOffset += 0xC;
+    } while (slotCount < 5U);
     return 0;
 }
+

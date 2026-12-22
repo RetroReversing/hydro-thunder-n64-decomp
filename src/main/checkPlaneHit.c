@@ -1,5 +1,5 @@
-#include "common_local_source_657129996989.h"
-
+#include "decompdecomp_sync_b090e7a92d01cad38eaa.h"
+#line 1 "func.c"
 extern f32 gPlaneHitValue;
 
 /* Tests a moving point (arg0 position, arg1 velocity) against a plane (arg2). If the point crosses the plane within this step it writes the hit point and sets the hit flag; the velocity is flipped first so it moves toward the plane. */ s32 checkPlaneHit(void *arg0, void *arg1, void *arg2) {
@@ -39,3 +39,4 @@ extern f32 gPlaneHitValue;
     }
     return 0;
 }
+

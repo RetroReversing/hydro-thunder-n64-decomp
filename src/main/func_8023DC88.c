@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c3f7f4cc7b85b8a29437.h"
+#line 1 "func.c"
 /* identical to func_800296D8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090F68 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,17 +19,18 @@ typedef s32 M2C_UNK32;
 s32 sndStopEntity();
 extern char sSoundEntityPool[];
 
-void func_8023DC88(void) {
-    s32 temp_a0;
-    s32 var_s0;
-    u32 var_s1;
+/* Stops the sound entity at the start of each of the 8 slots in sSoundEntityPool, which are 0xFF8 bytes apart. */ void func_8023DC88(void) {
+    s32 entityId;
+    s32 slotOffset;
+    u32 slotIndex;
 
-    var_s1 = 0;
-    var_s0 = 0;
+    slotIndex = 0;
+    slotOffset = 0;
     do {
-        temp_a0 = *(s32 *)(sSoundEntityPool + var_s0);
-        var_s0 += 0xFF8;
-        var_s1 += 1;
-        sndStopEntity(temp_a0);
-    } while (var_s1 < 8U);
+        entityId = *(s32 *)(sSoundEntityPool + slotOffset);
+        slotOffset += 0xFF8;
+        slotIndex += 1;
+        sndStopEntity(entityId);
+    } while (slotIndex < 8U);
 }
+
