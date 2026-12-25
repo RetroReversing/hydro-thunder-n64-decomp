@@ -17,22 +17,22 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateCameraMode();                            /* extern */
-M2C_UNK func_801D86DC(M2C_UNK *);                   /* extern */
-M2C_UNK func_801EAFB0();                            /* extern */
+M2C_UNK resetVec3ToDefault(M2C_UNK *);                   /* extern */
+M2C_UNK updateCycleValues();                            /* extern */
 M2C_UNK func_8020418C(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8021E6CC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK drawOwnerViewport(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern s32 gViewportCount;
 extern s32 sEffectTrackCell;
 
 /* Runs one viewport pass: sets up the camera and draws the node tree (with the node-mark pass when enabled), then increments gViewportCount. */ void renderViewportFrame(void) {
     u8 viewState[0x10];
 
-    func_801D86DC(viewState);
+    resetVec3ToDefault(viewState);
     updateCameraMode();
     if (sEffectTrackCell != 0) {
         func_8020418C(0, 0);
     }
-    func_801EAFB0();
-    func_8021E6CC(sEffectTrackCell, 0, 0, -1);
+    updateCycleValues();
+    drawOwnerViewport(sEffectTrackCell, 0, 0, -1);
     gViewportCount += 1;
 }

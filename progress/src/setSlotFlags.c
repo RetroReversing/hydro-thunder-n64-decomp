@@ -1,0 +1,10 @@
+void slotTableLockBegin(void);
+void slotTableLockEnd(void);
+void onSoundSlotFlagsChanged(s32, s32);
+
+/* Stores new flags in a slot record under the table lock, and updates the slot's entry for its key. */ void setSlotFlags(void *slot, s32 flags) {
+    slotTableLockBegin();
+    ((s32 *)slot)[7] = flags;
+    onSoundSlotFlagsChanged(((s32 *)slot)[1], flags);
+    slotTableLockEnd();
+}

@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801B3338(void); /* matched callee */
-M2C_UNK func_801E3308(f32, M2C_UNK);                /* extern */
+void emptyHudHook(void); /* matched callee */
+M2C_UNK setTimerState(f32, M2C_UNK);                /* extern */
 M2C_UNK drawPlayerHud();                            /* extern */
-M2C_UNK func_801E5258();                            /* extern */
+M2C_UNK drawHudWithHook();                            /* extern */
 extern s32 gHudEnabled;
 extern f32 D_8027B3CC;
 extern u32 hudState;
@@ -29,21 +29,21 @@ extern u32 hudState;
     if (gHudEnabled != 0) {
         switch (hudState) {
         case 0:
-            func_801B3338();
-            func_801E3308(D_8027B3CC, 1);
+            emptyHudHook();
+            setTimerState(D_8027B3CC, 1);
             break;
         case 2:
         case 3:
-            func_801E5258();
+            drawHudWithHook();
             return;
         case 4:
             drawPlayerHud();
-            func_801B3338();
+            emptyHudHook();
             return;
         case 1:
         case 5:
-            func_801E5258();
-            func_801E3308(D_8027B3CC, 1);
+            drawHudWithHook();
+            setTimerState(D_8027B3CC, 1);
             break;
         case 6:
             break;

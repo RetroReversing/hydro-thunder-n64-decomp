@@ -1,5 +1,5 @@
-s32 func_80201CE0(s32);
-s32 func_80201DFC(s32);
+s32 getEntryPtr(s32);
+s32 getEntryKey(s32);
 extern u32 gEntryListStart;
 extern u32 gEntryListEnd;
 
@@ -13,7 +13,7 @@ extern u32 gEntryListEnd;
             entryFlags = entry[1];
             if (entryFlags & 2) {
                 if (!(entryFlags & 4)) {
-                    if (func_80201DFC(func_80201CE0(entry[0])) == key) {
+                    if (getEntryKey(getEntryPtr(entry[0])) == key) {
                         return entry;
                     }
                 }

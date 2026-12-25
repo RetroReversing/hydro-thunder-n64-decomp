@@ -1,0 +1,1 @@
+/* Empty HUD hook, called from drawHudByState and drawHudWithHook. Does nothing. */ /* Intentionally empty HUD hook; the default for drawHudWithHook when no overlay is installed. */ void emptyHudHook(void) {}

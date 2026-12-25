@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK resetAuxState();                            /* extern */
 M2C_UNK initIdentityTransform(M2C_UNK *);                   /* extern */
-extern s32 D_80285C88;
+extern s32 sRoundFlag;
 extern s32 gNodeList;
 extern s32 gNodeCapacity;
 extern M2C_UNK D_80288220;
 extern s32 D_80288288;
-extern s32 D_8028828C;
+extern s32 sFsplaModel;
 extern M2C_UNK D_80288290;
 extern s32 D_802882FC;
 extern s32 D_80288300;
@@ -35,8 +35,8 @@ extern s32 D_802883B8;
     initIdentityTransform(&D_80288220);
     D_802883B8 = 0xF;
     D_80288288 = 0;
-    D_8028828C = 0;
-    D_80285C88 = 1;
+    sFsplaModel = 0;
+    sRoundFlag = 1;
     gNodeList = 0;
     gNodeCapacity = 0;
     D_802882FC = 0;

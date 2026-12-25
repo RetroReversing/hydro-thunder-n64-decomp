@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_801EDB7C(void *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-s32 func_801FBB9C(void *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80214648(M2C_UNK *, M2C_UNK);          /* extern */
+s32 applyVehicleHit(void *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK vec3Negate(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK vec3Add(s32, M2C_UNK);                /* extern */
 M2C_UNK normalizeVec3OrAxisX(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80257EF0;
@@ -33,9 +33,9 @@ extern M2C_UNK D_80257EFC;
     if (child != NULL) {
         canMove = 1;
         if (M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC), s32 *, 0x30) != 0) {
-            func_80214648(xform, velocity);
+            vec3Negate(xform, velocity);
             normalizeVec3OrAxisX(xform);
-            canMove = func_801FBB9C(owner, xform, dt, flags);
+            canMove = applyVehicleHit(owner, xform, dt, flags);
         }
         if (canMove != 0) {
             func_801EDB7C(child, dt, velocity, &D_80257EF0, &D_80257EFC);

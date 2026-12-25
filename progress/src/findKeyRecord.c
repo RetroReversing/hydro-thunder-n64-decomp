@@ -7,7 +7,7 @@ extern void *D_8028A074;
 extern s32 sResourceTableCount;
 extern Bank9835C sResourceTables[];
 Hdr9835C *binarySearchRecords(void *, s32, s32, s32, void *);
-void func_802351EC(void);
+void compareRecordKey(void);
 
 /* Looks up the record with this key in each resource table in turn; fills out from the first match and returns 0, or returns -1 if no table has it. */
 s32 findKeyRecord(s16 key, Out9835C *out) {
@@ -16,7 +16,7 @@ s32 findKeyRecord(s16 key, Out9835C *out) {
 
     D_8028A054 = key;
     for (i = 0; i < sResourceTableCount; i++) {
-        header = binarySearchRecords(&D_8028A054, sResourceTables[i].rom, sResourceTables[i].size, 0x1C, func_802351EC);
+        header = binarySearchRecords(&D_8028A054, sResourceTables[i].rom, sResourceTables[i].size, 0x1C, compareRecordKey);
         D_8028A070 = header;
         if (header != NULL) {
             out->a = header->a;

@@ -1,0 +1,54 @@
+void matrixPushConcatAlt(s32);
+void *normalizeVec3OrAxisX(void *);
+void *vec3Cross(void *, void *, void *);
+void *vec3ScaleInPlace(void *, f32);
+typedef struct { f32 m[4][3]; f32 inv[4][3]; } Frame8021D324;
+extern Frame8021D324 D_80288220;
+extern u8 *gMatrixStackSrc;
+typedef struct { u8 pad0[8]; f32 a[3]; f32 b[3]; u8 pad20[0x18]; f32 radius; } Arg8021D324;
+
+void func_8021D324(const Arg8021D324 *arg0) {
+    f32 side[3];
+    f32 dir[3];
+    f32 up[3];
+    f32 toEye[3];
+    f32 center[3];
+    f32 ax = arg0->a[0], ay = arg0->a[1];
+    f32 bx = arg0->b[0], by = arg0->b[1];
+    f32 az, bz;
+    f32 radius;
+
+    center[0] = (ax + bx) * 0.5f;
+    center[1] = (ay + by) * 0.5f;
+    az = arg0->a[2];
+    bz = arg0->b[2];
+    center[2] = (az + bz) * 0.5f;
+    dir[0] = ax - bx;
+    dir[1] = ay - by;
+    dir[2] = az - bz;
+    toEye[0] = *(f32 *) (gMatrixStackSrc + 0x6C) - bx;
+    toEye[1] = *(f32 *) (gMatrixStackSrc + 0x70) - by;
+    radius = arg0->radius;
+    toEye[2] = *(f32 *) (gMatrixStackSrc + 0x74) - bz;
+    vec3Cross(side, dir, toEye);
+    vec3Cross(up, dir, side);
+    normalizeVec3OrAxisX(side);
+    vec3ScaleInPlace(side, radius);
+    normalizeVec3OrAxisX(up);
+    D_80288220.m[0][0] = D_80288220.inv[0][0] = side[0];
+    D_80288220.m[0][1] = D_80288220.inv[1][0] = side[1];
+    D_80288220.m[0][2] = D_80288220.inv[2][0] = side[2];
+    D_80288220.m[1][0] = D_80288220.inv[0][1] = dir[0];
+    D_80288220.m[1][1] = D_80288220.inv[1][1] = dir[1];
+    D_80288220.m[1][2] = D_80288220.inv[2][1] = dir[2];
+    D_80288220.m[2][0] = D_80288220.inv[0][2] = up[0];
+    D_80288220.m[2][1] = D_80288220.inv[1][2] = up[1];
+    D_80288220.m[2][2] = D_80288220.inv[2][2] = up[2];
+    D_80288220.m[3][0] = center[0];
+    D_80288220.m[3][1] = center[1];
+    D_80288220.m[3][2] = center[2];
+    D_80288220.inv[3][0] = -(side[0] * center[0] + side[1] * center[1] + side[2] * center[2]);
+    D_80288220.inv[3][1] = -(dir[0] * center[0] + dir[1] * center[1] + dir[2] * center[2]);
+    D_80288220.inv[3][2] = -(up[0] * center[0] + up[1] * center[1] + up[2] * center[2]);
+    matrixPushConcatAlt((s32) &D_80288220);
+}

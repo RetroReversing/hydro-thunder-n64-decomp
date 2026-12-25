@@ -8,7 +8,7 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) 0
 #endif
-void func_802394D8(); extern u32 sResourceTableCount; extern char sResourceTables[]; extern char sResourceTableBases[];
+void onResourceFirstAcquire(); extern u32 sResourceTableCount; extern char sResourceTables[]; extern char sResourceTableBases[];
 /* Finds the resource entry with resourceId in the 0xFFFF-terminated entryList; on first acquire it resolves the load address and calls the init hook, then bumps the refcount. Always returns 1. */ /* Finds the 0x1C-byte entry with wantedId in the 0xFFFF-terminated list; on first acquire resolves its address and runs init, then bumps its refcount. Always returns 1. */ s32 acquireResourceEntry(s32 resourceId, u16 *entryList) {
     void *sp10[3];
     u32 tableIndex = 0;
@@ -34,7 +34,7 @@ void func_802394D8(); extern u32 sResourceTableCount; extern char sResourceTable
                     base = *(s32 *)(sResourceTableBases + tableOffset);
                     sp10[0] = resEntry + 0xC;
                     *(s32 *)(resEntry + 8) = offset + base;
-                    func_802394D8(&sp10, resEntry + 8, tableIndex, entryId);
+                    onResourceFirstAcquire(&sp10, resEntry + 8, tableIndex, entryId);
                 }
                 (*(u16 *)(resEntry + 2))++;
                 break;

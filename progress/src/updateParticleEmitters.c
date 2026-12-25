@@ -1,0 +1,143 @@
+typedef struct { f32 x; f32 y; f32 z; } Vec3f;
+typedef struct {
+    u32 flags;
+    Vec3f pos;
+    Vec3f dir;
+    Vec3f unk1C;
+    f32 rate;
+    Vec3f vel;
+    s32 unk38;
+    u32 age;
+    f32 acc;
+    s32 spread;
+} Emitter;
+typedef struct {
+    u32 flags;
+    Vec3f pos;
+    Vec3f vel;
+    f32 sizeX;
+    f32 sizeY;
+    s32 unk24;
+    f32 alpha;
+    s32 age;
+    s32 unk30;
+    Emitter *emitter;
+} Particle;
+typedef struct {
+    u8 pad0[0x18];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    f32 unk4C;
+    s32 unk50;
+    f32 unk54;
+    s32 unk58;
+    f32 unk5C;
+} Kind;
+typedef struct { s32 kind; Emitter emitters[4]; } EmitterSet;
+typedef struct { u8 pad0[0xB8]; EmitterSet *set; u8 padBC[0xC]; u8 list[1]; } Owner;
+s32 firstListNode(void *);
+s32 nextListNode(void *, void *);
+Particle *func_801F1C6C(void *, f32, f32, f32);
+Vec3f *addVec3Offset(Vec3f *, Vec3f *, f32, f32, f32);
+Vec3f *vec3Scale(Vec3f *, Vec3f *, f32);
+void vec3Add(Vec3f *, Vec3f *);
+void vec3ScaleInPlace(Vec3f *, f32);
+void setVec3(Vec3f *, f32, f32, f32);
+f32 randomFloat01(void);
+extern Kind gParticleKinds[];
+extern s32 gSineIndex;
+extern f32 gSineTable[];
+
+/* Advances each particle group (fade, drift, size shrink, kill when faint) and spawns new particles from the owner's emitters. */ void updateParticleEmitters(Owner *arg0) {
+    Vec3f spawnOffset;
+    EmitterSet *set;
+    Kind *kind;
+    Emitter *e;
+    Particle *p;
+    s32 group;
+    u32 i;
+    f32 s;
+    f32 t;
+    f32 a;
+    f32 b;
+
+    set = arg0->set;
+    kind = &gParticleKinds[set->kind];
+    for (group = firstListNode(arg0->list); group != 0; group = nextListNode(arg0->list, (void *) group)) {
+        for (p = (Particle *) firstListNode((u8 *) group + 0xC); p != 0; p = (Particle *) nextListNode((u8 *) group + 0xC, p)) {
+            p->alpha *= kind->unk40;
+            s = gSineTable[(((gSineIndex - p->age) << 12) & 0x3000) >> 2];
+            p->alpha += s * 0.07f;
+            if (p->alpha > 0.08f) {
+                vec3Add(&p->pos, &p->vel);
+                p->pos.x += 2.0f * gSineTable[(((u32)(((gSineIndex + p->age) << 14) + 0x4000) >> 2) & 0x3000) >> 2];
+                p->pos.z += 2.0f * s;
+                e = p->emitter;
+                vec3Scale(&spawnOffset, &e->vel, 1.165f);
+                vec3Add(&p->pos, &spawnOffset);
+                if (kind->unk4C != 1.0f) {
+                    vec3ScaleInPlace(&p->vel, kind->unk4C);
+                }
+                p->vel.y += kind->unk5C;
+                p->sizeX *= kind->unk20;
+                p->sizeY *= kind->unk24;
+                if (p->sizeX < 0.35f || p->sizeY < 0.35f) {
+                    p->flags |= 1;
+                }
+                p->unk24 += kind->unk50;
+                p->age++;
+            } else {
+                p->flags |= 1;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        e = &set->emitters[i];
+        if (e->flags & 1) {
+            e->acc += kind->unk28 * e->rate;
+            while (e->acc >= 1.0f) {
+                t = randomFloat01();
+                vec3Scale(&spawnOffset, &e->dir, t * 0.33f + 0.33f);
+                spawnOffset.x += gSineTable[(((u32)((gSineIndex << 0xB) + 0x4000) >> 2) & 0x3E00) >> 2];
+                b = t - 0.5f;
+                spawnOffset.y += 2.0f * b;
+                spawnOffset.z += 2.0f * (0.5f - randomFloat01());
+                p = func_801F1C6C(arg0, e->pos.x + spawnOffset.x, e->pos.y + spawnOffset.y, e->pos.z + spawnOffset.z);
+                if (p == 0) {
+                    break;
+                }
+                p->emitter = e;
+                a = randomFloat01() - 0.5f;
+                setVec3(&spawnOffset, a, randomFloat01(), b);
+                vec3Scale(&p->vel, &spawnOffset, kind->unk44 + (t * kind->unk48));
+                p->sizeX = (t * kind->unk18) + 1.0f;
+                t = randomFloat01();
+                p->sizeY = (t * kind->unk1C) + 1.0f;
+                p->alpha = kind->unk38 + (t * kind->unk3C);
+                if (p->alpha > 1.0f) {
+                    p->alpha = 1.0f;
+                }
+                p->unk24 = t * kind->unk54;
+                e->acc -= 0.999f;
+            }
+            e->age++;
+            vec3Add(&e->pos, &e->vel);
+            if ((e->flags & 2) && e->age >= 4) {
+                e->flags = 0;
+            }
+        }
+    }
+}
+
+

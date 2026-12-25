@@ -7,11 +7,11 @@ typedef struct {
     u8 tail[0x3e];
 } Entry8C;
 
-extern Entry8C *audioVoiceTable;
+extern Entry8C *gAudioVoiceTable;
 extern f64 D_80273218;
 
 /* Stores four 16-bit voice parameters into the audio voice table entry for voiceIndex, scaling the third value to float. */ void setAudioVoiceParams(s32 voiceIndex, u16 *params) {
-    u32 tableBase = (u32)audioVoiceTable;
+    u32 tableBase = (u32)gAudioVoiceTable;
     s32 voiceSlot = voiceIndex * 13;
     u16 a = params[0];
     Entry8C *voice = (Entry8C *)((u32)(voiceSlot * 8) + tableBase);

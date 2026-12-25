@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void clearHudElements(void); /* matched callee */
 M2C_UNK func_801E3650();                            /* extern */
-M2C_UNK func_801E5280(s32);                         /* extern */
+M2C_UNK drawBoostMeter(s32);                         /* extern */
 M2C_UNK func_801E57D0(s32);                         /* extern */
 M2C_UNK func_801E68D8(f32, f32, f32, f32, f32);     /* extern */
 extern s32 gMenuResult;
@@ -38,7 +38,7 @@ extern s32 gHudReady;
         if (gMenuResult < 3) {
             func_801E57D0(playerIndex);
         }
-        func_801E5280(playerIndex);
+        drawBoostMeter(playerIndex);
         func_801E3650();
     }
 }

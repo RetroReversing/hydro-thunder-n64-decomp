@@ -1,7 +1,7 @@
 extern void setScreenVisible(int);
 extern void *Amemset(void *, int, unsigned int);
 extern void osInitialize(void);
-extern void func_8024E1A0(void);
+extern void noOpMainHook(void);
 extern void osViBlack(int);
 extern void osCreateThread(void *, int, void *, void *, void *, int);
 extern void osStartThread(void *);
@@ -21,7 +21,7 @@ void main(void) {
     Amemset((void *)0x80113400, 0, 0x25800);
     Amemset((void *)0x80138C00, 0, 0x25800);
     osInitialize();
-    func_8024E1A0();
+    noOpMainHook();
     osViBlack(1);
     osCreateThread(bootOSThread, 1, bootThreadEntry, 0, gameMainOSThread, 8);
     osStartThread(bootOSThread);

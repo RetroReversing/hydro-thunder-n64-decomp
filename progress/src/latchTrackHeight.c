@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void latchTrackHeight(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg0, f32 *, 0x14);
+/* Copies the height float at offset 0x14 of a track sample into its paired slot at 0x1C. */ void latchTrackHeight(void *sample) {
+    M2C_FIELD(sample, f32 *, 0x1C) = (f32) M2C_FIELD(sample, f32 *, 0x14);
 }

@@ -1,12 +1,12 @@
-void func_80235CAC(void);
-void func_8024DDF0(void);
+void pauseAudioForVi(void);
+void resetSpProgramCounter(void);
 void osCreateMesgQueue(void *, void *, s32);
 s32 osRecvMesg(void *, void *, s32);
 s32 osSetEventMesg(s32, void *, s32);
 void osViBlack(s32);
 void osViSetMode(s32);
 s32 clearFrameBuffers(void);
-void func_80213BE0(void);
+void initRumblePaks(void);
 extern s32 osTvType;
 extern char gViModeTable[];
 extern char gViEventQueue[];
@@ -48,9 +48,9 @@ block_6c:
     modeOffset = modeOffsetSum << 4;
     osViSetMode(modeOffset + (s32)gViModeTable);
     osViBlack(1);
-    func_80235CAC();
-    func_80213BE0();
-    func_8024DDF0();
+    pauseAudioForVi();
+    initRumblePaks();
+    resetSpProgramCounter();
     for (;;) {
     }
 }

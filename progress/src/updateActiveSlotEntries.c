@@ -16,22 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801FDAE0(M2C_UNK *);                   /* extern */
-M2C_UNK func_801FDAE8(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8027E208;
-extern s32 D_8027E268;
+M2C_UNK noOpSlotEntryHook(M2C_UNK *);                   /* extern */
+M2C_UNK stepSlotCounters(M2C_UNK *);                   /* extern */
+extern M2C_UNK gSlotTable;
+extern s32 collisionModelHandle;
 
-/* When D_8027E268 is set, runs both entry updates for each of the three 0x20-byte entries whose first word is nonzero. */ void updateActiveSlotEntries(void) {
+/* When collisionModelHandle is set, runs both entry updates for each of the three 0x20-byte entries whose first word is nonzero. */ void updateActiveSlotEntries(void) {
     M2C_UNK *slotEntry;
     u32 entryOffset;
 
-    if (D_8027E268 != 0) {
-        slotEntry = &D_8027E208;
+    if (collisionModelHandle != 0) {
+        slotEntry = &gSlotTable;
         entryOffset = 0;
         do {
-            if (*((M2C_UNK *)((s8 *)&D_8027E208 + entryOffset)) != 0) {
-                func_801FDAE0(slotEntry);
-                func_801FDAE8(slotEntry);
+            if (*((M2C_UNK *)((s8 *)&gSlotTable + entryOffset)) != 0) {
+                noOpSlotEntryHook(slotEntry);
+                stepSlotCounters(slotEntry);
             }
             entryOffset += 0x20;
             slotEntry += 8;

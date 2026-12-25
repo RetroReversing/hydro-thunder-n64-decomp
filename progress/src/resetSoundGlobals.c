@@ -39,11 +39,11 @@ extern M2C_UNK D_802756E8;
 extern M2C_UNK D_802758A0;
 extern s32 D_802760E0;
 extern s32 D_802760E8;
-extern s32 D_802760EC;
+extern s32 sEntryOwner;
 extern s32 sSharedFlags;
-extern s32 D_802760F4;
-extern M2C_UNK D_802760F8;
-extern M2C_UNK D_80276120;
+extern s32 gToggleFlag;
+extern M2C_UNK gPendingFlagA;
+extern M2C_UNK gPendingFlagB;
 extern M2C_UNK D_80276148;
 
 /* Clears the sound state globals and restores their default float values. */ void resetSoundGlobals(void) {
@@ -79,11 +79,11 @@ extern M2C_UNK D_80276148;
         i += 1;
     } while (i < 2U);
     D_802760E8 = 0;
-    D_802760EC = 0;
+    sEntryOwner = 0;
     sSharedFlags = 0;
-    D_802760F4 = 0;
-    Amemset(&D_802760F8, 0, 0x28);
-    Amemset(&D_80276120, 0, 0x28);
+    gToggleFlag = 0;
+    Amemset(&gPendingFlagA, 0, 0x28);
+    Amemset(&gPendingFlagB, 0, 0x28);
     i = 0;
     do {
         Amemset(((M2C_UNK *)((u8 *)&D_80276148 + i * 40)), 0, 0x28);

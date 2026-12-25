@@ -1,7 +1,7 @@
 /* identical to releaseResourceById in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void workerLockAcquire(s32, u16 *);
 void workerLockRelease(void);
-void func_802394E0(void *, s32);
+void onResourceUnload(void *, s32);
 extern char sResourceTableBase[];
 extern s32 sResourceTableCount;
 extern char sResourceTables[];
@@ -57,7 +57,7 @@ typedef struct
           }
           else
           {
-            func_802394E0(entry + 0xC, *((s32 *) (entry + 4)));
+            onResourceUnload(entry + 0xC, *((s32 *) (entry + 4)));
             released = 1;
           }
         }

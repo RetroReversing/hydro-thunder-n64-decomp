@@ -20,14 +20,14 @@ M2C_UNK setGameMode(M2C_UNK);                     /* extern */
 M2C_UNK resetGameModeState(M2C_UNK);                     /* extern */
 M2C_UNK func_80228D80(M2C_UNK);                     /* extern */
 M2C_UNK setHudEvent(M2C_UNK);                     /* extern */
-M2C_UNK func_80229624(M2C_UNK);                     /* extern */
+M2C_UNK setModeTransitionFlag(M2C_UNK);                     /* extern */
 M2C_UNK resetLoadState();                            /* extern */
-M2C_UNK func_8022EA58();                            /* extern */
+M2C_UNK resetGameModeToDefault();                            /* extern */
 extern s32 sNextModeIndex;
 extern s32 sNextModeSlot;
 extern s32 sResetPending;
 
-/* Runs resetLoadState each call; if sResetPending is set, clears sNextModeIndex and sNextModeSlot, resets the game mode and HUD event, and returns. Otherwise calls func_8022EA58. */ void resetGameModeIfPending(void) {
+/* Runs resetLoadState each call; if sResetPending is set, clears sNextModeIndex and sNextModeSlot, resets the game mode and HUD event, and returns. Otherwise calls resetGameModeToDefault. */ void resetGameModeIfPending(void) {
     resetLoadState();
     if (sResetPending != 0) {
         sNextModeIndex = -1;
@@ -36,8 +36,8 @@ extern s32 sResetPending;
         resetGameModeState(1);
         func_80228D80(0);
         setHudEvent(0);
-        func_80229624(1);
+        setModeTransitionFlag(1);
         return;
     }
-    func_8022EA58();
+    resetGameModeToDefault();
 }

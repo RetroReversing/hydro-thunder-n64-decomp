@@ -19,7 +19,7 @@
 extern u16 D_802A4CC0;
 extern u32 __osViIntrCount, __osBaseCounter;
 extern u64 __osCurrentTime;
-void *func_802504E0(void);
+void *getViCurrentContext(void);
 void __osViSwapContext(void);
 u32 osGetCount(void);
 void __osTimerInterrupt(void);
@@ -36,7 +36,7 @@ void osSendMesg(s32, s32, s32);
     void *q;
 
     viCtx = arg0;
-    D_802A4CC0 = F(func_802504E0(), u16, 2);
+    D_802A4CC0 = F(getViCurrentContext(), u16, 2);
     if (!D_802A4CC0) {
         D_802A4CC0 = 1;
     }
@@ -48,7 +48,7 @@ void osSendMesg(s32, s32, s32);
         case 13:
             __osViSwapContext();
             if (--D_802A4CC0 == 0) {
-                viCtx = func_802504E0();
+                viCtx = getViCurrentContext();
                 if (F(viCtx, s32, 16)) {
                     osSendMesg(F(viCtx, s32, 16), F(viCtx, s32, 20), 0);
                 }

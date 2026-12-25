@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 libmExp(f64);
-f64 func_802521A0(f64);
+f64 log(f64);
 f64 fabs(f64);
 extern f64 D_80270610;
 
@@ -43,7 +43,7 @@ extern f64 D_80270610;
         }
         base = fabs(base);
     }
-    expResult = libmExp(func_802521A0(base) * exponent);
+    expResult = libmExp(log(base) * exponent);
     signF = (f64) resultSign;
     return expResult * signF;
 }

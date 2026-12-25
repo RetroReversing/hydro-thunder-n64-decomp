@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8027E4C0;
+extern M2C_UNK sSlotInUse;
 
-void clearSlotFlag(s32 arg0) {
-    *(&D_8027E4C0 + arg0) = 0;
+/* Marks the given slot as no longer in use in sSlotInUse. */ void clearSlotFlag(s32 slot) {
+    *(&sSlotInUse + slot) = 0;
 }

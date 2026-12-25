@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E2C74();                            /* extern */
-M2C_UNK func_80224A24(M2C_UNK);                     /* extern */
-extern s32 D_8028877C;
-extern s32 D_802887B4;
+M2C_UNK onPendingLoadFlush();                            /* extern */
+M2C_UNK noOpGameModeHook(M2C_UNK);                     /* extern */
+extern s32 gPendingLoadActive;
+extern s32 gPendingLoadFlags;
 
-void flushPendingLoad(void) {
-    if (D_802887B4 & 2) {
-        if (D_8028877C != 0) {
-            func_80224A24(0);
-            func_801E2C74();
+/* If the pending-load flag (bit 2) is set, runs the load hooks when one is active, then clears the flag. */ void flushPendingLoad(void) {
+    if (gPendingLoadFlags & 2) {
+        if (gPendingLoadActive != 0) {
+            noOpGameModeHook(0);
+            onPendingLoadFlush();
         }
-        D_802887B4 &= ~2;
+        gPendingLoadFlags &= ~2;
     }
 }

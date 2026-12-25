@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801E9544(void *, s32); /* matched callee */
-M2C_UNK func_80214DD0(s32);                         /* extern */
+s32 unlinkObjectFromList(void *, s32); /* matched callee */
+M2C_UNK noOpResourceRelease(s32);                         /* extern */
 extern M2C_UNK gObjectList;
 
-void releaseGameObject(void *arg0) {
-    s32 temp_a0;
+/* Releases a game object: frees the resource attached at +0xFC if there is one, clears that field, and unlinks the object from gObjectList. Does nothing for NULL. */ void releaseGameObject(void *object) {
+    s32 resource;
 
-    if (arg0 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0xFC);
-        if (temp_a0 != 0) {
-            func_80214DD0(temp_a0);
-            M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    if (object != NULL) {
+        resource = M2C_FIELD(object, s32 *, 0xFC);
+        if (resource != 0) {
+            noOpResourceRelease(resource);
+            M2C_FIELD(object, s32 *, 0xFC) = 0;
         }
-        func_801E9544(&gObjectList, (s32) arg0);
+        unlinkObjectFromList(&gObjectList, (s32) object);
     }
 }

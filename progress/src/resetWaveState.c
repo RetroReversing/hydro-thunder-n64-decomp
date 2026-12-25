@@ -1,8 +1,8 @@
-extern s32 D_802764D0;
-extern s32 D_802764D4;
+extern s32 gEffectEnabled;
+extern s32 gEffectElapsed;
 extern s32 gWaveFadeActive;
 extern f32 gWaveGain;
-extern s32 D_802764E0;
+extern s32 gGateEnabled;
 extern s32 waveActive;
 extern s32 waveTimer;
 extern s32 waveLevel0;
@@ -19,7 +19,7 @@ extern s32 D_80276918;
 extern char D_80276940[];
 extern s32 D_802769A8;
 
-void func_801BE808(void);
+void noOpWaveStateHook(void);
 void setAllWaveGains(f32);
 
 /* Resets the wave state: clears the flags and counters, sets the gain to 1.0, and clears six per-entry tables. */ void resetWaveState(void) {
@@ -29,14 +29,14 @@ void setAllWaveGains(f32);
     s32 one;
     u32 entry;
 
-    D_802764E0 = 0;
-    D_802764D0 = 0;
-    D_802764D4 = 0;
+    gGateEnabled = 0;
+    gEffectEnabled = 0;
+    gEffectElapsed = 0;
     waveActive = 0;
     waveTimer = 0;
     gWaveFadeActive = 0;
     gWaveGain = 1.0f;
-    func_801BE808();
+    noOpWaveStateHook();
     D_802768EC = 0;
     D_802769A8 = 0;
     D_802768F8 = 8000.0f;

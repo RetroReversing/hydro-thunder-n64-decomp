@@ -1,0 +1,181 @@
+void resetSceneStats();
+s32 getHeapFreeBytes(void);
+s32 setHudState(s32);
+void resetSceneFlag();
+void func_801AF740(s32, s32);
+void func_801AF848();
+void setupTableEntriesById(s32);
+void func_801BDDD8();
+void resetAudioState();
+void beginSlotSetup(s32, u16);
+void func_801C2144(s32);
+void setupCourseModels();
+void func_801D7760();
+void resetSlotRecords();
+void clearContactEffects();
+void func_801DD98C();
+void saveViewportSlot(u32);
+void setLocalVehicle();
+void setEffectTrackMode(s32);
+void setFrameCallback(s32 *, s32);
+void setModeCallback(s32 *, s32);
+void resetSceneDefaults();
+void loadHudAssets();
+void func_801E3F24();
+void func_801EF520();
+s32 getPoolMark();
+void func_801F0F70();
+void clearSlotTable();
+void loadCollisionModel();
+void refreshEffectSlots();
+void func_801FF228();
+void resetAllEffectSlots();
+void func_80200470();
+void setTrackPhase(s32);
+void loadCourseAssets();
+void loadCurrentCourse(s32);
+s32 getHeapMark();
+void onMemoryCheckpoint();
+void initTrackViewDefault();
+void func_80208588(s32, s32);
+void resetSceneStepStates();
+void getFreeRamBytes();
+void setHeapMarkEnabled(s32);
+void setHeapMarkValue(s32);
+void initNodePool(s32);
+void sceneLoadMarker(s32);
+void resetMatrixCounts();
+typedef struct {
+    u8 pad0[0x330];
+} SlotRec;
+extern s32 D_802B4378;
+extern s32 gMenuResult;
+extern s32 sSavedHeapMark;
+extern s32 sSavedPackedEntry;
+extern s32 D_8027E33C;
+extern s32 D_8027E340;
+extern s32 D_8027E344;
+extern s32 activeMeterSlot;
+extern s32 D_802B2844;
+extern s32 sEffectTrackCell;
+extern char D_802C4C86[];
+extern SlotRec gEffectRecords[];
+extern u32 sSlotCount;
+extern s32 gCourseIndex;
+extern s32 gCourseVariant;
+extern s32 updateGameplayFrame;
+extern s32 runViewportFrame;
+extern s32 drawSplitscreenViewports;
+extern s32 drawThreePlayerViewports;
+extern s32 setupSplitScreenViewports;
+
+void func_802021C0(void) {
+    u32 i;
+
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    sceneLoadMarker(1);
+    setFrameCallback(&updateGameplayFrame, 0);
+    switch (gMenuResult) {
+    case 1:
+        setModeCallback(&runViewportFrame, 0);
+        break;
+    case 2:
+        setModeCallback(&setupSplitScreenViewports, 0);
+        break;
+    case 3:
+        setModeCallback(&drawThreePlayerViewports, 0);
+        break;
+    case 4:
+        setModeCallback(&drawSplitscreenViewports, 0);
+        break;
+    }
+    setHeapMarkEnabled(1);
+    setHeapMarkValue(1);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    sSavedHeapMark = getHeapMark();
+    sSavedPackedEntry = getPoolMark();
+    resetSlotRecords();
+    resetSceneDefaults();
+    resetMatrixCounts();
+    func_801F0F70();
+    resetSceneStepStates();
+    func_801EF520();
+    clearContactEffects();
+    resetAudioState();
+    resetSceneFlag();
+    func_801D7760();
+    initNodePool(0x20);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    initTrackViewDefault();
+    func_80208588(gCourseIndex, 1);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    loadCourseAssets();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    loadHudAssets();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    loadCurrentCourse(0);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    beginSlotSetup(gCourseIndex, *(u16 *)(D_802C4C86 + activeMeterSlot * 0x330));
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    clearSlotTable();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    loadCollisionModel();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    func_801DD98C();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    func_801AF740(1, 0);
+    func_801FF228();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    refreshEffectSlots();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    func_801AF848();
+    func_801E3F24();
+    setupCourseModels();
+    setupTableEntriesById(gCourseIndex);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    func_801C2144(gCourseIndex);
+    setTrackPhase(0);
+    resetSceneStats(D_802B4378);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    resetAllEffectSlots();
+    D_8027E33C = 1;
+    func_80200470();
+    onMemoryCheckpoint();
+    getFreeRamBytes();
+    getHeapFreeBytes();
+    if (gCourseIndex == 5) {
+        func_801BDDD8();
+    }
+    setHudState(1);
+    D_8027E344 = 1;
+    if (gMenuResult >= 3) {
+        D_8027E344 = 0;
+    }
+    sEffectTrackCell = 0;
+    for (i = 0; i < sSlotCount; i++) {
+        setLocalVehicle(i, &gEffectRecords[i]);
+        setEffectTrackMode(D_8027E344);
+        gCourseVariant = 0;
+        D_802B2844 = 0;
+        saveViewportSlot(i);
+    }
+    D_8027E340 = 1;
+    sceneLoadMarker(0);
+    getFreeRamBytes();
+    getHeapFreeBytes();
+}

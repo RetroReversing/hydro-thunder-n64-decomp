@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802394D0();
+s32 noOpAudioResetHook();
 extern s32 sResourceTableCount;
 extern s32 gSortedEntryCount;
 extern s32 gCountedEntryCount;
@@ -39,5 +39,5 @@ extern s32 workerEntryCount;
         *(s16 *)(bucketStarts + bucketOffset) = 0;
         bucketOffset += 4;
     } while (bucketOffset < 0x800);
-    func_802394D0();
+    noOpAudioResetHook();
 }

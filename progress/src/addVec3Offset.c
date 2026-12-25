@@ -1,0 +1,1 @@
+/* Writes base offset by (dx, dy, dz) into out and returns out. */ f32 *addVec3Offset(f32 *out, f32 *base, f32 dx, f32 dy, f32 dz) { f32 outX = base[0] + dx; f32 outY = base[1] + dy; f32 outZ = base[2] + dz; out[0] = outX; out[1] = outY; out[2] = outZ; return out; }

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80201CE0(s32); /* matched callee */
-u32 func_80201DFC(s32);                             /* extern */
+s32 getEntryPtr(s32); /* matched callee */
+u32 getEntryKey(s32);                             /* extern */
 extern u32 gEntryListStart;
 extern u32 gEntryListEnd;
 
@@ -37,7 +37,7 @@ extern u32 gEntryListEnd;
                 flags = M2C_FIELD(entry, u16 *, 2);
                 if ((flags & 2)) {
                     if (!(flags & 4)) {
-                        rank = func_80201DFC(func_80201CE0((s32) M2C_FIELD(entry, u16 *, 0)));
+                        rank = getEntryKey(getEntryPtr((s32) M2C_FIELD(entry, u16 *, 0)));
                         if (rank < lowestRank) {
                             lowestRank = rank;
                             best = entry;

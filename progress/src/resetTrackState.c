@@ -16,32 +16,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801FE138(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_802007D0(M2C_UNK);                     /* extern */
-M2C_UNK func_8020C668();                            /* extern */
-M2C_UNK func_802280F4();                            /* extern */
+M2C_UNK setModelVariant(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setTrackPhase(M2C_UNK);                     /* extern */
+M2C_UNK runStartupFrames();                            /* extern */
+M2C_UNK restoreMemoryMarks();                            /* extern */
 extern s32 gTrackEventIndex;
-extern s8 D_80288777;
+extern s8 gTrackEventType;
 extern s8 D_80288778;
-extern s32 D_8028877C;
+extern s32 gPendingLoadActive;
 extern s16 gTrackEventCount;
 extern s32 D_802887AC;
 extern s32 D_802887B0;
-extern s32 D_802887B4;
+extern s32 gPendingLoadFlags;
 extern s32 D_802887B8;
 extern s32 hudState;
 
 /* Resets the per-track event index and count, the HUD state, and the track's flag and counter globals, then calls the subsystem reset routines. */ void resetTrackState(void) {
-    func_801FE138(0, 0);
-    func_802007D0(1);
+    setModelVariant(0, 0);
+    setTrackPhase(1);
     hudState = 3;
     D_80288778 = 0;
-    D_80288777 = 0;
-    D_802887B4 = 0;
+    gTrackEventType = 0;
+    gPendingLoadFlags = 0;
     gTrackEventIndex = 0;
-    func_802280F4();
-    func_8020C668();
-    D_8028877C = 0;
+    restoreMemoryMarks();
+    runStartupFrames();
+    gPendingLoadActive = 0;
     gTrackEventCount = 0;
     D_802887B0 = 0;
     D_802887AC = 0;

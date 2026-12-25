@@ -1,9 +1,9 @@
-extern u32 activeEffectSlotCount;
+extern u32 gActiveEffectSlotCount;
 extern void *activeEffectSlots[];
 extern char effectSlots[];
 extern char D_802C4CE0[];
 
-void func_801AFC28();
+void emptyEffectSlotHook();
 s32 updateEffectSlotInputs();
 s32 func_801AFC30();
 s32 func_801AFE48();
@@ -15,7 +15,7 @@ s32 func_801AFE48();
     u32 i;
 
     
-    for (i = 0; i < activeEffectSlotCount; i += 1) {
+    for (i = 0; i < gActiveEffectSlotCount; i += 1) {
 
             slotIndex = *(u16 *)((u8 *)activeEffectSlots[i] + 4);
             slotOffset = slotIndex * 0x330;
@@ -28,7 +28,7 @@ s32 func_801AFE48();
                     updateEffectSlotInputs(slotIndex);
                     break;
                 case 2:
-                    func_801AFC28();
+                    emptyEffectSlotHook();
                     break;
                 case 3:
                     func_801AFC30(slotIndex);

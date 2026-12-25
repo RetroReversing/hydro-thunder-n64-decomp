@@ -1,0 +1,1 @@
+/* Sound-id gate used by startSoundEffect and func_801BF384; this build always allows the sound (returns 1). */ unsigned int isSoundIdAllowed(unsigned int soundId, unsigned int unused1, unsigned int unused2, unsigned int unused3) { return 0 + (1); }

@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setFlagBit(void *obj, s32 bit);
+void setObjectFlagBit(void *obj, s32 bit);
 
 /* Sets render flag bit 2 (useAltFlag) or bit 1 on the owner's state, bumps its counter, and when useAltFlag is set and src is given, sets the bit from src's u16 at offset 4. */
 void updateRenderFlags(void *owner, s32 useAltFlag, void *src) {
@@ -33,6 +33,6 @@ void updateRenderFlags(void *owner, s32 useAltFlag, void *src) {
     }
     M2C_FIELD(state, s32 *, 8) = (s32) (M2C_FIELD(state, s32 *, 8) + 1);
     if ((src != NULL) & (useAltFlag != 0)) {
-        setFlagBit(state, (s32) M2C_FIELD(src, u16 *, 4));
+        setObjectFlagBit(state, (s32) M2C_FIELD(src, u16 *, 4));
     }
 }

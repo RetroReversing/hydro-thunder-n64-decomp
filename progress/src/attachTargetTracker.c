@@ -20,12 +20,12 @@ void *allocObject(M2C_UNK);                       /* extern */
 f32 func_80214450(M2C_UNK *, s32);                  /* extern */
 M2C_UNK vec3Sub(void *, M2C_UNK *, s32);      /* extern */
 M2C_UNK normalizeVec3OrAxisX(void *);                      /* extern */
-extern M2C_UNK D_802685C0;
-extern M2C_UNK func_801B4494;
+extern M2C_UNK gFlyerWaypointApproach;
+extern M2C_UNK updateFlyerPath;
 
-/* Gives owner a 0x28-byte tracker object aimed at the fixed point D_802685C0:
+/* Gives owner a 0x28-byte tracker object aimed at the fixed point gFlyerWaypointApproach:
    stores the direction vector, a scaled distance and the yaw, then sets the
-   owner's per-frame callback to func_801B4494. Returns 0. */
+   owner's per-frame callback to updateFlyerPath. Returns 0. */
 s32 attachTargetTracker(void *owner) {
     f32 scaledDist;
     s32 ownerPos;
@@ -38,16 +38,16 @@ s32 attachTargetTracker(void *owner) {
         ownerPos = owner + 0x24;
         M2C_FIELD(owner, M2C_UNK **, 0x10) = tracker;
         M2C_FIELD(tracker, s32 *, 0) = 5;
-        vec3Sub(dirVec, &D_802685C0, ownerPos);
+        vec3Sub(dirVec, &gFlyerWaypointApproach, ownerPos);
         normalizeVec3OrAxisX(dirVec);
-        scaledDist = func_80214450(&D_802685C0, ownerPos) * 0.028571429f;
+        scaledDist = func_80214450(&gFlyerWaypointApproach, ownerPos) * 0.028571429f;
         M2C_FIELD(tracker, s32 *, 0x18) = 0;
         M2C_FIELD(tracker, s32 *, 0x14) = 0;
         M2C_FIELD(tracker, f32 *, 0x10) = scaledDist;
         M2C_FIELD(tracker, s32 *, 0x1C) = getVec3Yaw(ownerPos);
         M2C_FIELD(tracker, s32 *, 0x20) = 0;
         M2C_FIELD(tracker, s32 *, 0x24) = 0;
-        M2C_FIELD(owner, M2C_UNK **, 0xA8) = &func_801B4494;
+        M2C_FIELD(owner, M2C_UNK **, 0xA8) = &updateFlyerPath;
         M2C_FIELD(owner, s32 *, 0) = (s32) (M2C_FIELD(owner, s32 *, 0) | 0x100000);
     }
     return 0;

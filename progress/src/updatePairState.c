@@ -1,15 +1,15 @@
 #define F(p, o) (*(u32 *)((u8 *)(p) + (o)))
 
 void handleVehiclePairContact(void);
-void func_801FA93C(void);
+void resolvePairCollision(void);
 void handleVehiclePairContactAlt(void);
 void func_801FAFB0(void);
-void func_801FB3DC(void);
+void applyVehiclePairContact(void);
 void func_801FB4D8(void);
 extern void *pairRecA;
 extern void *pairRecB;
-extern void *D_8027E1E8;
-extern void *D_8027E1EC;
+extern void *pairCraftA;
+extern void *pairCraftB;
 
 /* Dispatches on the state of record B and, for each state, orders the two linked records by flag 0x1000 before calling the matching handler. */ void updatePairState(void) {
     void *recA;
@@ -43,14 +43,14 @@ L73C:
         return;
     }
     if (flagsA & 0x1000) {
-        D_8027E1E8 = recA;
-        D_8027E1EC = recB;
-        func_801FA93C();
+        pairCraftA = recA;
+        pairCraftB = recB;
+        resolvePairCollision();
         return;
     }
-    D_8027E1E8 = recB;
-    D_8027E1EC = recA;
-    func_801FA93C();
+    pairCraftA = recB;
+    pairCraftB = recA;
+    resolvePairCollision();
     return;
 
 L7BC:
@@ -63,7 +63,7 @@ L7BC:
 
 L80C:
     if (!(F(F(pairRecA, 0x10), 0x80) & 0x1000) || (F(F(recB, 0x4), 0x18) & 4)) {
-        func_801FB3DC();
+        applyVehiclePairContact();
         return;
     }
     func_801FB4D8();

@@ -15,9 +15,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801C0DD8(void); /* matched callee */
+s32 returnZeroVoiceHook(void); /* matched callee */
 s32 releaseVoiceSlot(s32); /* matched callee */
-s32 func_801C0E78(void); /* matched callee */
+s32 playbackNoopHook(void); /* matched callee */
 M2C_UNK flushVoiceUpdates();                            /* extern */
 extern s32 slotSystemEnabled;
 
@@ -32,8 +32,8 @@ s32 shutdownVoiceSlots(void) {
             releaseVoiceSlot(slot);
             slot += 1;
         } while (slot < 4);
-        func_801C0E78();
-        func_801C0DD8();
+        playbackNoopHook();
+        returnZeroVoiceHook();
         slotSystemEnabled = 0;
     }
     return 1;

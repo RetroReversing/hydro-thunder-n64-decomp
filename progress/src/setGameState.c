@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8022E784(s32);                             /* extern */
-s32 func_8022E7BC(s32);                             /* extern */
-s32 func_8022E7E8(s32);                             /* extern */
+s32 getLastLoadStepValue(s32);                             /* extern */
+s32 takeLoadStepLog(s32);                             /* extern */
 extern s32 gPakHeaderValid;
 extern s32 gStatePending;
 extern s32 gGameState;
@@ -22,11 +22,11 @@ extern s32 gGameState;
         goto block_8;
     }
     if (state == 0x14) {
-        nextState = func_8022E7BC(pakFlag);
+        nextState = getLastLoadStepValue(pakFlag);
         goto block_8;
     }
     if (state == 0x15) {
-        nextState = func_8022E7E8(pakFlag);
+        nextState = takeLoadStepLog(pakFlag);
 block_8:
         gGameState = nextState;
     }

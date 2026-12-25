@@ -43,3 +43,20 @@ typedef struct Vec2f {
     f32 x;
     f32 y;
 } Vec2f;
+
+/* One entry of gAudioVoiceTable: 0x68 bytes. Fields with no known meaning yet are named by offset. */
+typedef struct AudioVoiceEntry {
+    s8 active;
+    u8 pad_01[0x1F];
+    u16 param20;
+    u8 pad_22[0x26];
+    u16 param48;
+    s32 field4C;
+    s32 field50;
+    f32 volume;
+    s32 field58;
+    s8 field5C;
+    u8 pad_5D[4];
+    s8 field61;
+    u8 pad_62[0x06];
+} AudioVoiceEntry;

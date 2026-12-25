@@ -1,6 +1,6 @@
 void func_80222278(f32);
-void func_80224A24(int);
-void func_80226C7C(f32);
+void noOpGameModeHook(int);
+void setHudValue(f32);
 void func_80229CC4(f32);
 extern f32 sFrameTime;
 extern s8 D_8027E38B;
@@ -14,7 +14,7 @@ extern u32 *sGameModePtr;
         func_80222278(sFrameTime);
         overlayId = 0;
         if (D_8027E38B != 0) {
-            func_80224A24(overlayId);
+            noOpGameModeHook(overlayId);
         }
         break;
     case 3:
@@ -23,10 +23,10 @@ extern u32 *sGameModePtr;
     case 4:
         break;
     case 6:
-        func_80226C7C(sFrameTime);
+        setHudValue(sFrameTime);
         overlayId = 1;
         if (D_8027E38B != 0) {
-            func_80224A24(overlayId);
+            noOpGameModeHook(overlayId);
         }
         break;
     }

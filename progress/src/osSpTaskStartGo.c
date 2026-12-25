@@ -32,13 +32,13 @@
 /* identical to osSpTaskStartGo in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8024FFB0(void);
-void func_8024FFE0(u32 value);
+s32 spIsDmaOrIoBusy(void);
+void __osSpSetStatus(u32 value);
 
 /* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */
-void osSpTaskStartGo(void) {
+/* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */ void osSpTaskStartGo(void) {
     do {
 
-    } while (func_8024FFB0() != 0);
-    func_8024FFE0(0x125);
+    } while (spIsDmaOrIoBusy() != 0);
+    __osSpSetStatus(0x125);
 }

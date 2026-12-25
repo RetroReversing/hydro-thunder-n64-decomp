@@ -1,5 +1,5 @@
-void func_801DA094(s32);
-void *func_801E00EC();
+void initTrackViewAt(s32);
+void *getLocalVehicle();
 void setLocalVehicle(s32, void *);
 void setEffectTrackMode(s32);
 s32 isLocalVehicleActive();
@@ -9,7 +9,7 @@ void setEffectActive(void *, s32);
 extern u16 effectTrackState;
 extern u8 effectTrackSlot;
 extern u8 D_8027A0DB;
-extern char D_8027A198[];
+extern char sDefaultVec3[];
 extern char effectSlots[];
 extern char gEffectRecords[];
 
@@ -21,7 +21,7 @@ extern char gEffectRecords[];
         mode = 2;
     }
     effectTrackSlot = D_8027A0DB = slot;
-    if (func_801E00EC() != (void *)((slot * 0x330) + gEffectRecords)) {
+    if (getLocalVehicle() != (void *)((slot * 0x330) + gEffectRecords)) {
         setLocalVehicle(slot, (void *)((slot * 0x330) + gEffectRecords));
     }
     switch (mode)
@@ -39,8 +39,8 @@ extern char gEffectRecords[];
       break;
     }
     setEffectTrackMode(mode);
-    func_801DA094(0x4000);
+    initTrackViewAt(0x4000);
     func_801E0920();
     setEffectActive((slot * 0x330) + effectSlots, isLocalVehicleActive() == 0);
-    getLocalCameraParams(D_8027A198, D_8027A198 + 4, D_8027A198 + 8);
+    getLocalCameraParams(sDefaultVec3, sDefaultVec3 + 4, sDefaultVec3 + 8);
 }

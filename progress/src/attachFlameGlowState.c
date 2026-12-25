@@ -1,0 +1,15 @@
+/* adapted from similar verified C in initEffectSlotState (matched), with its names changed by decompdecomp */
+extern void clearFlameGlowState(void *);
+extern void initFlameGlowModels(s32, s32);
+extern s32 allocZeroed(s32);
+
+/* Allocates a zeroed 0x20-byte flame glow state, stores it in the owner at +0x43C, and initialises its glow models. */ void attachFlameGlowState(void *owner, s32 glowParam) {
+    s32 state;
+
+    state = allocZeroed(0x20);
+    if (state != 0) {
+        initFlameGlowModels(state + 0xC, glowParam);
+        *(s32 *)((u8 *)owner + 0x43C) = state;
+        clearFlameGlowState(owner);
+    }
+}

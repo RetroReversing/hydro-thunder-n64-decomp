@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80252EC0();
+s32 libmDefaultMathHandler();
 extern s32 mathErrno;
 
 /* Math error hook for libm: records EDOM (0x21) or ERANGE (0x22) in mathErrno when the handler does not fix the result, and returns the result value. */ f64 libmMathError(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
@@ -33,7 +33,7 @@ extern s32 mathErrno;
     __repair_frame.f1C = arg3;
     __repair_frame.f20 = arg4;
     __repair_frame.f28 = arg6;
-    if (func_80252EC0(&__repair_frame) == 0) {
+    if (libmDefaultMathHandler(&__repair_frame) == 0) {
         mathErrno = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;
     }
     return __repair_frame.f28;

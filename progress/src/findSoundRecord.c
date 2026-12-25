@@ -18,7 +18,7 @@ extern s16 gSoundSearchId;
 extern s32 workerEntryCount;
 extern char workerEntryFlags[];
 extern char workerEntryData[];
-extern s32 func_8023521C;
+extern s32 compareSoundRecordIds;
 
 /* Searches each sound bank's sorted records for soundId and returns the first matching record, or 0 if none. */ /* Searches each sound bank's sorted records for soundId; returns the record or 0. */ s32 findSoundRecord(s16 soundId) {
 int __repair_literal;
@@ -32,7 +32,7 @@ int __repair_literal;
 __repair_literal = 0;
 
     if (workerEntryCount > __repair_literal) {
-        s32 *callback = &func_8023521C;
+        s32 *callback = &compareSoundRecordIds;
         bankOffset = 0;
         for (;;) {
             record = binarySearchRecords(&gSoundSearchId, *(s32 *)(workerEntryData + bankOffset), *(u16 *)(workerEntryFlags + bankOffset), 0xC, callback);

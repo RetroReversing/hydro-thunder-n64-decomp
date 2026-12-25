@@ -1,6 +1,6 @@
-extern f32 D_8025E018;
+extern f32 hudTextScale;
 extern u8 D_8025E02C;
-extern char D_8025E8C0[];
+extern char gModelBankTable[];
 extern char D_8025E8C4[];
 extern s32 D_8025E8C8;
 extern s32 D_8025E8CC;
@@ -23,12 +23,12 @@ extern s32 D_802B2E60;
     D_802B2E60 = 1;
     D_802B2A08 = 0;
     D_802B0848 = 0;
-    D_8025E018 = 1.0f;
+    hudTextScale = 1.0f;
     groupIndex = 0;
     do {
         groupOffset = groupIndex * 0x18;
         group = *(char **)(D_8025E8C4 + groupOffset);
-        *(s32 *)(D_8025E8C0 + groupOffset) = 0;
+        *(s32 *)(gModelBankTable + groupOffset) = 0;
         entryIndex = 0;
         while ((u32)entryIndex < *(u32 *)group) {
             *(s32 *)(*(char **)(group + 4) + entryIndex * 0x10 + 0xC) = 0;

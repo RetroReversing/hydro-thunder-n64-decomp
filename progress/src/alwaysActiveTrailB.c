@@ -1,4 +1,4 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 alwaysActiveTrailB(void) {
+/* Overlay ready check that always reports ready; installed as gOverlayReadyFn by initVehicleOverlayState. */ s32 alwaysActiveTrailB(void) {
     return 1;
 }

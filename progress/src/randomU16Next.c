@@ -1,7 +1,7 @@
 /* identical to func_8003BBF8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to randomU16Next in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern u32 D_80265540;
-s32 randomU16Next(void) { u32 temp_lo = D_80265540 * 0xA8351D63; D_80265540=temp_lo; return (temp_lo >> 6) & 0xFFFF; }
+extern u32 gRandomSeed;
+/* Advances the linear congruential random seed and returns its upper 16 bits (bits 6-21). */ s32 randomU16Next(void) { u32 temp_lo = gRandomSeed * 0xA8351D63; gRandomSeed=temp_lo; return (temp_lo >> 6) & 0xFFFF; }
 s32 updateActorTrackingState(void *, s32);
 void func_800861F8(void *arg0) { updateActorTrackingState(arg0, *(s32 *)((char *)arg0+0x6C)); *(s32 *)((char *)arg0+0x60) &= 1; }
 s32 randomIntBelow(s32);

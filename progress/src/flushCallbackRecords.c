@@ -1,5 +1,5 @@
-void func_8022FCD4();
-s32 func_802019C8();
+void noOpFlushHook();
+s32 flushEntryTable();
 extern s32 D_80257F10[];
 extern s32 D_80257F14[];
 extern char D_80257F18[];
@@ -44,8 +44,8 @@ loop_2:
         } if (recordIndex >= 0) { goto loop_0; }
     }
     if (D_8027B2D0 != 0) {
-        func_802019C8();
-        func_8022FCD4();
+        flushEntryTable();
+        noOpFlushHook();
     }
     D_8027B2D0 = 0;
 }

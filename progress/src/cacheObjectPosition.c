@@ -1,0 +1,21 @@
+extern f32 func_801F1218(f32 *, s32);
+extern f32 D_80277D68;
+extern f32 D_80277D6C[];
+extern f32 D_80277D70;
+extern void *D_80277D9C;
+
+typedef struct {
+    char pad0[0x50];
+    void *m50;
+} Rec_func_801C7728_arg0;
+
+/* Copies the position vector from object's transform block (+0x50, offsets 0x24..0x2C) into the cached position at D_80277D68, records object as the current tracked object, and runs func_801F1218 on the cache. */ void cacheObjectPosition(void *object) {
+    f32 *cachedPos = &D_80277D68;
+    f32 zPos;
+    *cachedPos = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x24);
+    D_80277D6C[0] = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x28);
+    zPos = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x2C);
+    D_80277D9C = object;
+    D_80277D70 = zPos;
+    func_801F1218(cachedPos - 2, 0);
+}

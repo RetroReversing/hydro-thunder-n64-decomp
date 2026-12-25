@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80207760(void); /* matched callee */
-s32 func_801E2080(M2C_UNK);                         /* extern */
-extern s32 D_8027B530;
+s32 getNamedEntryCount(void); /* matched callee */
+s32 getWorkHeapSlot(M2C_UNK);                         /* extern */
+extern s32 gPoolMarkBase;
 
-s32 getPoolMark(void) {
-    u32 temp_s0;
+/* Returns a pool mark: the work heap offset in words, plus the named-entry count shifted into the high bits. */ s32 getPoolMark(void) {
+    u32 heapWords;
 
-    temp_s0 = (u32) (func_801E2080(0) - D_8027B530) >> 2;
-    return temp_s0 + (func_80207760() << 0x16);
+    heapWords = (u32) (getWorkHeapSlot(0) - gPoolMarkBase) >> 2;
+    return heapWords + (getNamedEntryCount() << 0x16);
 }

@@ -15,15 +15,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801BF06C();                            /* extern */
-M2C_UNK func_801BF1F0(M2C_UNK);                     /* extern */
+M2C_UNK releaseAllVoiceSlots();                            /* extern */
+M2C_UNK noOpMarkStateHook(M2C_UNK);                     /* extern */
 M2C_UNK stopSoundEffect(s32);                         /* extern */
 M2C_UNK resetActiveNodes();                            /* extern */
 extern s32 gLineRecordFrames;
 extern s32 gLineRecordValue;
 extern s32 D_8027714C;
-extern s32 D_80277150;
-extern s32 D_80277154;
+extern s32 gCameraKickActive;
+extern s32 gCameraKickPhase;
 extern s32 D_80277158;
 extern s32 triggerFireEvents;
 extern s32 D_80277160;
@@ -37,7 +37,7 @@ extern s32 D_8027717C;
 extern s32 D_80277180;
 extern s32 D_80277184;
 extern s32 D_80277188;
-extern s32 D_802771A4;
+extern s32 sLastSoundSineIndex;
 extern s32 D_802771A8;
 extern s32 D_802771AC;
 extern s32 D_802771B0;
@@ -47,13 +47,13 @@ extern s32 D_80277418;
 
 /* Resets the playback globals to their idle values and stops the current sound effect, if one is playing. */
 void resetPlaybackState(void) {
-    func_801BF1F0(0x1B);
-    func_801BF06C();
+    noOpMarkStateHook(0x1B);
+    releaseAllVoiceSlots();
     gLineRecordFrames = 0;
     gLineRecordValue = 0;
     D_8027714C = -1;
-    D_80277150 = 0;
-    D_80277154 = 0;
+    gCameraKickActive = 0;
+    gCameraKickPhase = 0;
     D_80277158 = 0;
     triggerFireEvents = 0;
     D_80277160 = 0;
@@ -67,7 +67,7 @@ void resetPlaybackState(void) {
     D_80277180 = 0;
     D_80277184 = 0;
     D_80277188 = 0;
-    D_802771A4 = 0;
+    sLastSoundSineIndex = 0;
     D_802771A8 = 0;
     D_802771AC = 0;
     D_802771B0 = 0;

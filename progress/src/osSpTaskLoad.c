@@ -26,10 +26,10 @@ extern RspTask sRspTaskBlock;
 void bcopy(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
 void osWritebackDCache(void *, s32);
-void func_8024FFE0(s32);
+void __osSpSetStatus(s32);
 s32 __osSpSetPc(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
-s32 func_8024FFB0(void);
+s32 spIsDmaOrIoBusy(void);
 
 /* Copies the RSP task into the global work block, converts its pointers to physical addresses, and boots the RSP. */ /* Copies the RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */ void osSpTaskLoad(RspTask *srcTask) {
     RspTask *taskCopy;
@@ -66,13 +66,13 @@ s32 func_8024FFB0(void);
         }
     }
     osWritebackDCache(taskCopy, 0x40);
-    func_8024FFE0(0x2B00);
+    __osSpSetStatus(0x2B00);
     do {
     } while (__osSpSetPc(0x04001000) == -1);
     do {
     } while (__osSpRawStartDma(1, 0x04000FC0, taskCopy, 0x40) == -1);
     do {
-    } while (func_8024FFB0() != 0);
+    } while (spIsDmaOrIoBusy() != 0);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)taskCopy->boot, taskCopy->bootSize) == -1);
 }

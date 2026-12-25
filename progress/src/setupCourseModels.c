@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getPoolMark(void); /* matched callee */
-void func_801EF774(u32); /* matched callee */
+void setupPackedEntry(u32); /* matched callee */
 void * initFixedNode(void *, f32, f32, f32); /* matched callee */
 s32 loadModelTable(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK modelTable;
 extern s32 gCourseModelsFallback;
-extern s32 D_802779F4;
+extern s32 sSessionMode;
 extern M2C_UNK gFallbackNodeA;
 extern M2C_UNK gFallbackNodeB;
 
@@ -31,9 +31,9 @@ extern M2C_UNK gFallbackNodeB;
 
     modelHandle = getPoolMark();
     gCourseModelsFallback = 0;
-    D_802779F4 = 0;
+    sSessionMode = 0;
     if (loadModelTable(&modelTable, 0) != -1) {
-        func_801EF774((u32) modelHandle);
+        setupPackedEntry((u32) modelHandle);
         return;
     }
     initFixedNode(&gFallbackNodeA, 0.0f, 5.0f, 0.0f);

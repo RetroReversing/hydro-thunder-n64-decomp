@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E2080(M2C_UNK);                     /* extern */
+M2C_UNK getWorkHeapSlot(M2C_UNK);                     /* extern */
 
-void getHeapMark(void) {
-    func_801E2080(1);
+/* Reads heap mark slot 1 from the work heap table (getWorkHeapSlot); the value is discarded. */ void getHeapMark(void) {
+    getWorkHeapSlot(1);
 }

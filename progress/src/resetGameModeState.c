@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801DC8F0(f32); /* matched callee */
-void func_801E2C7C(void); /* matched callee */
+void setFadeLevel(f32); /* matched callee */
+void resetSceneDefaults(void); /* matched callee */
 s32 getPoolMark(void); /* matched callee */
-void func_802280F4(void); /* matched callee */
+void restoreMemoryMarks(void); /* matched callee */
 s32 loadModelTable(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_8022B124();                            /* extern */
 extern s32 gSystemsReady;
 extern s32 D_80260D90;
 extern M2C_UNK D_8026396C;
 extern s32 gHudEvent;
-extern s32 D_80288F74;
+extern s32 gModeTransitionFlag;
 extern s32 D_80288F78;
 extern f32 D_80288FB4;
 extern s32 D_80288FB8;
@@ -50,17 +50,17 @@ extern s32 D_802B4478;
 /* Resets the game-mode state for modeId: clears the mode flags and counters and stores modeId. If the first mode table has no active entry, it only clears the flag and returns; otherwise it finishes the reset through func_8022B124. */ void resetGameModeState(s32 modeId) {
     gSystemsReady = 1;
     D_80260D90 = 0;
-    func_802280F4();
-    func_801DC8F0(0.0f);
+    restoreMemoryMarks();
+    setFadeLevel(0.0f);
     D_802B4478 = getPoolMark();
     if (loadModelTable(&D_8026396C, 0) != -1) {
         D_80288F78 = 0;
         return;
     }
-    func_801E2C7C();
+    resetSceneDefaults();
     D_80288F78 = 1;
     D_80289710 = 6;
-    D_80288F74 = 1;
+    gModeTransitionFlag = 1;
     D_80289714 = 1;
     gHudEvent = 0;
     D_80288FB4 = 0.0f;

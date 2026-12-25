@@ -1,0 +1,1 @@
+/* Ignores its four arguments and returns 1 (TRUE). Used as a callback that always succeeds. */ unsigned int returnOneCallback(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + (1); }

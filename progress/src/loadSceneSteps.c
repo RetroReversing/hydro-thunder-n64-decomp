@@ -1,19 +1,19 @@
-void func_801AD650(void);
+void resetSceneFlag(void);
 void setupTableEntriesById(s32);
-void func_801E2C7C(void);
+void resetSceneDefaults(void);
 s32 getLoadError(void);
-void func_80202D14(f32);
+void setClampedUnitValue(f32);
 void loadNamedModelToSlot(s32, s32 *);
 void initCourseParams(s32, u32);
 void resetSceneStepStates(void);
-void func_80214C8C(s32);
-void func_80214CBC(s32);
+void setHeapMarkEnabled(s32);
+void setHeapMarkValue(s32);
 void flushPendingLoad(void);
-void func_8022FD10(void);
+void resetMatrixCounts(void);
 void func_801D7760(void);
 void func_801EF520(void);
 void func_801F0F70(void);
-void func_80205F34(s32 *);
+void setAudioConfig(s32 *);
 void func_80205FB4(void *);
 void loadModelBank(s32);
 void func_80208588(s32, s32);
@@ -27,16 +27,16 @@ extern char func_801EF5A0;
 s32 loadSceneSteps(s32 sceneId, s32 dataBuf, s32 flags) {
     s32 *header;
 
-    func_80202D14(1.0f);
+    setClampedUnitValue(1.0f);
     initCourseParams(sceneId, 0U);
-    func_80214C8C(1);
-    func_80214CBC(1);
-    func_801E2C7C();
-    func_8022FD10();
+    setHeapMarkEnabled(1);
+    setHeapMarkValue(1);
+    resetSceneDefaults();
+    resetMatrixCounts();
     func_801F0F70();
     resetSceneStepStates();
     func_801EF520();
-    func_801AD650();
+    resetSceneFlag();
     func_801D7760();
     if (getLoadError() != 0) {
         return 0;
@@ -53,7 +53,7 @@ s32 loadSceneSteps(s32 sceneId, s32 dataBuf, s32 flags) {
         return 0;
     }
     flushPendingLoad();
-    func_80205F34(header);
+    setAudioConfig(header);
     if (getLoadError() != 0) {
         return 0;
     }

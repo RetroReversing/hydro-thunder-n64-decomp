@@ -17,24 +17,24 @@ extern f32 m2c_fbits;
 #endif
 
 void func_801C2CAC(void); /* matched callee */
-void func_801C5F28(s32); /* matched callee */
-void func_801DC8F0(f32); /* matched callee */
-void func_801DD930(void); /* matched callee */
-void func_801DFEC0(s32); /* matched callee */
-void func_801E00C8(void); /* matched callee */
-s32 func_801E00FC(void); /* matched callee */
-void func_801F3414(void); /* matched callee */
+void setSessionMode(s32); /* matched callee */
+void setFadeLevel(f32); /* matched callee */
+void clearContactEffects(void); /* matched callee */
+void saveViewportSlot(s32); /* matched callee */
+void clearLocalVehicle(void); /* matched callee */
+s32 getEffectTrackMode(void); /* matched callee */
+void clearBoundsLink(void); /* matched callee */
 s32 func_801F4F5C(s32, s32); /* matched callee */
 s32 func_801F5014(s32); /* matched callee */
-void func_801F57E8(void); /* matched callee */
-void func_801FF044(s32); /* matched callee */
+void releaseAllGameObjects(void); /* matched callee */
+void setSessionBusyFlag(s32); /* matched callee */
 void releaseAllEffectSlots(void); /* matched callee */
-void func_80203CB4(void); /* matched callee */
+void restoreSavedPoolState(void); /* matched callee */
 void func_80205180(s32); /* matched callee */
-void func_80205E80(void); /* matched callee */
-void func_80205F88(void); /* matched callee */
-void func_80214C8C(s32); /* matched callee */
-void func_80214CBC(s32); /* matched callee */
+void enableSessionFlags(void); /* matched callee */
+void shutdownAudioIfConfigured(void); /* matched callee */
+void setHeapMarkEnabled(s32); /* matched callee */
+void setHeapMarkValue(s32); /* matched callee */
 M2C_UNK func_801F0F70();                            /* extern */
 extern s32 D_8027E340;
 extern s32 D_8027E344;
@@ -45,32 +45,32 @@ extern s32 D_802B4C64;
     s32 i;
 
     if (D_8027E340 != 0) {
-        D_8027E344 = func_801E00FC();
+        D_8027E344 = getEffectTrackMode();
     }
     i = 0;
     releaseAllEffectSlots();
     func_801F4F5C(-1, 0);
     func_801F5014(0);
-    func_801F57E8();
-    func_80205F88();
-    func_80203CB4();
+    releaseAllGameObjects();
+    shutdownAudioIfConfigured();
+    restoreSavedPoolState();
     func_801F0F70();
-    func_801DD930();
-    func_801FF044(1);
-    func_80214C8C(0);
-    func_80214CBC(0);
-    func_801E00C8();
+    clearContactEffects();
+    setSessionBusyFlag(1);
+    setHeapMarkEnabled(0);
+    setHeapMarkValue(0);
+    clearLocalVehicle();
     D_802B4C64 = 0;
     do {
-        func_801DFEC0(i);
+        saveViewportSlot(i);
         i += 1;
     } while (i < 4);
     D_8027E340 = 0;
-    func_801C5F28(0);
+    setSessionMode(0);
     func_801C2CAC();
-    func_801F3414();
-    func_80205E80();
-    func_801DC8F0(0.0f);
+    clearBoundsLink();
+    enableSessionFlags();
+    setFadeLevel(0.0f);
     if (keepState != 0)
     {
       func_80205180(1);

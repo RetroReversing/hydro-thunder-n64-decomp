@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 s32 initAudioOutput();
 s32 initAudioState();
 s32 initSoundNodePool();
-s32 func_80232E40(void);
-s32 func_8023F4A0();
-s32 func_802414E0();
+s32 resetSceneGroupDepth(void);
+s32 clearAudioRingVoices();
+s32 resetSoundLists();
 s32 resetAudioResourceTables();
-extern s8 audioSeqEnabled;
+extern s8 gAudioSeqEnabled;
 extern s8 D_802A84BC;
 extern s8 D_802A86AC;
 extern s8 sVoiceAllocLocked;
@@ -31,7 +31,7 @@ extern u8 audioRingVoiceCount;
     s32 __repair_arg0;
     s32 result;
 
-    audioSeqEnabled = 0;
+    gAudioSeqEnabled = 0;
     if ((u32) (voiceCount & 0xFF) < 0x21U) {
         audioRingVoiceCount = voiceCount;
     } else {
@@ -42,14 +42,14 @@ extern u8 audioRingVoiceCount;
     result = initAudioOutput(&sampleRate, audioRingVoiceCount, bufferSize, mixerFlags);
     if (result == 0) {
         __repair_arg0 = sampleRate;
-        func_80232E40();
+        resetSceneGroupDepth();
         resetAudioResourceTables();
         initSoundNodePool();
         sVoiceAllocLocked = 0;
         initAudioState(__repair_arg0);
-        func_8023F4A0();
-        func_802414E0();
-        audioSeqEnabled = 1;
+        clearAudioRingVoices();
+        resetSoundLists();
+        gAudioSeqEnabled = 1;
     }
     return result;
 }

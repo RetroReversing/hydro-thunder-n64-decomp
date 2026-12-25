@@ -3,8 +3,8 @@ extern void (*D_80264094[]);
 extern u32 gGameMode;
 extern s32 gHudSelectedSlot;
 extern s32 D_80289CF4;
-extern s32 D_80289CFC;
-void func_801DC728(void);
+extern s32 gMenuSelection;
+void resetSlotRecords(void);
 
 /* Switches game mode: runs the old mode's exit callback and the new mode's enter callback, then clears the state that modes 2, 3 and 5 depend on. */ void switchGameMode(u32 newMode) {
     void (*fn)(void);
@@ -19,7 +19,7 @@ void func_801DC728(void);
     if (fn != NULL) {
         fn();
     }
-    func_801DC728();
+    resetSlotRecords();
     if (gGameMode == 3) {
         goto block_12;
     }
@@ -38,5 +38,5 @@ block_fall:
 block_12:
     D_80289CF4 = 0;
 block_13:
-    D_80289CFC = 0;
+    gMenuSelection = 0;
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 firstListNode(void *); /* matched callee */
 s32 nextListNode(void *, s32);                     /* extern */
 M2C_UNK func_801F1F58(s32, void *);                 /* extern */
-M2C_UNK func_801F23F8(M2C_UNK, s32, s32, M2C_UNK, s32); /* extern */
+M2C_UNK drawBillboardQuad(M2C_UNK, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK matrixPop();                            /* extern */
 extern s32 gMenuResult;
 
@@ -35,7 +35,7 @@ extern s32 gMenuResult;
             do {
 nodeArg = node;
                 func_801F1F58(nodeArg, owner);
-                func_801F23F8(1, ownerXform + 0xC, node, 0, 1);
+                drawBillboardQuad(1, ownerXform + 0xC, node, 0, 1);
                 matrixPop();
                 node = nextListNode(owner + 0xC, node);
             } while (node != 0);

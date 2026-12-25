@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801C829C(s32, void *);                 /* extern */
+M2C_UNK updateRacerAi(s32, void *);                 /* extern */
 M2C_UNK func_801C87A0(s32, void *);                 /* extern */
 M2C_UNK func_801C89B8(s32, void *);                 /* extern */
 M2C_UNK advanceStepCounters(s32, void *);                 /* extern */
@@ -34,7 +34,7 @@ M2C_UNK advanceStepCounters(s32, void *);                 /* extern */
             if ((phase < 2)) {
                 func_801C87A0(stepData, state);
                 func_801C89B8(stepData, state);
-                func_801C829C(stepData, state);
+                updateRacerAi(stepData, state);
                 advanceStepCounters(stepData, state);
             }
         }

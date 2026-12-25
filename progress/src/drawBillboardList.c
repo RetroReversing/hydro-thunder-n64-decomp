@@ -1,7 +1,7 @@
 s32 firstListNode(void *);
 s32 nextListNode(void *, s32);
 void func_801F1F58(s32, void *);
-void func_801F23F8(s32, s32, s32, s32, s32);
+void drawBillboardQuad(s32, s32, s32, s32, s32);
 void matrixPop(void);
 extern s32 gMenuResult;
 
@@ -15,7 +15,7 @@ extern s32 gMenuResult;
         if (node != 0) {
             do {
                 func_801F1F58(node, object);
-                func_801F23F8(3, transform + 0xC, node, 0, 0);
+                drawBillboardQuad(3, transform + 0xC, node, 0, 0);
                 matrixPop();
                 node = nextListNode((u8 *)object + 0xC, node);
             } while (node != 0);

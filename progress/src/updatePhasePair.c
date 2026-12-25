@@ -1,5 +1,5 @@
 void func_801CB9B0(s32, void *);
-void func_801CBC54(s32, void *);
+void updateTimedIndicatorB(s32, void *);
 
 /* Runs both phase updaters for an entity's phase state when it holds at least two records and its mode is 0 or 1. */ void updatePhasePair(void *entity) {
     s32 mode;
@@ -13,7 +13,7 @@ void func_801CBC54(s32, void *);
         if (mode >= 0) {
             if (mode < 2) {
                 func_801CB9B0(phaseRecord, phaseState);
-                func_801CBC54(phaseRecord, phaseState);
+                updateTimedIndicatorB(phaseRecord, phaseState);
             }
         }
     }

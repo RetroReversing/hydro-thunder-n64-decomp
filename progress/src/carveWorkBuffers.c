@@ -1,26 +1,26 @@
-extern s32 D_802AB144;
+extern s32 gTrailPointAlpha;
 extern s32 D_802B274C;
-extern s32 D_802B2850;
-extern s32 D_802B6294;
-extern s32 workHeapStart;
-extern u32 workHeapEnd;
-extern s32 D_802C0FE8;
+extern s32 gTrailStrips;
+extern s32 gTrailSampleCount;
+extern s32 gWorkHeapStart;
+extern u32 gWorkHeapEnd;
+extern s32 gTrailPoints;
 
-/* Splits the work heap into consecutive buffers, then halts if the last one would run past workHeapEnd. */
+/* Splits the work heap into consecutive buffers, then halts if the last one would run past gWorkHeapEnd. */
 void carveWorkBuffers(void) {
     s32 cursor;
 
-    cursor = workHeapStart;
-    D_802B2850 = cursor;
+    cursor = gWorkHeapStart;
+    gTrailStrips = cursor;
     cursor += 0x1400;
-    D_802C0FE8 = cursor;
+    gTrailPoints = cursor;
     cursor += 0x6000;
-    D_802AB144 = cursor;
+    gTrailPointAlpha = cursor;
     cursor += 0x800;
-    D_802B6294 = cursor;
+    gTrailSampleCount = cursor;
     cursor += 0x200;
     D_802B274C = cursor;
-    if ((u32) (cursor + 0x200) >= workHeapEnd) {
+    if ((u32) (cursor + 0x200) >= gWorkHeapEnd) {
         for (;;) {}
     }
 }

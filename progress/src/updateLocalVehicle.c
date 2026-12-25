@@ -1,4 +1,4 @@
-s32 func_801E00FC(void);
+s32 getEffectTrackMode(void);
 void setEffectTrackMode(s32);
 f32 func_801E0BB4(s32, void *, s32);
 void func_801E0C28(s32);
@@ -12,7 +12,7 @@ extern f32 D_8027B0B8;
     s32 mode;
 
     if (sLocalVehicle != NULL) {
-        state = func_801E00FC();
+        state = getEffectTrackMode();
         setEffectTrackMode(state);
         if (state == 0 && (mode = 2, *(s32 *)(sLocalVehicle + 0xCC) != 0)) {
             physics = *(s32 *)(sLocalVehicle + 0xA4);

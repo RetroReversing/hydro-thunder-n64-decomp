@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 extern void *__osRunningThread;
 
-s32 osGetThreadPri(void *arg0) {
-    void *var_a0;
+/* Returns the priority of thread, or of the running thread when thread is NULL. */ s32 osGetThreadPri(void *thread) {
+    void *target;
 
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = __osRunningThread;
+    target = thread;
+    if (target == NULL) {
+        target = __osRunningThread;
     }
-    return M2C_FIELD(var_a0, s32 *, 4);
+    return M2C_FIELD(target, s32 *, 4);
 }

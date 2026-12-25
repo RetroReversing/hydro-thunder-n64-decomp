@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E2080(M2C_UNK);                     /* extern */
+M2C_UNK getWorkHeapSlot(M2C_UNK);                     /* extern */
 
-void osAfterPreNMI(void) {
-    func_801E2080(0);
+/* Pre-NMI step: reads the first word of the work heap table and discards it. */ void osAfterPreNMI(void) {
+    getWorkHeapSlot(0);
 }

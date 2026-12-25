@@ -1,7 +1,7 @@
 /* identical to func_80038E40 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EB80 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern void func_80241A28(u32 *);
-extern u8 D_802B2E80, D_802B2E81;
+extern void shiftFixedUp8(u32 *);
+extern u8 channelGroupTable, D_802B2E81;
 extern s32 D_802B2E7C;
 extern s32 D_802B2E6C;
 extern s32 D_802B2E70;
@@ -32,7 +32,7 @@ extern s32 D_802B2E78;
     }
     temp_s0 = var_s1 & 0xFFFF;
     sp10 = temp_s0;
-    func_80241A28(&sp10);
+    shiftFixedUp8(&sp10);
     temp_a2 = arg2 & 0xFF;
     switch (temp_a2) {
     case 0xFF: {
@@ -46,7 +46,7 @@ extern s32 D_802B2E78;
         var_a1 = &D_802B2E70;
         var_a0 = 0;
         do {
-            if ((u8) *(&D_802B2E80 + var_a0) < 2U) {
+            if ((u8) *(&channelGroupTable + var_a0) < 2U) {
                 *var_a1 = value;
                 *((s32 *)((u8 *)&D_802B2E78 + var_a0)) = tick;
                 current = *var_a1;
@@ -72,7 +72,7 @@ extern s32 D_802B2E78;
         var_a1_2 = &D_802B2E70;
         var_a0_2 = 0;
         do {
-            if ((u32) (*(&D_802B2E80 + var_a0_2) - 2) < 2U) {
+            if ((u32) (*(&channelGroupTable + var_a0_2) - 2) < 2U) {
                 *var_a1_2 = value;
                 *((s32 *)((u8 *)&D_802B2E78 + var_a0_2)) = tick;
                 current = *var_a1_2;
@@ -110,7 +110,7 @@ block_18: {
         var_a1_3 = &D_802B2E70;
         var_a0_3 = 0;
         do {
-            if (*(&D_802B2E80 + var_a0_3) == selected) {
+            if (*(&channelGroupTable + var_a0_3) == selected) {
                 *var_a1_3 = value;
                 *((s32 *)((u8 *)&D_802B2E78 + var_a0_3)) = tick;
                 current = *var_a1_3;

@@ -3,7 +3,7 @@
 
 void *findCellAtPoint(s32, f32, f32);
 f32 edgeCrossingFraction(void *, f32, f32);
-s32 func_80213C70(s32, s32, f32);
+s32 initS32Pair(s32, s32, f32);
 s32 vec2Lerp(s32, s32, s32, f32);
 
 /* Blends the two values of the track segment under (x, z) by how far along its edge the point lies; if blendId is set, also reports the blend fraction to that slot. Returns 0 when no segment is found. */
@@ -16,7 +16,7 @@ f32 sampleSegmentBlend(s32 blendId, void *startSegment, f32 x, f32 z) {
         segment = findCellAtPoint(0, x, z);
         if (segment == NULL) {
             if (blendId != 0) {
-                func_80213C70(blendId, 0, 1.0f);
+                initS32Pair(blendId, 0, 1.0f);
             }
             return 0.0f;
         }

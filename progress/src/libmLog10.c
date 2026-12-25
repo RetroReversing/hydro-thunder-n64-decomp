@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_802521A0();                                /* extern */
+f64 log();                                /* extern */
 extern f64 D_802739C8;
 
-f64 libmLog10(void) {
-    return func_802521A0() * D_802739C8;
+/* Base-10 logarithm: the natural log from log scaled by 1/ln(10). */ f64 libmLog10(void) {
+    return log() * D_802739C8;
 }

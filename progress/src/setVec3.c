@@ -1,6 +1,6 @@
-void *setVec3(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    arg0[0] = arg1;
-    arg0[1] = arg2;
-    arg0[2] = arg3;
-    return arg0;
+/* Stores x, y, z into the three s32 slots at dst and returns dst. Most callers ignore the return value. */ void *setVec3(s32 *dst, s32 x, s32 y, s32 z) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    return dst;
 }

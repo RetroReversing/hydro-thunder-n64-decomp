@@ -22,8 +22,8 @@ typedef struct {
     s8 level;
 } TwineAudioControlState;
 
-void func_80241A28(u32 *);
-void func_80241A38(u32 *, s32);
+void shiftFixedUp8(u32 *);
+void scaleDurationByTimeScale(u32 *, s32);
 
 /* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state. */
 /* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state. A zero sample length clears the playing flag. */ s32 audioApplyVoiceConfig(TwineAudioControlState *state, TwineAudioControl *config) {
@@ -38,9 +38,9 @@ void func_80241A38(u32 *, s32);
     }
     sampleLength = config->resource.halfword;
     if ((config->resource.word >> 8) & 1) {
-        func_80241A28(&sampleLength);
+        shiftFixedUp8(&sampleLength);
     } else {
-        func_80241A38(&sampleLength, (s32)state);
+        scaleDurationByTimeScale(&sampleLength, (s32)state);
     }
     if (sampleLength != 0) {
         state->length = sampleLength;

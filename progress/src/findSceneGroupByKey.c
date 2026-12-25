@@ -9,7 +9,7 @@ extern u16 sSceneGroupSearchKey[];
 extern LookupResult *sLastSceneGroupLookup;
 extern volatile s32 sortedKeyCount;
 extern s32 sortedValues;
-extern s32 func_8023520C(void *, void *);
+extern s32 compareSceneGroupKey(void *, void *);
 extern LookupResult *binarySearchRecords(void *, void *, s32, s32, s32 (*)(void *, void *));
 
 /* Binary-searches the loaded scene groups for groupKey; returns the entry's value and stores its
@@ -22,7 +22,7 @@ extern LookupResult *binarySearchRecords(void *, void *, s32, s32, s32 (*)(void 
 
     keyCount = sortedKeyCount;
     sSceneGroupSearchKey[0] = groupKey;
-    result = binarySearchRecords(sSceneGroupSearchKey - 2, &sortedValues, keyCount, 12, func_8023520C);
+    result = binarySearchRecords(sSceneGroupSearchKey - 2, &sortedValues, keyCount, 12, compareSceneGroupKey);
     sLastSceneGroupLookup = result;
     if (result == NULL) {
         value = 0;

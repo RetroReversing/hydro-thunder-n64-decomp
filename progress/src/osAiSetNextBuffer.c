@@ -20,7 +20,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8024F020();                                /* extern */
+s32 isAiStatusFull();                                /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
 extern u8 gAiBufferFlip;
 extern s32 D_A4500000;
@@ -28,7 +28,7 @@ extern s32 D_A4500000;
 /* Queues the next audio DMA buffer on the AI, alternating between the two halves of a 0x2000-byte ring; returns -1 if the AI is busy. */ s32 osAiSetNextBuffer(s32 buf, s32 len) {
     s32 addr;
 
-    if (func_8024F020() == 0) {
+    if (isAiStatusFull() == 0) {
         addr = buf;
         if (gAiBufferFlip != 0) {
             addr -= 0x2000;

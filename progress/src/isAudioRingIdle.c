@@ -15,8 +15,8 @@ s32 func_800A92C0(s32 direction, s32 spAddress, s32 dramAddress, s32 length) {
 }
 
 s32 audioVoiceIsActive(s32);
-unsigned int func_80238EFC(void);
-extern u8 audioSeqEnabled;
+unsigned int audioRingOverrideCheck(void);
+extern u8 gAudioSeqEnabled;
 extern s8 sVoiceAllocLocked;
 extern u8 audioRingVoiceCount;
 
@@ -27,9 +27,9 @@ extern u8 audioRingVoiceCount;
     s32 result;
     s64 checkState;
     s64 *checkStatePtr = &checkState;
-    if (audioSeqEnabled == 0) goto done;
+    if (gAudioSeqEnabled == 0) goto done;
     sVoiceAllocLocked = 1;
-    if ((u8)func_80238EFC() == 0) {
+    if ((u8)audioRingOverrideCheck() == 0) {
         if ((ringCount = audioRingVoiceCount) > 0) {
             i = 0;
             do {

@@ -1,4 +1,4 @@
-s32 func_8022D99C(s32);
+s32 getSlotWord(s32);
 extern u16 gSlotFlagTable[];
 extern s32 gCurrentSlot;
 extern s32 *sGameModePtr;
@@ -17,7 +17,7 @@ extern s32 *sGameModePtr;
             flags |= 2;
         }
     }
-    if (func_8022D99C(gCurrentSlot) == 0) {
+    if (getSlotWord(gCurrentSlot) == 0) {
         activeBits = gSlotFlagTable[gCurrentSlot] & 0x2030;
     } else {
         activeBits = gSlotFlagTable[gCurrentSlot] & 0x8000;

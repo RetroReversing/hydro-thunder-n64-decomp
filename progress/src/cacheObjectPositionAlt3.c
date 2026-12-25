@@ -1,0 +1,23 @@
+/* identical to cacheObjectPosition (matched), with its names changed by decompdecomp */
+extern f32 func_801F1218(f32 *, s32);
+extern f32 D_80278E48;
+extern f32 D_80278E4C[];
+extern f32 D_80278E50;
+extern void *D_80278E7C;
+
+typedef struct {
+    char pad0[0x50];
+    void *m50;
+} Rec_func_801C7728_arg0;
+
+/* Same as cacheObjectPosition, for another position cache: copies the position (offsets 0x24..0x2C of the object's transform at +0x50) into the cache at D_80278E48, records object as the tracked object, and runs func_801F1218 on the cache. */
+void cacheObjectPositionAlt3(void *object) {
+    f32 *cachedPos = &D_80278E48;
+    f32 zPos;
+    *cachedPos = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x24);
+    D_80278E4C[0] = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x28);
+    zPos = *(f32 *)((char *)((Rec_func_801C7728_arg0 *)object)->m50 + 0x2C);
+    D_80278E7C = object;
+    D_80278E50 = zPos;
+    func_801F1218(cachedPos - 2, 0);
+}

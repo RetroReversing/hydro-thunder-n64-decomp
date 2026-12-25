@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK hudSetDrawModeIfActive(f32, f32, s32);               /* extern */
-M2C_UNK func_801E6F00(s32, f32, f32, s32);          /* extern */
+M2C_UNK drawPlayerHudCounters(s32, f32, f32, s32);          /* extern */
 extern s32 gHudEnabled;
 extern f32 gHudOriginX;
 extern f32 gHudOriginY;
@@ -29,6 +29,6 @@ extern f32 gHudScaleY;
 /* When both enable flags are set, rounds the emitter's x and z position to fixed steps and passes them with the slot to the audio position calls. */ void updateEmitterPosition(s32 slot) {
     if ((gHudEnabled != 0) && (gHudReady != 0)) {
         hudSetDrawModeIfActive((f32) (s32) (gHudOriginX * gHudScaleX) * (1.0f / gHudScaleX), (f32) (s32) (gHudOriginY * gHudScaleY) * (1.0f / gHudScaleY), gHudPhase);
-        func_801E6F00(slot, (f32) (s32) (gHudOriginX * gHudScaleX) * (1.0f / gHudScaleX), (f32) (s32) (gHudOriginY * gHudScaleY) * (1.0f / gHudScaleY), gHudPhase);
+        drawPlayerHudCounters(slot, (f32) (s32) (gHudOriginX * gHudScaleX) * (1.0f / gHudScaleX), (f32) (s32) (gHudOriginY * gHudScaleY) * (1.0f / gHudScaleY), gHudPhase);
     }
 }

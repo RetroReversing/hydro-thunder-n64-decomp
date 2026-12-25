@@ -1,4 +1,4 @@
-s32 func_8022FBF8(s32, void *);
+s32 initSubsystemStub(s32, void *);
 s32 loadRomBlock(void *, s32, s32);
 void func_80201AC4(void);
 void func_80201F2C(void);
@@ -18,7 +18,7 @@ extern s32 D_8026F810[];
     s32 status;
 
     D_8027E31C = 0;
-    initResult = func_8022FBF8(initArg, D_8026F810);
+    initResult = initSubsystemStub(initArg, D_8026F810);
     gRomHandle = initResult;
     if (initResult == 0) {
         status = 1;
